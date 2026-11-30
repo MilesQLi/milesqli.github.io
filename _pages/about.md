@@ -1,6 +1,6 @@
 ---
 permalink: /
-title: "AI Researcher and Developer"
+title: "AI Agent System Developer and AI Safety Researcher"
 excerpt: "About me"
 author_profile: true
 redirect_from: 
@@ -8,7 +8,7 @@ redirect_from:
   - /about.html
 ---
 
-I am an AI researcher and agent developer specializing in the intersection of deep learning, Large Language Models (LLMs), and AI cybersecurity. Holding a Ph.D. in Computer Science from McGill University, I bridge the gap between rigorous academic research and production-level deployment. My expertise encompasses the entire LLM lifecycle—from dataset curation and pretraining to fine-tuning and safety alignment—as well as the architecture of robust multi-agent systems for real-world applications.
+I am an AI agent system developer and AI safety researcher specializing in the intersection of deep learning, Large Language Models (LLMs), and AI cybersecurity. Holding a Ph.D. in Computer Science from McGill University, I bridge the gap between rigorous academic research and production-level deployment. My expertise encompasses the entire LLM lifecycle—from dataset curation and pretraining to fine-tuning and safety alignment—as well as the architecture of robust multi-agent systems for real-world applications.
 
 My current research focuses on building safe, trustworthy autonomous AI agents and understanding the security landscape of large language models. I am particularly interested in developing robust evaluation frameworks for agentic AI systems and advancing multi-layered defense strategies against emerging LLM threats.
 
