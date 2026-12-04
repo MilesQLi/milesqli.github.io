@@ -26,7 +26,7 @@ Work experience
 ======
 
 * **Postdoctoral Researcher**, McGill University (2022--2024, 2025--present)
-  * Research on the security, safety, and trustworthiness of AI systems. Proposed a novel taxonomy of LLM security threats. Authored peer-reviewed research papers in leading AI & security journals and conferences. Developed ODCV-Bench, a benchmark for evaluating safety constraint violations in autonomous AI agents, used by Microsoft (MAI Code 2 model card) and the Google DeepMind Language Model Interpretability team to evaluate their models, and cited in a CDA Institute policy paper. Built a LLM-based self-supervised anomaly detection system for cybersecurity applications.
+  * Research on the security, safety, and trustworthiness of AI systems. Proposed a novel taxonomy of LLM security threats. Authored peer-reviewed research papers in leading AI & security journals and conferences. Developed ODCV-Bench, a benchmark for evaluating safety constraint violations in autonomous AI agents, used by Microsoft (MAI Code 2 model card), the Google DeepMind Language Model Interpretability team, Fangcun AI (independent DeepSeek safety evaluation), and Second Look Research to evaluate models, and cited in a CDA Institute policy paper. Built a LLM-based self-supervised anomaly detection system for cybersecurity applications.
 
 * **AI Research Content Educator/Consultant**, Infinite Optimization AI Lab (2024--2025)
   * Creating technical videos explaining LLMs, NLP, and deep learning concepts. Providing consulting service to AI researchers and engineers.
