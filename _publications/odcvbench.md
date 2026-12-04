@@ -12,6 +12,12 @@ This paper presents ODCV-Bench, a safety benchmark designed to capture emergent 
 
 Reached #1 on Hacker News in February 2026 (544 points, 366 comments): [discussion](https://news.ycombinator.com/item?id=46954920) · [ranking history](https://hnrankings.com/46954920/)
 
+Use and citations:
+
+* Microsoft used ODCV-Bench to evaluate the agentic safety of MAI Code 2 and MAI Code 2 Flash ([model card, p. 7](https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf#page=7), November 2026).
+* The Google DeepMind Language Model Interpretability team used it to evaluate Gemini 3.1 Pro and Gemini 3 Flash ([research update](https://www.lesswrong.com/posts/nLrrYweeFxgXACSmS), June 2026).
+* Cited in the CDA Institute policy paper *Beyond the Incident: Agentic AI, Cascading Risk, and Canada's Critical Infrastructure Governance Gap* ([pp. 6 and 11](https://cdainstitute.ca/wp-content/uploads/2026/12/CDA-Dec2026_Policy-Paper.pdf#page=6), December 2026).
+
 [Download paper here](https://arxiv.org/abs/2512.20798)
 
 Recommended citation: Miles Q. Li, Benjamin Fung, Martin Weiss, Pulei Xiong, Khalil Al-Hussaeni, and Claude Fachkha. A Benchmark for Evaluating Outcome-Driven Constraint Violations in Autonomous AI Agents. arXiv preprint arXiv:2512.20798 (2025).
