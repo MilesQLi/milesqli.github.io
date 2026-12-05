@@ -929,6 +929,16 @@ html[data-theme="dark"] .filter-pill.is-active {
   text-decoration: underline;
 }
 
+.site-footer__globe {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+}
+
+.site-footer__globe > * {
+  max-width: 180px;
+}
+
 /* ---------- Lightbox ---------- */
 .lightbox {
   position: fixed;

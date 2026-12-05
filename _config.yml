@@ -14,6 +14,7 @@ description              : &description "Staff AI Developer & AI Safety Research
 url                      : https://milesqli.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "MilesQLi/MilesQLi.github.io"
+visitor_globe_script     : "" # MapMyVisitors 3D globe script URL, e.g. "https://mapmyvisitors.com/globe.js?d=YOUR_ID"
 teaser                   :  # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"
 breadcrumbs              : false # true, false (default)
 words_per_minute         : 160
