@@ -1,7 +1,11 @@
 ---
-title: "Sunset"
-excerpt: "Sunset shot from a parking lot near home<br/><img src='/images/stock-photo-1019653028.jpg'>"
+title: "Evening Sunset"
+location: "Near Home"
+image: "/images/stock-photo-1019653028.jpg"
+excerpt: "Unexpected sunset captured from a parking lot near home."
 collection: portfolio
 ---
 
-This is an item in your portfolio. It can be have images or nice text. If you name the file .md, it will be parsed as markdown. If you name the file .html, it will be parsed as HTML. 
+![Evening Sunset](/images/stock-photo-1019653028.jpg)
+
+Unexpected sunset captured from a parking lot near home.

@@ -1,7 +1,11 @@
 ---
 title: "Cloud Burning"
-excerpt: "Cloud burning taken at Saguenay<br/><img src='/images/cloudburning.jpg'>"
+location: "Saguenay, Quebec"
+image: "/images/cloudburning.jpg"
+excerpt: "Dusk color over Saguenay."
 collection: portfolio
 ---
 
-It's about color.
+![Cloud Burning](/images/cloudburning.jpg)
+
+Dusk color over Saguenay. It's about color.

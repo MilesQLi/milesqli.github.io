@@ -1,7 +1,11 @@
 ---
-title: "Iceland plane?"
-excerpt: "Sorta famous site in Iceland<br/><img src='/images/stock-photo-1008263520.jpg'>"
+title: "Sólheimasandur Plane Wreck"
+location: "Iceland"
+image: "/images/stock-photo-1008263520.jpg"
+excerpt: "Black sand beach plane wreck site in southern Iceland."
 collection: portfolio
 ---
 
-This is an item in your portfolio. It can be have images or nice text. If you name the file .md, it will be parsed as markdown. If you name the file .html, it will be parsed as HTML. 
+![Sólheimasandur Plane Wreck](/images/stock-photo-1008263520.jpg)
+
+Black sand beach plane wreck site in southern Iceland.

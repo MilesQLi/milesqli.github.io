@@ -1,7 +1,11 @@
 ---
 title: "Milky Way"
-excerpt: "Milky way taken from a national park<br/><img src='/images/stock-photo-1034419317.jpg'>"
+location: "National Park"
+image: "/images/stock-photo-1034419317.jpg"
+excerpt: "Night sky photographed from a dark-sky national park."
 collection: portfolio
 ---
 
-Thank Med for leading me to the site.
+![Milky Way](/images/stock-photo-1034419317.jpg)
+
+Night sky photographed from a dark-sky national park. Thank Med for leading me to the site.

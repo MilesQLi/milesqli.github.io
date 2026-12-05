@@ -1,7 +1,11 @@
 ---
-title: "Iceland"
-excerpt: "An image of Iceland landscape<br/><img src='/images/stock-photo-1008478519.jpg'>"
+title: "Icelandic Landscape"
+location: "Iceland"
+image: "/images/stock-photo-1008478519.jpg"
+excerpt: "Open highland scenery in Iceland."
 collection: portfolio
 ---
 
-This is an item in your portfolio. It can be have images or nice text. If you name the file .md, it will be parsed as markdown. If you name the file .html, it will be parsed as HTML. 
+![Icelandic Landscape](/images/stock-photo-1008478519.jpg)
+
+Open highland scenery in Iceland.
