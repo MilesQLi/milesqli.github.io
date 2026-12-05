@@ -7,10 +7,10 @@
 
 # Site Settings
 locale                   : "en-US"
-title                    : "Miles Q. Li / Miles' CV"
+title                    : "Miles Q. Li"
 title_separator          : "-"
-name                     : &name "Miles Q. Li "
-description              : &description "AI Researcher/Developer"
+name                     : &name "Miles Q. Li"
+description              : &description "Staff AI Developer & AI Safety Researcher"
 url                      : https://milesqli.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "MilesQLi/MilesQLi.github.io"
@@ -80,13 +80,16 @@ analytics:
 
 # Site Author
 author:
-  name             : "Miles Q. Li (李琦)"
+  name             : "Miles Q. Li"
+  chinese_name     : "李琦"
   avatar           : "IMG_6635.JPG"
-  bio              : "AI Agent System Developer, AI Safety Researcher"
-  location         : "Montreal"
-  employer         :
+  bio              : "Staff AI Developer & AI Safety Researcher"
+  affiliation      : "Tiptree Advanced Systems · Research Associate (Part-time), McGill University"
+  location         : "Montreal, Canada"
+  employer         : "Tiptree Advanced Systems"
   pubmed           : 
   googlescholar    : "https://scholar.google.com/citations?user=rmA_GrkAAAAJ&hl=en"
+  huggingface      : "https://huggingface.co/DrNicefellow"
   email            :
   researchgate     :  # example: "https://www.researchgate.net/profile/yourprofile"
   uri              :
@@ -272,6 +275,7 @@ whitelist:
   - jekyll-sitemap
   - jekyll-gist
   - jekyll-feed
+  - jekyll-redirect-from
   - jemoji
 
 

@@ -1,0 +1,47 @@
+- title: "Aurora"
+  location: "Iceland"
+  src: "/images/stock-photo-1008480343.jpg"
+  caption: "Aurora borealis over a coastal bridge in Iceland."
+  featured: true
+
+- title: "Caribbean Sea"
+  location: "Cuba"
+  src: "/images/20181226_193941840_iOS.jpg"
+  caption: "Daylight shoreline along the Caribbean Sea in Cuba."
+  featured: true
+
+- title: "Cloud Burning"
+  location: "Saguenay, Quebec"
+  src: "/images/cloudburning.jpg"
+  caption: "Dusk color over Saguenay."
+  featured: true
+
+- title: "Milky Way"
+  location: "National Park"
+  src: "/images/stock-photo-1034419317.jpg"
+  caption: "Night sky photographed from a dark-sky national park."
+  featured: false
+
+- title: "Autumn in Mauricie"
+  location: "La Mauricie National Park, Quebec"
+  src: "/images/DSC_0630.jpg"
+  caption: "Fall foliage in La Mauricie."
+  featured: false
+
+- title: "Icelandic Landscape"
+  location: "Iceland"
+  src: "/images/stock-photo-1008478519.jpg"
+  caption: "Open highland scenery in Iceland."
+  featured: false
+
+- title: "Sólheimasandur Plane Wreck"
+  location: "Iceland"
+  src: "/images/stock-photo-1008263520.jpg"
+  caption: "Black sand beach plane wreck site in southern Iceland."
+  featured: false
+
+- title: "Evening Sunset"
+  location: "Near Home"
+  src: "/images/stock-photo-1019653028.jpg"
+  caption: "Unexpected sunset captured from a parking lot near home."
+  featured: false

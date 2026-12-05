@@ -1,5 +1,8 @@
-# main links links
+# Main navigation links
 main:
+  - title: "Home"
+    url: /
+
   - title: "Publications"
     url: /publications/
 
@@ -9,5 +12,5 @@ main:
   - title: "CV"
     url: /cv/
 
-  - title: "Portfolio"
+  - title: "Photography"
     url: /portfolio/

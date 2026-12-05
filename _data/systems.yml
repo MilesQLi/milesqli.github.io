@@ -1,0 +1,65 @@
+featured:
+  - id: althea
+    name: "Althea"
+    status: "Tiptree · Production"
+    url: "https://althea.tiptreesystems.com"
+    description: "Always-on AI research assistant on a persistent agent runtime. I build its Firecracker microVM sandboxed execution, remote HPC job orchestration, agent credential and access model, and deep-research agent."
+    links:
+      - label: "Live Site"
+        url: "https://althea.tiptreesystems.com"
+
+  - id: lacuna
+    name: "Lacuna"
+    status: "Tiptree · Production"
+    url: "https://lacuna.tiptreesystems.com/"
+    description: "Research map for machine learning surfacing under-explored directions across papers, authors, and venues. Built hybrid lexical + semantic search, agent context APIs, verified author claiming, hosted MCP endpoint, and production DB/search ops."
+    links:
+      - label: "Live Site"
+        url: "https://lacuna.tiptreesystems.com/"
+      - label: "Author Profile"
+        url: "https://lacuna.tiptreesystems.com/author/miles-q-li"
+
+  - id: lacuna-research-mcp
+    name: "Lacuna Research MCP"
+    status: "Open Source"
+    url: "https://github.com/tiptreesystems/lacuna-research-mcp"
+    description: "Open-source Model Context Protocol server giving coding agents and assistants direct access to Lacuna to search research directions, papers, authors, and venues, and generate research proposals."
+    links:
+      - label: "GitHub"
+        url: "https://github.com/tiptreesystems/lacuna-research-mcp"
+
+  - id: tasc-hpc-daemon
+    name: "tasc-hpc-daemon"
+    status: "PyPI Package"
+    url: "https://pypi.org/project/tasc-hpc-daemon/"
+    description: "Daemon that bridges AI agents to remote HPC compute clusters so an agent can submit, monitor, and collect jobs on clusters it does not run on."
+    links:
+      - label: "PyPI"
+        url: "https://pypi.org/project/tasc-hpc-daemon/"
+
+  - id: dmas-llama-lite
+    name: "DMaS-LLaMa-Lite & Incremental Training"
+    status: "Open Code & Weights"
+    url: "https://github.com/McGill-DMaS/DMaS-LLaMa-Lite-Training-Code"
+    description: "Data-efficient 1.7B LLaMA pretraining pipeline with open Hugging Face checkpoints, plus layer-wise incremental LLM training for higher compute utilization and throughput."
+    links:
+      - label: "Training Code"
+        url: "https://github.com/McGill-DMaS/DMaS-LLaMa-Lite-Training-Code"
+      - label: "Incremental"
+        url: "https://github.com/McGill-DMaS/Incremental-LLM-Training"
+      - label: "HF Weights"
+        url: "https://huggingface.co/collections/McGill-DMaS/dmas-llama-lite-6761d97ba903f82341954ceb"
+
+more_open_source:
+  - label: "Kam1n0-Community"
+    url: "https://github.com/McGill-DMaS/Kam1n0-Community"
+  - label: "COMPASS-Implementation"
+    url: "https://github.com/infiniteoptimization/COMPASS-Implementation"
+  - label: "iffnn"
+    url: "https://github.com/MilesQLi/iffnn"
+  - label: "Virtual Customer Service Rep"
+    url: "https://github.com/MilesQLi/VirtualCustomerServiceRepresentative"
+  - label: "Miles_AI_Collection"
+    url: "https://github.com/MilesQLi/Miles_AI_Collection"
+  - label: "Hugging Face (DrNicefellow)"
+    url: "https://huggingface.co/DrNicefellow"
