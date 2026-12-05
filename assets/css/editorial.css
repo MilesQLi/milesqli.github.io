@@ -256,7 +256,7 @@ button {
 /* ---------- Hero ---------- */
 .hero-editorial {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 224px;
+  grid-template-columns: minmax(0, 1fr) 210px;
   gap: 52px;
   align-items: start;
   padding: 12px 0 8px;
@@ -349,12 +349,12 @@ button {
 }
 
 .hero-editorial__avatar {
-  width: 224px;
-  height: 224px;
+  width: 156px;
+  height: 156px;
   object-fit: cover;
   border-radius: 8px;
   border: 1px solid var(--border);
-  box-shadow: 0 12px 28px rgba(7, 54, 66, 0.08);
+  box-shadow: 0 8px 20px rgba(7, 54, 66, 0.07);
 }
 
 html[data-theme="dark"] .hero-editorial__avatar {
