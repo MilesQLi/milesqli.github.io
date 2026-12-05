@@ -6,7 +6,7 @@
     {% include seo.html %}
     <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
     <link rel="manifest" href="{{ '/images/manifest.json' | relative_url }}">
-    <link rel="mask-icon" href="{{ '/images/safari-pinned-tab.svg' | relative_url }}" color="#9a2b25">
+    <link rel="mask-icon" href="{{ '/images/safari-pinned-tab.svg' | relative_url }}" color="#2aa198">
     <script>
       (function () {
         try {
@@ -29,7 +29,7 @@
     <header class="site-header">
       <div class="container site-header__inner">
         <a href="{{ '/' | relative_url }}" class="brand">
-          {{ site.author.name | default: site.name }}
+          <span>{{ site.author.name | default: site.name }}<span class="brand__dot">.</span></span>
           {% if site.author.chinese_name %}<span class="brand__sub">{{ site.author.chinese_name }}</span>{% endif %}
         </a>
         <nav class="nav" aria-label="Main navigation">

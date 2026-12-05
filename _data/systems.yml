@@ -40,6 +40,7 @@ featured:
   - id: dmas-llama-lite
     name: "DMaS-LLaMa-Lite & Incremental Training"
     status: "Open Code & Weights"
+    wide: true
     url: "https://github.com/McGill-DMaS/DMaS-LLaMa-Lite-Training-Code"
     description: "Data-efficient 1.7B LLaMA pretraining pipeline with open Hugging Face checkpoints, plus layer-wise incremental LLM training for higher compute utilization and throughput."
     links:
