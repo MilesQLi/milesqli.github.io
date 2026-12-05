@@ -930,13 +930,14 @@ html[data-theme="dark"] .filter-pill.is-active {
 }
 
 .site-footer__globe {
-  margin-top: 22px;
+  margin-top: 24px;
   display: flex;
   justify-content: center;
 }
 
-.site-footer__globe > * {
-  max-width: 180px;
+.site-footer__globe-box {
+  width: 180px;
+  max-width: 100%;
 }
 
 /* ---------- Lightbox ---------- */

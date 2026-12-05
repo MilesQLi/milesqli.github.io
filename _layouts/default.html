@@ -70,7 +70,9 @@
       </div>
       {% if site.visitor_globe_script and site.visitor_globe_script != '' %}
         <div class="container site-footer__globe">
-          <script type="text/javascript" id="mmvst_globe" src="{{ site.visitor_globe_script }}"></script>
+          <div class="site-footer__globe-box">
+            <script type="text/javascript" id="mmvst_globe" src="{{ site.visitor_globe_script }}"></script>
+          </div>
         </div>
       {% endif %}
     </footer>
