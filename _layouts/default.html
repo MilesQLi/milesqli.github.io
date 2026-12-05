@@ -1,31 +1,83 @@
----
-layout: compress
----
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
+<html lang="en" data-theme="light">
   <head>
-    {% include head.html %}
-    {% include head/custom.html %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include seo.html %}
+    <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
+    <link rel="manifest" href="{{ '/images/manifest.json' | relative_url }}">
+    <link rel="mask-icon" href="{{ '/images/safari-pinned-tab.svg' | relative_url }}" color="#9a2b25">
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('milesqli-theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.dataset.theme = saved;
+          } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.dataset.theme = 'dark';
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/assets/css/editorial.css' | relative_url }}">
   </head>
 
   <body>
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="{{ '/' | relative_url }}" class="brand">
+          {{ site.author.name | default: site.name }}
+          {% if site.author.chinese_name %}<span class="brand__sub">{{ site.author.chinese_name }}</span>{% endif %}
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          {% for link in site.data.navigation.main %}
+            {% assign is_active = false %}
+            {% if link.url == '/' %}
+              {% if page.url == '/' or page.url == '/index.html' %}{% assign is_active = true %}{% endif %}
+            {% elsif link.url == '/publications/' %}
+              {% if page.url == '/publications/' or page.collection == 'publications' %}{% assign is_active = true %}{% endif %}
+            {% elsif link.url == '/talks/' %}
+              {% if page.url == '/talks/' or page.collection == 'talks' %}{% assign is_active = true %}{% endif %}
+            {% elsif link.url == '/cv/' %}
+              {% if page.url == '/cv/' %}{% assign is_active = true %}{% endif %}
+            {% elsif link.url == '/portfolio/' %}
+              {% if page.url == '/portfolio/' or page.collection == 'portfolio' %}{% assign is_active = true %}{% endif %}
+            {% endif %}
+            <a class="nav__link{% if is_active %} is-active{% endif %}" href="{{ link.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>{{ link.title }}</a>
+          {% endfor %}
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Dark</button>
+        </nav>
+      </div>
+    </header>
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
+    <main class="container page-main">
+      {{ content }}
+    </main>
 
-    {{ content }}
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <span>&copy; {{ site.time | date: '%Y' }} {{ site.author.name | default: site.name }}.</span>
+        <div class="site-footer__links">
+          {% if site.author.github %}<a href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+          {% if site.author.googlescholar %}<a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener">Google Scholar</a>{% endif %}
+          {% if site.author.huggingface %}<a href="{{ site.author.huggingface }}" target="_blank" rel="noopener">Hugging Face</a>{% endif %}
+          {% if site.author.lacuna %}<a href="{{ site.author.lacuna }}" target="_blank" rel="noopener">Lacuna</a>{% endif %}
+          {% if site.author.orcid %}<a href="{{ site.author.orcid }}" target="_blank" rel="noopener">ORCID</a>{% endif %}
+        </div>
+      </div>
+    </footer>
 
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
+    <div id="lightbox" class="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image preview">
+      <button id="lightbox-close" class="lightbox__close" type="button" aria-label="Close image preview">&times;</button>
+      <figure class="lightbox__figure">
+        <img id="lightbox-img" src="" alt="">
+        <figcaption id="lightbox-caption"></figcaption>
+      </figure>
     </div>
 
-    {% include scripts.html %}
-
+    <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
   </body>
 </html>

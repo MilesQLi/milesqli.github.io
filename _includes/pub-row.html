@@ -1,0 +1,20 @@
+{% assign pub = include.pub %}
+{% assign authors_display = pub.authors | escape | replace: 'Miles Q. Li', '<strong>Miles Q. Li</strong>' | replace: 'Qi Li', '<strong>Qi Li</strong>' %}
+{% capture search_blob %}{{ pub.title }} {{ pub.authors }} {{ pub.venue }} {{ pub.short_venue }} {{ pub.category }} {{ pub.summary }} {{ pub.codeurl }} {{ pub.date | date: '%Y' }}{% endcapture %}
+<article class="editorial-row" data-category="{{ pub.category | escape }}" data-rank="{{ pub.rank | default: 999 }}" data-date="{{ pub.date | date: '%Y-%m-%d' }}" data-search="{{ search_blob | strip | downcase | escape }}">
+<span class="editorial-row__meta">{{ pub.short_venue | escape }}</span>
+<div>
+<div class="editorial-row__title"><a href="{{ pub.url | relative_url }}">{{ pub.title | escape }}</a></div>
+<div class="pub-item__authors">{{ authors_display }}</div>
+<div class="pub-item__venue">{{ pub.venue | escape }}</div>
+<div class="editorial-row__links">
+{% if pub.paperurl and pub.paperurl != '' %}<a href="{{ pub.paperurl }}" target="_blank" rel="noopener">[paper]</a>{% endif %}
+{% if pub.codeurl and pub.codeurl != '' %}<a href="{{ pub.codeurl }}" target="_blank" rel="noopener">[code]</a>{% endif %}
+{% if pub.hfurl and pub.hfurl != '' %}<a href="{{ pub.hfurl }}" target="_blank" rel="noopener">[weights]</a>{% endif %}
+<button type="button" class="drawer-toggle" data-drawer-toggle="summary" aria-expanded="false">[summary]</button>
+<button type="button" class="drawer-toggle" data-drawer-toggle="cite" aria-expanded="false">[cite]</button>
+</div>
+<div class="pub-drawer" data-drawer="summary" hidden>{{ pub.summary | default: pub.excerpt | escape }}</div>
+<div class="pub-drawer pub-drawer--mono" data-drawer="cite" hidden>{{ pub.citation | escape }}</div>
+</div>
+</article>

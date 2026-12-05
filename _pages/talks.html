@@ -1,16 +1,28 @@
 ---
-layout: archive
-title: "Talks and presentations"
+layout: default
+title: "Talks"
 permalink: /talks/
-author_profile: true
+excerpt: "Invited talks, technical panels, and interviews by Miles Q. Li on AI agent safety and LLM security."
 ---
+{% assign sorted_talks = site.talks | sort: "date" | reverse %}
 
-{% if site.talkmap_link == true %}
-
-<p style="text-decoration:underline;"><a href="/talkmap.html">See a map of all the places I've given a talk!</a></p>
-
-{% endif %}
-
-{% for post in site.talks reversed %}
-  {% include archive-single-talk.html %}
-{% endfor %}
+<section class="section section--first">
+  <div class="section__head">
+    <h1 class="section__title section__title--page">Talks, panels &amp; interviews ({{ sorted_talks | size }})</h1>
+  </div>
+  <div class="talk-list">
+    {% for talk in sorted_talks %}
+      <article class="talk-item">
+        <div>
+          <div class="talk-item__date">{{ talk.date | date: "%Y-%m-%d" }}</div>
+          {% if talk.type %}<span class="talk-item__type">{{ talk.type | escape }}</span>{% endif %}
+        </div>
+        <div>
+          <h2 class="talk-item__title"><a href="{{ talk.url | relative_url }}">{{ talk.title | escape }}</a></h2>
+          <div class="talk-item__venue">{{ talk.venue | escape }}{% if talk.location %} &middot; {{ talk.location | escape }}{% endif %}</div>
+          <div class="talk-item__summary">{{ talk.content }}</div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+</section>

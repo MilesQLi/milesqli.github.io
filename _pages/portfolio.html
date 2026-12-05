@@ -1,14 +1,24 @@
 ---
-layout: archive
-title: "Portfolio"
+layout: default
+title: "Photography"
 permalink: /portfolio/
-author_profile: true
+excerpt: "Landscape photography by Miles Q. Li from Iceland, Quebec, and Cuba."
 ---
 
-{% include base_path %}
-
-
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
-
+<section class="section section--first">
+  <div class="section__head">
+    <h1 class="section__title section__title--page">Landscape photography ({{ site.data.photos | size }})</h1>
+    <span class="brand__sub">Click any photo to enlarge</span>
+  </div>
+  <div class="photo-gallery">
+    {% for photo in site.data.photos %}
+      <figure class="photo-card" tabindex="0" role="button" data-lightbox-src="{{ photo.src | relative_url }}" data-lightbox-caption="{{ photo.title | escape }} — {{ photo.location | escape }}. {{ photo.caption | escape }}">
+        <div class="photo-card__frame"><img src="{{ photo.src | relative_url }}" alt="{{ photo.title | escape }}" loading="lazy"></div>
+        <figcaption>
+          <span class="photo-card__title">{{ photo.title | escape }}</span>
+          <span class="photo-card__loc">{{ photo.location | escape }}</span>
+        </figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</section>
