@@ -16,8 +16,6 @@ featured:
     links:
       - label: "Live Site"
         url: "https://lacuna.tiptreesystems.com/"
-      - label: "Author Profile"
-        url: "https://lacuna.tiptreesystems.com/author/miles-q-li"
 
   - id: lacuna-research-mcp
     name: "Lacuna Research MCP"
