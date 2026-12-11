@@ -192,4 +192,135 @@
       if (e.target === lightbox) closeLightbox();
     });
   }
+
+  /* ---------- 5. Ambient Margin Atmosphere (/relax/ & /portfolio/) ---------- */
+  const path = window.location.pathname;
+  const ambientScene = path.startsWith('/relax')
+    ? 'relax'
+    : path.startsWith('/portfolio')
+      ? 'photography'
+      : '';
+
+  if (ambientScene) {
+    document.body.classList.add('has-ambient');
+
+    const layer = document.createElement('div');
+    layer.className = 'ambient-layer';
+    layer.dataset.ambientScene = ambientScene;
+    layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML =
+      '<div class="ambient-wash">' +
+      '<div class="ambient-orb ambient-orb--1"></div>' +
+      '<div class="ambient-orb ambient-orb--2"></div>' +
+      '<div class="ambient-orb ambient-orb--3"></div>' +
+      '<div class="ambient-orb ambient-orb--4"></div>' +
+      '</div>' +
+      '<canvas class="ambient-canvas"></canvas>';
+    document.body.prepend(layer);
+    requestAnimationFrame(() => {
+      layer.classList.add('is-ready');
+    });
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      if (link.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const href = link.getAttribute('href') || '';
+      if (!href.startsWith('/') || href.startsWith('//')) return;
+      if (href.startsWith('/relax') || href.startsWith('/portfolio')) return;
+
+      const supportsCrossDocVT =
+        typeof CSS !== 'undefined' &&
+        CSS.supports &&
+        CSS.supports('view-transition-name: test') &&
+        'onpageswap' in window;
+      if (!supportsCrossDocVT) {
+        e.preventDefault();
+        layer.classList.add('is-exiting');
+        setTimeout(() => {
+          window.location.href = link.href;
+        }, 320);
+      }
+    });
+
+    const canvas = layer.querySelector('.ambient-canvas');
+    const ctx = canvas ? canvas.getContext('2d') : null;
+    const reducedMotion =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (ctx && !reducedMotion) {
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      const marginX = (side) => {
+        const marginW = Math.max(120, (width - 1050) / 2);
+        return side === 0 ? Math.random() * (marginW + 40) : width - Math.random() * (marginW + 40);
+      };
+
+      const initParticles = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        particles = Array.from({ length: 44 }, (_, i) => {
+          const side = i % 2;
+          return {
+            side,
+            x: marginX(side),
+            y: Math.random() * height,
+            r: 1.4 + Math.random() * 2.8,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: -0.12 - Math.random() * 0.26,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.22 + Math.random() * 0.34,
+            warm: i % 3 === 0,
+          };
+        });
+      };
+
+      initParticles();
+      window.addEventListener('resize', initParticles);
+
+      let rafId = 0;
+      const tick = (ts) => {
+        rafId = requestAnimationFrame(tick);
+        if (width <= 960) {
+          ctx.clearRect(0, 0, width, height);
+          return;
+        }
+        ctx.clearRect(0, 0, width, height);
+        const isDark = htmlEl.dataset.theme === 'dark';
+        const primaryRgb =
+          ambientScene === 'relax'
+            ? isDark ? '125, 211, 252' : '28, 117, 180'
+            : isDark ? '45, 212, 191' : '42, 161, 152';
+        const warmRgb =
+          ambientScene === 'relax'
+            ? isDark ? '253, 224, 155' : '196, 148, 58'
+            : isDark ? '245, 180, 120' : '196, 116, 56';
+
+        for (const p of particles) {
+          p.x += p.vx + Math.sin(ts * 0.0007 + p.phase) * 0.12;
+          p.y += p.vy;
+          if (p.y < -20) {
+            p.y = height + 16;
+            p.x = marginX(p.side);
+          }
+          const pulse = 0.65 + 0.35 * Math.sin(ts * 0.0014 + p.phase);
+          const a = p.alpha * pulse * 0.9;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${p.warm ? warmRgb : primaryRgb}, ${a.toFixed(3)})`;
+          ctx.fill();
+        }
+      };
+
+      rafId = requestAnimationFrame(tick);
+      window.addEventListener('pagehide', () => cancelAnimationFrame(rafId));
+    }
+  }
 })();

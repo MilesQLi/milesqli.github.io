@@ -1327,3 +1327,181 @@ html[data-theme="dark"] .filter-pill.is-active {
     min-width: 0;
   }
 }
+
+/* ---------- Ambient Margin Atmosphere (/relax/ & /portfolio/) ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(ambient-margin) {
+  animation: ambient-fade-out 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::view-transition-new(ambient-margin) {
+  animation: ambient-fade-in 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ambient-fade-out {
+  from { opacity: 1; transform: scale(1); filter: blur(0px); }
+  to   { opacity: 0; transform: scale(1.035); filter: blur(6px); }
+}
+
+@keyframes ambient-fade-in {
+  from { opacity: 0; transform: scale(1.02); filter: blur(4px); }
+  to   { opacity: 1; transform: scale(1); filter: blur(0px); }
+}
+
+body.has-ambient {
+  position: relative;
+}
+
+body.has-ambient .site-header,
+body.has-ambient .page-main,
+body.has-ambient .site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.ambient-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  view-transition-name: ambient-margin;
+  opacity: 0;
+  transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms ease, filter 520ms ease;
+}
+
+.ambient-layer.is-ready {
+  opacity: 1;
+}
+
+.ambient-layer.is-exiting {
+  opacity: 0 !important;
+  transform: scale(1.03);
+  filter: blur(6px);
+  transition: opacity 340ms ease-out, transform 340ms ease-out, filter 340ms ease-out;
+}
+
+.ambient-wash {
+  position: absolute;
+  inset: 0;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  will-change: transform, opacity;
+}
+
+.ambient-layer[data-ambient-scene="relax"] .ambient-orb--1 {
+  width: 440px;
+  height: 440px;
+  left: -130px;
+  top: 12%;
+  background: radial-gradient(circle, rgba(56, 152, 214, 0.24) 0%, rgba(56, 152, 214, 0) 72%);
+  animation: orb-drift-a 16s ease-in-out infinite alternate;
+}
+
+.ambient-layer[data-ambient-scene="relax"] .ambient-orb--2 {
+  width: 420px;
+  height: 420px;
+  right: -120px;
+  top: 24%;
+  background: radial-gradient(circle, rgba(42, 161, 152, 0.20) 0%, rgba(42, 161, 152, 0) 72%);
+  animation: orb-drift-b 19s ease-in-out infinite alternate;
+}
+
+.ambient-layer[data-ambient-scene="relax"] .ambient-orb--3 {
+  width: 360px;
+  height: 360px;
+  left: -80px;
+  bottom: 8%;
+  background: radial-gradient(circle, rgba(238, 198, 120, 0.22) 0%, rgba(238, 198, 120, 0) 72%);
+  animation: orb-drift-b 22s ease-in-out infinite alternate-reverse;
+}
+
+.ambient-layer[data-ambient-scene="relax"] .ambient-orb--4 {
+  width: 380px;
+  height: 380px;
+  right: -100px;
+  bottom: 10%;
+  background: radial-gradient(circle, rgba(28, 117, 180, 0.18) 0%, rgba(28, 117, 180, 0) 72%);
+  animation: orb-drift-a 18s ease-in-out infinite alternate-reverse;
+}
+
+.ambient-layer[data-ambient-scene="photography"] .ambient-orb--1 {
+  width: 460px;
+  height: 460px;
+  left: -140px;
+  top: 10%;
+  background: radial-gradient(circle, rgba(42, 161, 152, 0.24) 0%, rgba(42, 161, 152, 0) 72%);
+  animation: orb-drift-a 17s ease-in-out infinite alternate;
+}
+
+.ambient-layer[data-ambient-scene="photography"] .ambient-orb--2 {
+  width: 440px;
+  height: 440px;
+  right: -130px;
+  top: 18%;
+  background: radial-gradient(circle, rgba(217, 138, 72, 0.22) 0%, rgba(217, 138, 72, 0) 72%);
+  animation: orb-drift-b 20s ease-in-out infinite alternate;
+}
+
+.ambient-layer[data-ambient-scene="photography"] .ambient-orb--3 {
+  width: 380px;
+  height: 380px;
+  left: -90px;
+  bottom: 12%;
+  background: radial-gradient(circle, rgba(56, 136, 196, 0.19) 0%, rgba(56, 136, 196, 0) 72%);
+  animation: orb-drift-b 21s ease-in-out infinite alternate-reverse;
+}
+
+.ambient-layer[data-ambient-scene="photography"] .ambient-orb--4 {
+  width: 380px;
+  height: 380px;
+  right: -90px;
+  bottom: 14%;
+  background: radial-gradient(circle, rgba(45, 190, 155, 0.18) 0%, rgba(45, 190, 155, 0) 72%);
+  animation: orb-drift-a 19s ease-in-out infinite alternate-reverse;
+}
+
+html[data-theme="dark"] .ambient-orb {
+  opacity: 0.78;
+}
+
+@keyframes orb-drift-a {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(26px, 34px, 0) scale(1.08); }
+  100% { transform: translate3d(-12px, 58px, 0) scale(0.96); }
+}
+
+@keyframes orb-drift-b {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-24px, -28px, 0) scale(1.1); }
+  100% { transform: translate3d(14px, 42px, 0) scale(0.95); }
+}
+
+.ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 960px) {
+  .ambient-layer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb {
+    animation: none !important;
+  }
+  .ambient-canvas {
+    display: none !important;
+  }
+}
