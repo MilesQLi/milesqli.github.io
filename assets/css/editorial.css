@@ -993,6 +993,31 @@ html[data-theme="dark"] .filter-pill.is-active {
   font-family: var(--font-sans);
 }
 
+/* ---------- Video Page (/relax/) ---------- */
+.video-figure {
+  margin: 20px 0 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.video-player {
+  width: 100%;
+  display: block;
+  border-radius: 4px;
+  background: #0b1620;
+}
+
+.video-figure__caption {
+  margin-top: 10px;
+  padding: 0 4px 2px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
 /* ---------- Single Article / Detail Pages ---------- */
 .back-link {
   display: inline-block;

@@ -112,7 +112,7 @@ redirect_from:
 <h2 class="section__title"><span class="section__num">04</span>Beyond research</h2>
 <a class="section__action" href="{{ '/portfolio/' | relative_url }}">Photography ({{ site.data.photos | size }})</a>
 </div>
-<p class="section__note">Landscape photography, modern Chinese poetry, and Hayao Miyazaki's films.</p>
+<p class="section__note">Landscape photography, modern Chinese poetry, Hayao Miyazaki's films, and a short <a href="{{ '/relax/' | relative_url }}">relaxation video</a> generated with Gemini tools.</p>
 <div class="photo-strip">
 {% for photo in featured_photos %}
 <figure class="photo-card" tabindex="0" role="button" data-lightbox-src="{{ photo.src | relative_url }}" data-lightbox-caption="{{ photo.title | escape }} — {{ photo.location | escape }}. {{ photo.caption | escape }}">
