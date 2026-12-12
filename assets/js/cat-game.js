@@ -924,7 +924,7 @@
       window.clearTimeout(postMealLitterTimer);
       postMealLitterTimer = null;
 
-      state = Store.createInitialState(Date.now(), 'Mochi');
+      state = Store.createInitialState(Date.now(), 'Balou');
       transientMood = null;
       transientFoodBowl = 'empty';
       transientDrinkBowl = 'empty';
@@ -935,7 +935,7 @@
       actor.stopWalking();
       syncActorScaleAndPosition();
       actor.setState('idle');
-      customBubble = 'A tiny new kitten curls up on the rug. Say hello to Mochi!';
+      customBubble = 'A tiny new kitten curls up on the rug. Say hello to Balou!';
       persist();
       render();
     });

@@ -21,9 +21,9 @@
   }
 
   function sanitizeName(raw) {
-    if (typeof raw !== 'string') return 'Mochi';
+    if (typeof raw !== 'string') return 'Balou';
     var cleaned = raw.replace(/\s+/g, ' ').trim().slice(0, MAX_NAME_LEN);
-    return cleaned || 'Mochi';
+    return cleaned || 'Balou';
   }
 
   function sanitizeTab(raw) {
@@ -56,7 +56,7 @@
     var ts = typeof now === 'number' && Number.isFinite(now) ? now : Date.now();
     return {
       v: 1,
-      name: sanitizeName(name || 'Mochi'),
+      name: sanitizeName(name || 'Balou'),
       bornAt: ts,
       lastUpdated: ts,
       hunger: 75,
