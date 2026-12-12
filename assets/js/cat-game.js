@@ -324,21 +324,17 @@
     actor.mount(el.actorLayer);
     syncActorScaleAndPosition();
 
-    function walkToRoomSpot(rx, ry, onArrive, extraOpts) {
+    function walkToRoomSpot(rx, ry, onArrive, gait) {
       var clampedX = Store.clamp(rx, FLOOR_BOUNDS.minX, FLOOR_BOUNDS.maxX);
       var clampedY = Store.clamp(ry, FLOOR_BOUNDS.minY, FLOOR_BOUNDS.maxY);
       var targetPx = roomToPx(clampedX, clampedY);
-      var walkOpts = {
+      actor.walkTo(targetPx.x, targetPx.y, {
+        gait: gait,
         onArrive: function () {
           lastRoomPos = { x: clampedX, y: clampedY };
           if (typeof onArrive === 'function') onArrive();
         }
-      };
-      if (extraOpts && typeof extraOpts === 'object') {
-        if (extraOpts.gait) walkOpts.gait = extraOpts.gait;
-        if (extraOpts.noPause) walkOpts.noPause = extraOpts.noPause;
-      }
-      actor.walkTo(targetPx.x, targetPx.y, walkOpts);
+      });
     }
 
     var prevLayerW = el.actorLayer.clientWidth || ROOM_W;
@@ -528,10 +524,10 @@
               actor.setState('idle');
               activeSequence = null;
               actor.setPaused(false);
-            }, { gait: 'trot', noPause: true });
+            }, 'run');
           }, 560);
         }, 320);
-      }, { gait: 'trot', noPause: true });
+      }, 'run');
     }
 
     function visitLitterBox() {
@@ -775,7 +771,7 @@
           actor.setState('eat', 1800);
           if (res.effect.particle) spawnParticles(res.effect.particle);
           if (res.effect.sound) sound.play(res.effect.sound);
-        });
+        }, 'run');
         schedulePostMealLitter();
       } else if (res.effect.bowl === 'milk' || res.effect.bowl === 'water') {
         transientDrinkBowl = res.effect.bowl;
@@ -790,7 +786,7 @@
           actor.setState('eat', 1800);
           if (res.effect.particle) spawnParticles(res.effect.particle);
           if (res.effect.sound) sound.play(res.effect.sound);
-        });
+        }, 'run');
         schedulePostMealLitter();
       } else {
         if (actionId === 'litter') {

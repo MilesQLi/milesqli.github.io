@@ -317,6 +317,7 @@
       var targetY = Store.clamp(rect.bottom + 24, 110, window.innerHeight - 14);
 
       actor.walkTo(targetX, targetY, {
+        gait: 'run',
         onArrive: function () {
           cleanupScrollAbort();
           if (aborted || destroyed || cardOpen) {
