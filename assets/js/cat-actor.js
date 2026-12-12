@@ -18,102 +18,95 @@
 
   function buildCatSvgMarkup() {
     return (
-      '<svg class="cat-actor__svg" viewBox="0 0 196 176" aria-hidden="true">' +
-        '<ellipse class="cat-actor-shadow" cx="96" cy="162" rx="54" ry="11" fill="var(--cat-shadow)" opacity="0.24" />' +
-        '<g class="cat-actor-body">' +
+      '<svg class="cat-actor__svg" viewBox="0 0 216 136" aria-hidden="true">' +
+        '<rect x="28" y="20" width="164" height="108" fill="transparent" />' +
+        '<path class="cat-actor-shadow" d="M48 128 Q106 130 156 128" fill="none" stroke="var(--cat-stroke)" stroke-opacity="0.22" stroke-width="1.3" stroke-linecap="round" />' +
+        '<g class="cat-actor-body" fill="none" stroke="var(--cat-stroke)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
           '<g class="cat-actor-tail">' +
-            '<path d="M138 138 C174 138 190 106 180 80 C174 65 160 64 162 76 C164 88 164 112 138 122" fill="none" stroke="var(--cat-fur)" stroke-width="15" stroke-linecap="round" />' +
-            '<path d="M180 80 C174 65 160 64 162 76" fill="none" stroke="var(--cat-fur-light)" stroke-width="15" stroke-linecap="round" />' +
-            '<path d="M138 138 C174 138 190 106 180 80 C174 65 160 64 162 76" fill="none" stroke="var(--cat-outline)" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round" />' +
+            '<path d="M52 74 C30 70 16 52 21 34 C25 20 39 18 42 29 C44 37 35 43 30 39" stroke-width="2.3" />' +
           '</g>' +
-          '<ellipse cx="96" cy="118" rx="50" ry="42" fill="var(--cat-fur)" stroke="var(--cat-outline)" stroke-width="2.2" />' +
-          '<ellipse cx="96" cy="127" rx="28" ry="27" fill="var(--cat-fur-light)" />' +
-          '<g class="cat-actor-paw cat-actor-paw--left">' +
-            '<ellipse cx="74" cy="152" rx="14" ry="10" fill="var(--cat-fur-light)" stroke="var(--cat-outline)" stroke-width="2" />' +
-            '<line x1="71" y1="151" x2="71" y2="159" stroke="var(--cat-outline)" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />' +
-            '<line x1="78" y1="151" x2="78" y2="159" stroke="var(--cat-outline)" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />' +
+          '<g class="cat-actor-leg cat-actor-leg--bf" opacity="0.54">' +
+            '<path d="M66 86 C62 97 59 107 63 119 C64 123 66 126 73 126" stroke-width="2.0" />' +
           '</g>' +
-          '<g class="cat-actor-paw cat-actor-paw--right">' +
-            '<ellipse cx="118" cy="152" rx="14" ry="10" fill="var(--cat-fur-light)" stroke="var(--cat-outline)" stroke-width="2" />' +
-            '<line x1="114" y1="151" x2="114" y2="159" stroke="var(--cat-outline)" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />' +
-            '<line x1="121" y1="151" x2="121" y2="159" stroke="var(--cat-outline)" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />' +
+          '<g class="cat-actor-leg cat-actor-leg--ff" opacity="0.54">' +
+            '<path d="M138 86 C141 99 141 110 140 120 C140 124 142 126 149 126" stroke-width="2.0" />' +
+          '</g>' +
+          '<g class="cat-actor-torso">' +
+            '<path d="M52 74 C66 59 108 59 132 67 C138 69 144 67 148 62" stroke-width="2.3" />' +
+            '<path d="M67 86 C86 92 112 92 128 86" stroke-width="2.1" />' +
+            '<path d="M138 86 C148 82 153 74 154 66" stroke-width="2.1" />' +
+            '<path d="M52 74 C49 79 51 83 56 85" stroke-width="2.1" />' +
+          '</g>' +
+          '<g class="cat-actor-leg cat-actor-leg--bn">' +
+            '<path d="M56 84 C50 96 49 107 54 119 C55 123 58 126 65 126" stroke-width="2.2" />' +
+          '</g>' +
+          '<g class="cat-actor-leg cat-actor-leg--fn">' +
+            '<path d="M128 86 C130 99 129 110 128 120 C128 124 130 126 137 126" stroke-width="2.2" />' +
           '</g>' +
           '<g class="cat-actor-head">' +
-            '<g class="cat-actor-ear cat-actor-ear--left">' +
-              '<path d="M52 54 L42 10 L81 32 Z" fill="var(--cat-fur)" stroke="var(--cat-outline)" stroke-width="2.2" stroke-linejoin="round" />' +
-              '<path d="M55 47 L49 21 L73 35 Z" fill="var(--cat-ear-inner)" />' +
+            '<g class="cat-actor-ear cat-actor-ear--back" opacity="0.58">' +
+              '<path d="M147 45 L150 26 L161 40" stroke-width="2.0" />' +
             '</g>' +
-            '<g class="cat-actor-ear cat-actor-ear--right">' +
-              '<path d="M140 54 L150 10 L111 32 Z" fill="var(--cat-fur)" stroke="var(--cat-outline)" stroke-width="2.2" stroke-linejoin="round" />' +
-              '<path d="M137 47 L143 21 L119 35 Z" fill="var(--cat-ear-inner)" />' +
+            '<g class="cat-actor-ear cat-actor-ear--front">' +
+              '<path d="M159 41 L168 22 L175 43" stroke-width="2.2" />' +
             '</g>' +
-            '<ellipse cx="96" cy="62" rx="54" ry="44" fill="var(--cat-fur)" stroke="var(--cat-outline)" stroke-width="2.2" />' +
-            '<path d="M88 21 L90 34 M96 19 L96 36 M104 21 L102 34" stroke="var(--cat-stripe)" stroke-width="3" stroke-linecap="round" opacity="0.72" />' +
-            '<g class="cat-actor-blush">' +
-              '<ellipse cx="60" cy="74" rx="9" ry="5" fill="#e88a8a" opacity="0.45" />' +
-              '<ellipse cx="132" cy="74" rx="9" ry="5" fill="#e88a8a" opacity="0.45" />' +
-            '</g>' +
+            '<path d="M146 53 C147 43 157 38 169 40 C180 42 188 49 189 58 C190 66 183 73 174 74 C164 75 154 72 149 65" stroke-width="2.2" />' +
             '<g class="cat-actor-eyes cat-actor-eyes--normal">' +
               '<g class="cat-actor-pupils">' +
-                '<circle cx="74" cy="60" r="7.2" fill="var(--cat-eye)" />' +
-                '<circle cx="118" cy="60" r="7.2" fill="var(--cat-eye)" />' +
-                '<circle cx="71.5" cy="57.5" r="2.4" fill="#ffffff" />' +
-                '<circle cx="115.5" cy="57.5" r="2.4" fill="#ffffff" />' +
-                '<circle cx="76.5" cy="62.5" r="1.1" fill="#ffffff" opacity="0.8" />' +
-                '<circle cx="120.5" cy="62.5" r="1.1" fill="#ffffff" opacity="0.8" />' +
+                '<ellipse cx="174" cy="54" rx="2.6" ry="3.2" stroke-width="1.8" />' +
+                '<ellipse cx="183.5" cy="53.5" rx="1.8" ry="2.5" stroke-width="1.5" opacity="0.72" />' +
               '</g>' +
             '</g>' +
             '<g class="cat-actor-eyes cat-actor-eyes--happy">' +
-              '<path d="M66 62 Q74 52 82 62" fill="none" stroke="var(--cat-eye)" stroke-width="3" stroke-linecap="round" />' +
-              '<path d="M110 62 Q118 52 126 62" fill="none" stroke="var(--cat-eye)" stroke-width="3" stroke-linecap="round" />' +
+              '<path d="M170 55 Q174 50 178 55" stroke-width="2.0" />' +
+              '<path d="M181 54.5 Q183.5 51 186 54.5" stroke-width="1.8" opacity="0.75" />' +
             '</g>' +
             '<g class="cat-actor-eyes cat-actor-eyes--sleepy">' +
-              '<path d="M66 61 Q74 67 82 61" fill="none" stroke="var(--cat-eye)" stroke-width="2.8" stroke-linecap="round" />' +
-              '<path d="M110 61 Q118 67 126 61" fill="none" stroke="var(--cat-eye)" stroke-width="2.8" stroke-linecap="round" />' +
+              '<path d="M170 54 Q174 58 178 54" stroke-width="1.9" />' +
+              '<path d="M181 54 Q183.5 57 186 54" stroke-width="1.7" opacity="0.75" />' +
             '</g>' +
             '<g class="cat-actor-eyes cat-actor-eyes--sick">' +
-              '<path d="M68 55 L80 66 M80 55 L68 66" stroke="var(--cat-eye)" stroke-width="2.6" stroke-linecap="round" />' +
-              '<path d="M112 55 L124 66 M124 55 L112 66" stroke="var(--cat-eye)" stroke-width="2.6" stroke-linecap="round" />' +
+              '<path d="M171 51 L177 57 M177 51 L171 57" stroke-width="1.9" />' +
+              '<path d="M181 51 L185.5 56 M185.5 51 L181 56" stroke-width="1.6" opacity="0.75" />' +
             '</g>' +
-            '<polygon points="91,70 101,70 96,76" fill="#d97b7b" />' +
-            '<path class="cat-actor-mouth cat-actor-mouth--smile" d="M87 80 Q91.5 85 96 79 Q100.5 85 105 80" fill="none" stroke="var(--cat-outline)" stroke-width="2.1" stroke-linecap="round" />' +
-            '<ellipse class="cat-actor-mouth cat-actor-mouth--open" cx="96" cy="82" rx="5.5" ry="4.5" fill="#c96b6b" stroke="var(--cat-outline)" stroke-width="1.6" />' +
-            '<path class="cat-actor-mouth cat-actor-mouth--worried" d="M88 84 Q96 78 104 84" fill="none" stroke="var(--cat-outline)" stroke-width="2.1" stroke-linecap="round" />' +
-            '<g stroke="var(--cat-outline)" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round">' +
-              '<line x1="30" y1="65" x2="52" y2="68" />' +
-              '<line x1="28" y1="74" x2="52" y2="74" />' +
-              '<line x1="32" y1="83" x2="53" y2="80" />' +
-              '<line x1="162" y1="65" x2="140" y2="68" />' +
-              '<line x1="164" y1="74" x2="140" y2="74" />' +
-              '<line x1="160" y1="83" x2="139" y2="80" />' +
+            '<path d="M186 59 L189.5 59 L187.8 61.8 Z" stroke-width="1.5" />' +
+            '<path class="cat-actor-mouth cat-actor-mouth--smile" d="M182 65 Q185.5 67.5 188 64.5" stroke-width="1.7" />' +
+            '<ellipse class="cat-actor-mouth cat-actor-mouth--open" cx="185.5" cy="66.5" rx="3.1" ry="2.5" stroke-width="1.6" />' +
+            '<path class="cat-actor-mouth cat-actor-mouth--worried" d="M181 67 Q185 64 188.5 67" stroke-width="1.7" />' +
+            '<g stroke-opacity="0.65" stroke-width="1.3">' +
+              '<line x1="186" y1="61" x2="203" y2="58" />' +
+              '<line x1="186" y1="63.5" x2="205" y2="64" />' +
+              '<line x1="185" y1="66" x2="202" y2="69.5" />' +
+              '<line x1="165" y1="62" x2="152" y2="61" />' +
+              '<line x1="165" y1="65" x2="153" y2="67" />' +
             '</g>' +
             '<g class="cat-actor-sick-props">' +
-              '<path d="M134 36 C134 36 140 44 140 48 A6 6 0 1 1 128 48 C128 44 134 36 134 36 Z" fill="#72c7df" opacity="0.9" />' +
-              '<g transform="translate(100, 82) rotate(22)">' +
-                '<rect x="0" y="-3" width="32" height="6" rx="3" fill="#ffffff" stroke="var(--cat-outline)" stroke-width="1.4" />' +
-                '<rect x="14" y="-1.5" width="14" height="3" rx="1.5" fill="#dc4c4c" />' +
-                '<circle cx="30" cy="0" r="3.5" fill="#dc4c4c" />' +
+              '<path d="M142 36 C142 36 146 42 146 45 A4 4 0 1 1 138 45 C138 42 142 36 142 36 Z" stroke="var(--accent, #268bd2)" stroke-width="1.6" />' +
+              '<g transform="translate(186, 66) rotate(18)">' +
+                '<rect x="0" y="-2.4" width="22" height="4.8" rx="2.4" stroke="var(--cat-danger)" stroke-width="1.5" />' +
+                '<line x1="11" y1="0" x2="19" y2="0" stroke="var(--cat-danger)" stroke-width="1.5" />' +
               '</g>' +
             '</g>' +
+            '<g class="cat-actor-chomp" stroke="var(--cat-stroke)" stroke-width="1.6">' +
+              '<line x1="194" y1="58" x2="201" y2="54" />' +
+              '<line x1="196" y1="64" x2="205" y2="64" />' +
+              '<line x1="194" y1="70" x2="201" y2="74" />' +
+            '</g>' +
           '</g>' +
-          '<g class="cat-actor-zzz" fill="var(--text-muted, #657b83)" font-family="var(--font-mono, monospace)" font-weight="600">' +
-            '<text x="148" y="34" font-size="13">z</text>' +
-            '<text x="160" y="20" font-size="16">Z</text>' +
-            '<text x="174" y="6" font-size="11" opacity="0.8">z</text>' +
-          '</g>' +
-          '<g class="cat-actor-chomp">' +
-            '<path d="M96 96 L99 102 L105 104 L99 106 L96 112 L93 106 L87 104 L93 102 Z" fill="var(--cat-fur-light)" stroke="var(--cat-stripe)" stroke-width="1.4" />' +
-            '<circle cx="114" cy="96" r="2.6" fill="var(--cat-fur)" />' +
-            '<circle cx="78" cy="98" r="2.2" fill="var(--cat-stripe)" />' +
+          '<g class="cat-actor-zzz" fill="var(--text-muted, #657b83)" stroke="none" font-family="var(--font-mono, monospace)" font-weight="600">' +
+            '<text x="178" y="30" font-size="12">z</text>' +
+            '<text x="190" y="18" font-size="15">Z</text>' +
+            '<text x="203" y="8" font-size="10" opacity="0.8">z</text>' +
           '</g>' +
         '</g>' +
-        '<g class="cat-actor-syringe" aria-hidden="true">' +
-          '<g transform="translate(138, 78) rotate(-32)">' +
-            '<line x1="-14" y1="0" x2="0" y2="0" stroke="var(--text-muted, #657b83)" stroke-width="2" stroke-linecap="round" />' +
-            '<rect x="0" y="-6" width="32" height="12" rx="2.5" fill="var(--surface, #fffdf7)" stroke="var(--teal, #2aa198)" stroke-width="1.8" />' +
-            '<rect x="3" y="-4" width="16" height="8" rx="1" fill="var(--teal, #2aa198)" opacity="0.55" />' +
-            '<line x1="32" y1="0" x2="44" y2="0" stroke="var(--teal, #2aa198)" stroke-width="2.5" />' +
-            '<line x1="44" y1="-6" x2="44" y2="6" stroke="var(--teal, #2aa198)" stroke-width="2.5" stroke-linecap="round" />' +
+        '<g class="cat-actor-syringe" fill="none" aria-hidden="true">' +
+          '<g transform="translate(108, 36) rotate(28)">' +
+            '<line x1="-12" y1="0" x2="0" y2="0" stroke="var(--text-muted, #657b83)" stroke-width="1.8" stroke-linecap="round" />' +
+            '<rect x="0" y="-5" width="28" height="10" rx="2" stroke="var(--teal, #2aa198)" stroke-width="1.8" />' +
+            '<line x1="6" y1="-5" x2="6" y2="5" stroke="var(--teal, #2aa198)" stroke-width="1.4" />' +
+            '<line x1="14" y1="-5" x2="14" y2="5" stroke="var(--teal, #2aa198)" stroke-width="1.4" />' +
+            '<line x1="28" y1="0" x2="38" y2="0" stroke="var(--teal, #2aa198)" stroke-width="2" />' +
+            '<line x1="38" y1="-5" x2="38" y2="5" stroke="var(--teal, #2aa198)" stroke-width="2" stroke-linecap="round" />' +
           '</g>' +
         '</g>' +
       '</svg>'
