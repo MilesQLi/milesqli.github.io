@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-animations="on">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,6 +15,10 @@
             document.documentElement.dataset.theme = saved;
           } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
             document.documentElement.dataset.theme = 'dark';
+          }
+          var savedAnim = localStorage.getItem('milesqli-animations');
+          if (savedAnim === 'off' || savedAnim === 'on') {
+            document.documentElement.dataset.animations = savedAnim;
           }
         } catch (_) {}
       })();
@@ -57,6 +61,7 @@
             {% endif %}
             <a class="nav__link{% if is_active %} is-active{% endif %}" href="{{ link.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>{{ link.title }}</a>
           {% endfor %}
+          <button id="anim-toggle" class="theme-toggle" type="button" aria-pressed="true" aria-label="Turn animations off">Anim: On</button>
           <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Dark</button>
         </nav>
       </div>

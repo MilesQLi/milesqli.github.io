@@ -446,3 +446,8 @@
     opacity: 1;
   }
 }
+
+/* ---------- Site-Wide Animations Toggle Off ---------- */
+html[data-animations="off"] .rm-side {
+  display: none !important;
+}

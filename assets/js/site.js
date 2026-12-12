@@ -32,6 +32,40 @@
     });
   }
 
+  /* ---------- 1b. Site-Wide Animations Toggle ---------- */
+  const ANIM_STORAGE_KEY = 'milesqli-animations';
+  const animBtn = document.getElementById('anim-toggle');
+
+  function currentAnimations() {
+    return htmlEl.dataset.animations === 'off' ? 'off' : 'on';
+  }
+
+  function applyAnimations(mode, persist) {
+    const enabled = mode !== 'off';
+    htmlEl.dataset.animations = enabled ? 'on' : 'off';
+    if (persist) {
+      try {
+        localStorage.setItem(ANIM_STORAGE_KEY, enabled ? 'on' : 'off');
+      } catch (_) {}
+    }
+    if (animBtn) {
+      animBtn.textContent = enabled ? 'Anim: On' : 'Anim: Off';
+      animBtn.setAttribute('aria-pressed', String(enabled));
+      animBtn.setAttribute('aria-label', enabled ? 'Turn animations off' : 'Turn animations on');
+    }
+    try {
+      window.dispatchEvent(new CustomEvent('milesqli:animations-change', { detail: { enabled } }));
+    } catch (_) {}
+  }
+
+  applyAnimations(currentAnimations(), false);
+
+  if (animBtn) {
+    animBtn.addEventListener('click', () => {
+      applyAnimations(currentAnimations() === 'on' ? 'off' : 'on', true);
+    });
+  }
+
   /* ---------- 2. Inline [summary] & [cite] Publication Drawers ---------- */
   document.addEventListener('click', (e) => {
     const toggle = e.target.closest('[data-drawer-toggle]');

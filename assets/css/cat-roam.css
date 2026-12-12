@@ -708,3 +708,9 @@ html[data-theme="dark"] {
     transition: none !important;
   }
 }
+
+/* ---------- Site-Wide Animations Toggle Off ---------- */
+html[data-animations="off"] .cat-roam-layer,
+html[data-animations="off"] .nav__link[data-cat-here="true"]::after {
+  display: none !important;
+}

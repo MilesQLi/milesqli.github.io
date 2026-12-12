@@ -1505,3 +1505,8 @@ html[data-theme="dark"] .ambient-orb {
     display: none !important;
   }
 }
+
+/* ---------- Animations Toggle Off ---------- */
+html[data-animations="off"] .ambient-layer {
+  display: none !important;
+}
