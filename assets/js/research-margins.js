@@ -424,27 +424,41 @@
               'C 172 130 144 132 126 126 ' +
               'C 106 134 74 134 58 124 Z" />' +
 
-            /* Tiny ML / Neural-Net nodes on left side of cloud */
-            '<g class="rm-neural-net">' +
-              /* Edges */
-              '<line class="rm-ink-faint" x1="40" y1="62" x2="58" y2="54" />' +
-              '<line class="rm-ink-faint" x1="40" y1="62" x2="58" y2="74" />' +
-              '<line class="rm-ink-faint" x1="40" y1="62" x2="58" y2="94" />' +
-              '<line class="rm-ink-faint" x1="40" y1="86" x2="58" y2="54" />' +
-              '<line class="rm-ink-faint" x1="40" y1="86" x2="58" y2="74" />' +
-              '<line class="rm-ink-faint" x1="40" y1="86" x2="58" y2="94" />' +
-              '<line class="rm-ink-faint" x1="58" y1="54" x2="76" y2="66" />' +
-              '<line class="rm-ink-faint" x1="58" y1="74" x2="76" y2="66" />' +
-              '<line class="rm-ink-faint" x1="58" y1="74" x2="76" y2="84" />' +
-              '<line class="rm-ink-faint" x1="58" y1="94" x2="76" y2="84" />' +
-              /* Nodes */
-              '<circle class="rm-ink-thin" cx="40" cy="62" r="3.2" />' +
-              '<circle class="rm-ink-thin" cx="40" cy="86" r="3.2" />' +
-              '<circle class="rm-ink-thin" cx="58" cy="54" r="3.2" />' +
-              '<circle class="rm-ink-thin" cx="58" cy="74" r="3.2" />' +
-              '<circle class="rm-ink-thin" cx="58" cy="94" r="3.2" />' +
-              '<circle class="rm-ink-thin" cx="76" cy="66" r="3.2" />' +
-              '<circle class="rm-ink-thin" cx="76" cy="84" r="3.2" />' +
+            /* Left side of dream cloud: researcher reacting to the robot */
+            '<g class="rm-dream-human">' +
+              /* Shared head, hair & shoulders */
+              '<circle class="rm-ink" cx="59" cy="62" r="13" />' +
+              '<path class="rm-ink-thin" d="M 49 54 Q 56 47 64 49 Q 69 51 71 55" />' +
+              '<path class="rm-ink" d="M 47 106 L 48 84 Q 59 78 70 84 L 71 106" />' +
+
+              /* Phase A (Robot benign): smiling happily with relaxed arms */
+              '<g class="rm-dream-safe">' +
+                '<path class="rm-ink-thin" d="M 52 60 Q 54.5 57.2 57 60" />' +
+                '<path class="rm-ink-thin" d="M 61 60 Q 63.5 57.2 66 60" />' +
+                '<path class="rm-ink-thin" d="M 53 67 Q 59 72 65 67" />' +
+                '<path class="rm-ink" d="M 48 85 Q 43 94 45 104" />' +
+                '<path class="rm-ink" d="M 70 85 Q 75 94 73 104" />' +
+              '</g>' +
+
+              /* Phase B (Robot turns bad): hands on head scared */
+              '<g class="rm-dream-rogue">' +
+                '<path class="rm-ink-thin" d="M 50 55 L 56 53.5" />' +
+                '<path class="rm-ink-thin" d="M 68 55 L 62 53.5" />' +
+                '<circle class="rm-ink-thin" cx="54" cy="60" r="2.5" />' +
+                '<circle class="rm-dot" cx="54" cy="60" r="0.9" />' +
+                '<circle class="rm-ink-thin" cx="64" cy="60" r="2.5" />' +
+                '<circle class="rm-dot" cx="64" cy="60" r="0.9" />' +
+                '<ellipse class="rm-ink-thin" cx="59" cy="69" rx="3" ry="3.8" />' +
+                /* Both arms raised clutching head */
+                '<path class="rm-ink" d="M 48 84 Q 35 76 39 62 Q 41 55 47 54" />' +
+                '<path class="rm-ink" d="M 70 84 Q 83 76 79 62 Q 77 55 71 54" />' +
+                /* Shock lines above head */
+                '<g class="rm-dream-spark">' +
+                  '<path class="rm-danger-thin" d="M 48 43 L 45 38" />' +
+                  '<path class="rm-danger-thin" d="M 59 42 L 59 36" />' +
+                  '<path class="rm-danger-thin" d="M 70 43 L 73 38" />' +
+                '</g>' +
+              '</g>' +
             '</g>' +
 
             /* Center Safety Barrier — Phase A (Intact + SAFE check) */
