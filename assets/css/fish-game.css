@@ -1,0 +1,69 @@
+.pet-tabs {
+  display: inline-flex;
+  gap: 20px;
+  margin: 0 0 18px 22px;
+  padding-left: 22px;
+  border-left: 1px solid var(--border-strong);
+}
+
+.pet-tabs button {
+  color: var(--pet-ink-soft);
+  padding: 3px 0;
+  background: transparent;
+  border: 0;
+  font: 500 13px var(--font-sans);
+  border-bottom: 1px solid transparent;
+}
+
+.pet-tabs button:hover,
+.pet-tabs [aria-selected="true"] {
+  color: var(--pet-ink);
+  border-bottom-color: currentColor;
+}
+
+#fish-panel .cat-action-btn__label { white-space: normal; }
+#fish-panel .cat-need__head { flex-wrap: wrap; }
+#fish-panel .cat-action-btn:last-child { grid-column: span 2; }
+#fish-panel .is-needed { color: var(--cat-danger); border-color: var(--cat-danger); }
+
+#fish-tank {
+  width: 100%;
+  height: clamp(360px, 56vh, 520px);
+  display: block;
+  cursor: pointer;
+  user-select: none;
+}
+
+#fish-actor path,
+#fish-actor circle { vector-effect: non-scaling-stroke; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #fish-tail {
+    transform-origin: -35px 0;
+    animation: fish-tail 1s ease-in-out infinite alternate;
+  }
+
+  #fish-fin {
+    transform-origin: 17px 5px;
+    animation: fish-fin 1.5s ease-in-out infinite alternate;
+  }
+
+  .fish-frond {
+    animation: fish-sway 4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes fish-tail {
+  from { transform: rotate(8deg) scaleX(.8); }
+  to { transform: rotate(-8deg); }
+}
+
+@keyframes fish-fin {
+  from { transform: rotate(9deg); }
+  to { transform: rotate(-14deg) scaleY(.75); }
+}
+
+@keyframes fish-sway {
+  from { transform: skewX(-4deg); }
+  to { transform: skewX(4deg); }
+}

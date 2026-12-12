@@ -6,9 +6,17 @@ extra_css: /assets/css/cat-game.css
 excerpt: "Raise a digital pet in a minimalist line-art room, saved in your browser cookie."
 ---
 
+<link rel="stylesheet" href="{{ '/assets/css/fish-game.css' | relative_url }}">
+
 <section class="section section--first cat-page">
   <a class="back-link" href="{{ '/' | relative_url }}">&larr; Home</a>
 
+  <div class="pet-tabs" role="tablist" aria-label="Pet">
+    <button type="button" role="tab" id="cat-tab" data-pet="cat" aria-selected="true" aria-controls="cat-panel">Cat</button>
+    <button type="button" role="tab" id="fish-tab" data-pet="fish" aria-selected="false" aria-controls="fish-panel" tabindex="-1">Fish Tank</button>
+  </div>
+
+  <div id="cat-panel" role="tabpanel" aria-labelledby="cat-tab">
   <div class="section__head cat-header">
     <div class="cat-header__title-wrap">
       <h1 class="section__title section__title--page">Digital Pet</h1>
@@ -394,6 +402,170 @@ excerpt: "Raise a digital pet in a minimalist line-art room, saved in your brows
       </ul>
     </section>
   </div>
+  </div>
+
+  <div id="fish-panel" role="tabpanel" aria-labelledby="fish-tab" hidden>
+    <div class="section__head cat-header">
+      <div class="cat-header__title-wrap">
+        <h1 class="section__title section__title--page">Fish Tank</h1>
+        <form id="fish-rename-form" class="cat-name-editor" autocomplete="off">
+          <input id="fish-name-input" class="cat-name-input" maxlength="20" aria-label="Fish name" title="Click to rename your fish">
+          <span class="cat-name-editor__hint" aria-hidden="true">edit</span>
+        </form>
+        <span id="fish-stage-pill" class="cat-pill cat-pill--stage"></span>
+        <span id="fish-cookie-pill" class="cat-pill cat-pill--cookie"></span>
+      </div>
+      <div class="cat-header__controls">
+        <button id="fish-sound-toggle" class="cat-util-btn" type="button" aria-pressed="false">Sound: Off</button>
+        <button id="fish-reset-btn" class="cat-util-btn" type="button">Reset Tank</button>
+      </div>
+    </div>
+
+    <div class="cat-stack">
+      <div class="cat-hud">
+        <section class="cat-hud__section cat-hud__growth" aria-label="Growth and health">
+          <div class="cat-growth__top">
+            <div>
+              <div class="cat-card__eyebrow">Growth Stage</div>
+              <h2 id="fish-stage-title" class="cat-growth__title"></h2>
+            </div>
+            <span id="fish-health-badge" class="cat-health-badge"></span>
+          </div>
+          <div class="cat-growth__bar-row">
+            <div class="cat-bar"><div class="cat-bar__fill" id="fish-xp-bar"></div></div>
+            <span class="cat-growth__xp" id="fish-xp"></span>
+          </div>
+          <div class="cat-meta-row">
+            <span>Age: <strong id="fish-age"></strong></span>
+            <span>Care actions: <strong id="fish-actions-text"></strong></span>
+          </div>
+        </section>
+        <section class="cat-hud__section cat-hud__needs" aria-label="Fish needs">
+          <div class="cat-card__eyebrow">Needs</div>
+          <div class="cat-needs-grid">
+            <div class="cat-need">
+              <div class="cat-need__head">
+                <span class="cat-need__label">Hunger</span>
+                <span id="fish-val-hunger" class="cat-need__val"></span>
+              </div>
+              <div class="cat-bar"><div id="fish-bar-hunger" class="cat-bar__fill"></div></div>
+            </div>
+            <div class="cat-need">
+              <div class="cat-need__head">
+                <span class="cat-need__label">Cleanliness</span>
+                <span id="fish-val-cleanliness" class="cat-need__val"></span>
+              </div>
+              <div class="cat-bar"><div id="fish-bar-cleanliness" class="cat-bar__fill"></div></div>
+            </div>
+            <div class="cat-need">
+              <div class="cat-need__head">
+                <span class="cat-need__label">Oxygen</span>
+                <span id="fish-val-oxygen" class="cat-need__val"></span>
+              </div>
+              <div class="cat-bar"><div id="fish-bar-oxygen" class="cat-bar__fill"></div></div>
+            </div>
+            <div class="cat-need">
+              <div class="cat-need__head">
+                <span class="cat-need__label">Happiness</span>
+                <span id="fish-val-happiness" class="cat-need__val"></span>
+              </div>
+              <div class="cat-bar"><div id="fish-bar-happiness" class="cat-bar__fill"></div></div>
+            </div>
+          </div>
+        </section>
+        <section class="cat-hud__section cat-hud__actions" aria-label="Care actions">
+          <div class="cat-card__eyebrow">Care Actions</div>
+          <div class="cat-actions-grid">
+            <button type="button" class="cat-action-btn" data-fish-action="feed">
+              <svg class="cat-action-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 3h14v4H5zM7 7l1 7h8l1-7M6 18l2 1m4-2 2-1m2 5 2-1"/>
+              </svg>
+              <span class="cat-action-btn__label">Feed Flakes</span>
+              <kbd class="cat-action-btn__key">1</kbd>
+            </button>
+            <button type="button" class="cat-action-btn" data-fish-action="water">
+              <svg class="cat-action-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 9Q7 5 12 9T21 9M3 15Q7 11 12 15T21 15"/>
+              </svg>
+              <span class="cat-action-btn__label">Change Water</span>
+              <kbd class="cat-action-btn__key">2</kbd>
+            </button>
+            <button type="button" class="cat-action-btn" data-fish-action="air">
+              <svg class="cat-action-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M13 16a5 5 0 1 1-10 0 5 5 0 1 1 10 0M21 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M7 6a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/>
+              </svg>
+              <span class="cat-action-btn__label">Bubbles</span>
+              <kbd class="cat-action-btn__key">3</kbd>
+            </button>
+            <button type="button" class="cat-action-btn" data-fish-action="play">
+              <svg class="cat-action-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M6 5Q-1 12 6 19M18 5Q25 12 18 19"/>
+              </svg>
+              <span class="cat-action-btn__label">Tap Glass</span>
+              <kbd class="cat-action-btn__key">4</kbd>
+            </button>
+            <button type="button" class="cat-action-btn" data-fish-action="medicine">
+              <svg class="cat-action-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2Q5 11 5 15a7 7 0 0 0 14 0Q19 11 12 2zM9 14h6m-3-3v6"/>
+              </svg>
+              <span class="cat-action-btn__label">Medicine Drops</span>
+              <kbd class="cat-action-btn__key">5</kbd>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div class="cat-stage-card">
+        <div class="cat-bubble-wrap"><div id="fish-message" class="cat-bubble" role="status"></div></div>
+        <svg id="fish-tank" role="img" aria-label="A koi swimming among water plants and river stones"
+             fill="none" stroke="var(--cat-stroke)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <defs>
+            <g id="fish-kelp">
+              <path d="M0 0C-31-60 12-74-5-130C-17-169 10-184 3-215C32-181 5-163 13-126C26-70-15-49 0 0Z"/>
+              <path d="M-4-23Q-28-41-32-83T-61-147C-25-139-20-108-19-88S-5-58-4-50M-5-10Q17-34 22-69T58-132C39-96 56-51-5-10"/>
+              <path d="M0-5Q-41-14-49-48Q-39-35-26-35T0-5M5-2Q42-13 53-42Q21-37 5-2Z"/>
+              <path stroke-width="1" d="M-6-35C-7-71 11-84 4-126S7-174 7-184M3-14Q29-40 34-83M-13-54Q-25-69-26-101"/>
+            </g>
+            <g id="fish-fern">
+              <path d="M0 0Q-14-52 15-100M-3-24Q-39-25-43-48Q-12-46-3-24M-2-43Q-29-58-26-78Q-1-65-2-43M-3-26Q7-57 32-54Q21-30-3-26M2-56Q9-80 34-85Q22-61 2-56M11-93Q6-112 27-122Q29-104 11-93Z"/>
+            </g>
+          </defs>
+          <g id="fish-landscape" opacity=".48"></g>
+          <g id="fish-murk" opacity="0"></g>
+          <g id="fish-effects"></g>
+          <g id="fish-actor" stroke-width="2.35">
+            <g id="fish-tail">
+              <path d="M-35-6C-52-28-73-22-91-39C-89-19-74-4-55 0C-69 1-77 19-94 25C-64 35-49 15-35 6"/>
+              <path stroke-width="1.25" d="M-38-3Q-69-8-83-27M-41-7Q-58-20-69-19M-40 4Q-54 16-80 24M-42 2Q-57 3-65 11"/>
+            </g>
+            <path d="M-26-11Q-22-34-1-37Q-9-30 11-31Q20-30 25-21M-16-15Q-13-24-9-26M-6-19L0-26M-20 14Q-26 31-37 27L-31 9"/>
+            <path d="M-35-6C-9-19 6-33 38-19Q52-13 57-2Q60 1 55 3Q58 6 50 10C16 37-14 11-35 6"/>
+            <path d="M53 4Q47 7 43 3M29-14Q18-5 29 9M23-10Q17-5 21 0"/>
+            <path id="fish-fin" d="M17 5Q-1 3-14 31Q11 30 17 5M10 11L-5 25"/>
+            <path stroke-width="1.3" d="M12-14q-7 4 0 8q-7 4 0 8M1-12q-7 4 0 8M-9-8q-7 4 0 8M-18-4q-7 4 0 8"/>
+            <g id="fish-eye">
+              <circle cx="41" cy="-6" r="5"/>
+              <circle cx="42" cy="-6" r="1.6"/>
+            </g>
+            <path id="fish-expression" d="M36-5Q41-13 46-5"/>
+            <path id="fish-whiskers" d="M53 6q13 2 16 10M50 9q9 3 9 12M-12-18Q-5-45 10-42L6-37Q32-42 35-21"/>
+          </g>
+        </svg>
+        <div class="cat-stage-footer">
+          <span>Tap the water to play</span>
+          <span aria-hidden="true">&middot;</span>
+          <span>Keys <kbd>1</kbd>&ndash;<kbd>5</kbd></span>
+        </div>
+      </div>
+      <section class="cat-card cat-log-card" aria-label="Recent care log">
+        <div class="cat-card__eyebrow">Recent Care Log</div>
+        <ul class="cat-log" id="fish-log"></ul>
+      </section>
+    </div>
+  </div>
 </section>
 
+<script src="{{ '/assets/js/pet-tabs.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/cat-game.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/fish-store.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/fish-game.js' | relative_url }}" defer></script>

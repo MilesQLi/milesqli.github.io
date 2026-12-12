@@ -191,7 +191,7 @@
         '<span>Happy: <strong class="js-cat-happy"></strong></span>' +
       '</div>' +
       '<div class="cat-roam-card__actions">' +
-        '<a class="cat-roam-card__btn cat-roam-card__btn--primary" href="/pet/">Pet Room</a>' +
+        '<a class="cat-roam-card__btn cat-roam-card__btn--primary" href="/pet/#cat">Pet Room</a>' +
         '<button class="cat-roam-card__btn js-cat-pause" type="button">Pause Roaming</button>' +
       '</div>';
     layer.appendChild(card);

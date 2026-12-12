@@ -949,6 +949,7 @@
       '6': 'needle'
     };
     document.addEventListener('keydown', function (evt) {
+      if (roomWrap.closest('[hidden]')) return;
       var tag = evt.target && evt.target.tagName ? evt.target.tagName.toLowerCase() : '';
       if (tag === 'input' || tag === 'textarea' || evt.metaKey || evt.ctrlKey || evt.altKey) return;
       var actionId = KEY_MAP[evt.key];
