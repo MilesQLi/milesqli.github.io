@@ -5,6 +5,7 @@
 :root {
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-cn: 'Ma Shan Zheng', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --container-w: 1140px;
   --radius-sm: 4px;
@@ -134,10 +135,11 @@ button {
 }
 
 .brand__sub {
-  font-family: var(--font-sans);
-  font-size: 13px;
+  font-family: var(--font-cn);
+  font-size: 20px;
   font-weight: 400;
-  color: var(--text-muted);
+  line-height: 1;
+  color: var(--text-secondary);
 }
 
 .nav {
@@ -287,11 +289,11 @@ button {
 }
 
 .hero-editorial__name span {
-  font-family: var(--font-sans);
-  font-size: 18px;
-  letter-spacing: 0.12em;
-  color: var(--text-muted);
-  margin-left: 10px;
+  font-family: var(--font-cn);
+  font-size: 38px;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+  margin-left: 14px;
   font-weight: 400;
 }
 
@@ -1262,8 +1264,8 @@ html[data-theme="dark"] .filter-pill.is-active {
   }
 
   .hero-editorial__name span {
-    font-size: 16px;
-    margin-left: 8px;
+    font-size: 28px;
+    margin-left: 10px;
   }
 
   .hero-aside {
