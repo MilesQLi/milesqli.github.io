@@ -1512,3 +1512,139 @@ html[data-theme="dark"] .ambient-orb {
 html[data-animations="off"] .ambient-layer {
   display: none !important;
 }
+
+/* ---------- Floating Bottom-Left MP3 Player (Quiet Tide) ---------- */
+.music-float {
+  position: fixed;
+  left: 18px;
+  bottom: 18px;
+  z-index: 80;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px 7px 8px;
+  min-width: 196px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  box-shadow: 0 6px 20px rgba(34, 28, 24, 0.08);
+  transition: border-color var(--transition), box-shadow var(--transition), opacity var(--transition);
+}
+
+.music-float.is-playing {
+  border-color: var(--accent-border);
+}
+
+.music-float__btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+}
+
+.music-float__btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.music-float.is-playing .music-float__btn {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.music-float.is-prompt .music-float__btn {
+  animation: music-float-pulse 1.4s ease-in-out 3;
+}
+
+@keyframes music-float-pulse {
+  0%, 100% { box-shadow: none; }
+  50% { box-shadow: 0 0 0 4px var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+}
+
+.music-float__icon {
+  width: 13px;
+  height: 13px;
+}
+
+.music-float__icon--pause {
+  display: none;
+}
+
+.music-float.is-playing .music-float__icon--play {
+  display: none;
+}
+
+.music-float.is-playing .music-float__icon--pause {
+  display: block;
+}
+
+.music-float__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 126px;
+}
+
+.music-float__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.music-float__title {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.music-float__time {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.music-float__track {
+  position: relative;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.music-float__fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 180ms linear;
+}
+
+@media (max-width: 640px) {
+  .music-float {
+    left: 12px;
+    bottom: 12px;
+    min-width: 176px;
+    padding: 6px 10px 6px 7px;
+  }
+  .music-float__body {
+    min-width: 110px;
+  }
+}

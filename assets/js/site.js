@@ -403,4 +403,147 @@
       });
     }
   }
+
+  /* ---------- 7. Floating Bottom-Left MP3 Player (Quiet Tide) ---------- */
+  const musicFloat = document.getElementById('music-float');
+  const musicAudio = document.getElementById('site-bgm');
+  const musicBtn = document.getElementById('music-toggle');
+  const musicTimeEl = document.getElementById('music-time');
+  const musicTrackEl = document.getElementById('music-progress');
+  const musicFillEl = document.getElementById('music-progress-fill');
+
+  if (musicFloat && musicAudio && musicBtn) {
+    const MUSIC_COOKIE = 'milesqli_music_v1';
+    const MUSIC_TIME_KEY = 'milesqli-music-time';
+    const isRelaxPage = (window.location.pathname || '').startsWith('/relax');
+
+    const readMusicCookie = () => {
+      try {
+        const parts = document.cookie ? document.cookie.split(';') : [];
+        const prefix = MUSIC_COOKIE + '=';
+        for (let i = 0; i < parts.length; i += 1) {
+          const item = parts[i].trim();
+          if (item.startsWith(prefix)) {
+            return decodeURIComponent(item.slice(prefix.length));
+          }
+        }
+      } catch (_) {}
+      return null;
+    };
+
+    const writeMusicCookie = (val) => {
+      try {
+        document.cookie = `${MUSIC_COOKIE}=${encodeURIComponent(val)}; max-age=31536000; path=/; SameSite=Lax`;
+      } catch (_) {}
+    };
+
+    const formatClock = (sec) => {
+      if (!Number.isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    };
+
+    const updateUI = () => {
+      const playing = !musicAudio.paused && !musicAudio.ended;
+      musicFloat.classList.toggle('is-playing', playing);
+      if (playing) musicFloat.classList.remove('is-prompt');
+      musicBtn.setAttribute('aria-pressed', String(playing));
+      musicBtn.setAttribute('aria-label', playing ? 'Pause Quiet Tide' : 'Play Quiet Tide');
+      musicBtn.setAttribute('title', playing ? 'Pause Quiet Tide' : 'Play Quiet Tide');
+      if (musicTimeEl) {
+        musicTimeEl.textContent = formatClock(musicAudio.currentTime);
+      }
+      if (musicFillEl && Number.isFinite(musicAudio.duration) && musicAudio.duration > 0) {
+        const pct = Math.min(100, Math.max(0, (musicAudio.currentTime / musicAudio.duration) * 100));
+        musicFillEl.style.width = `${pct.toFixed(1)}%`;
+        if (musicTrackEl) musicTrackEl.setAttribute('aria-valuenow', String(Math.round(pct)));
+      }
+    };
+
+    const saveTimestamp = () => {
+      try {
+        if (Number.isFinite(musicAudio.currentTime) && musicAudio.currentTime > 0) {
+          sessionStorage.setItem(MUSIC_TIME_KEY, String(musicAudio.currentTime));
+        }
+      } catch (_) {}
+    };
+
+    // Restore saved playback position across tab navigations
+    const restoreTimestamp = () => {
+      try {
+        const savedTime = parseFloat(sessionStorage.getItem(MUSIC_TIME_KEY) || '0');
+        if (Number.isFinite(savedTime) && savedTime > 0) {
+          if (Number.isFinite(musicAudio.duration) && musicAudio.duration > 0) {
+            musicAudio.currentTime = savedTime % musicAudio.duration;
+          } else {
+            musicAudio.currentTime = savedTime;
+          }
+        }
+      } catch (_) {}
+    };
+
+    musicAudio.addEventListener('loadedmetadata', () => {
+      restoreTimestamp();
+      updateUI();
+    });
+    musicAudio.addEventListener('play', updateUI);
+    musicAudio.addEventListener('pause', () => {
+      saveTimestamp();
+      updateUI();
+    });
+    musicAudio.addEventListener('timeupdate', () => {
+      updateUI();
+      saveTimestamp();
+    });
+    window.addEventListener('pagehide', saveTimestamp);
+
+    const startPlayback = (persistOnSuccess) => {
+      restoreTimestamp();
+      const promise = musicAudio.play();
+      if (promise && typeof promise.then === 'function') {
+        promise
+          .then(() => {
+            if (persistOnSuccess) writeMusicCookie('on');
+            updateUI();
+          })
+          .catch(() => {
+            // Browser blocked autoplay; gently highlight play button so 1 click starts it
+            musicFloat.classList.add('is-prompt');
+            updateUI();
+          });
+      }
+    };
+
+    musicBtn.addEventListener('click', () => {
+      if (musicAudio.paused) {
+        writeMusicCookie('on');
+        startPlayback(true);
+      } else {
+        writeMusicCookie('off');
+        musicAudio.pause();
+      }
+    });
+
+    if (musicTrackEl) {
+      musicTrackEl.addEventListener('click', (evt) => {
+        if (!Number.isFinite(musicAudio.duration) || musicAudio.duration <= 0) return;
+        const rect = musicTrackEl.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (evt.clientX - rect.left) / rect.width));
+        musicAudio.currentTime = ratio * musicAudio.duration;
+        saveTimestamp();
+        updateUI();
+      });
+    }
+
+    // Option 1: silent by default; cookie remembers user's choice; /relax/ activates if unset
+    const savedPref = readMusicCookie();
+    if (savedPref === 'on') {
+      startPlayback(false);
+    } else if (savedPref === null && isRelaxPage) {
+      startPlayback(true);
+    } else {
+      updateUI();
+    }
+  }
 })();

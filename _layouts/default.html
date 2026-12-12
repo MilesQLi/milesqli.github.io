@@ -107,6 +107,30 @@
       </figure>
     </div>
 
+    <div id="music-float" class="music-float" data-src="{{ '/assets/audio/quiet-sea-theme.mp3' | relative_url }}" role="region" aria-label="Background music player">
+      <button id="music-toggle" class="music-float__btn" type="button" aria-pressed="false" aria-label="Play Quiet Tide" title="Play Quiet Tide">
+        <svg class="music-float__icon music-float__icon--play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="7 4 20 12 7 20 7 4" />
+        </svg>
+        <svg class="music-float__icon music-float__icon--pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="8" y1="5" x2="8" y2="19" />
+          <line x1="16" y1="5" x2="16" y2="19" />
+        </svg>
+      </button>
+      <div class="music-float__body">
+        <div class="music-float__top">
+          <span class="music-float__title">Quiet Tide</span>
+          <span id="music-time" class="music-float__time">0:00</span>
+        </div>
+        <div id="music-progress" class="music-float__track" role="slider" tabindex="0" aria-label="Seek Quiet Tide" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="music-progress-fill" class="music-float__fill"></div>
+        </div>
+      </div>
+      <audio id="site-bgm" loop preload="metadata">
+        <source src="{{ '/assets/audio/quiet-sea-theme.mp3' | relative_url }}" type="audio/mpeg">
+      </audio>
+    </div>
+
     <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
     <script src="{{ '/assets/js/cat-roam.js' | relative_url }}" defer></script>
     <script src="{{ '/assets/js/research-margins.js' | relative_url }}" defer></script>
