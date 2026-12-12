@@ -526,7 +526,7 @@ html.is-anim-intro.is-anim-intro-reveal .site-footer {
 
 /* ---------- Coffee Sip & WC Door ---------- */
 .rm-wc-door-panel {
-  transform-origin: 196px 175px;
+  transform-origin: 198px 164px;
   transition: transform 260ms ease;
 }
 
@@ -540,7 +540,7 @@ html.is-anim-intro.is-anim-intro-reveal .site-footer {
 }
 
 .rm-coder-sip {
-  transform-origin: 108px 146px;
+  transform-origin: 108px 162px;
   animation: rm-sip-tilt 1.4s ease-in-out infinite;
 }
 

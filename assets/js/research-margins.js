@@ -284,25 +284,25 @@
         '<g class="rm-walker-body">' +
           /* Back arm */
           '<g class="rm-walker-arm-b">' +
-            '<path class="rm-ink-thin" d="M 0 156 L -7 172 L -3 184" />' +
+            '<path class="rm-ink-thin" d="M 0 150 L -7 167 L -3 179" />' +
           '</g>' +
           /* Back leg */
           '<g class="rm-walker-leg-b">' +
-            '<path class="rm-ink" d="M 0 186 L -7 206 L -10 226 L -4 226" />' +
+            '<path class="rm-ink" d="M 0 180 L -7 204 L -10 226 L -4 226" />' +
           '</g>' +
           /* Torso */
-          '<path class="rm-ink" d="M 0 151 L 0 186" />' +
+          '<path class="rm-ink" d="M 0 144 L 0 180" />' +
           /* Head facing +X (right) */
-          '<circle class="rm-ink" cx="1" cy="140" r="10.5" />' +
-          '<path class="rm-ink-thin" d="M -5 131 Q 1 126 7 131" />' +
-          '<circle class="rm-dot" cx="5.5" cy="139" r="1.2" />' +
+          '<circle class="rm-ink" cx="1" cy="132" r="10" />' +
+          '<path class="rm-ink-thin" d="M -5 123 Q 1 118 7 123" />' +
+          '<circle class="rm-dot" cx="5.5" cy="131" r="1.2" />' +
           /* Front leg */
           '<g class="rm-walker-leg-a">' +
-            '<path class="rm-ink" d="M 0 186 L 8 206 L 10 226 L 16 226" />' +
+            '<path class="rm-ink" d="M 0 180 L 8 204 L 10 226 L 16 226" />' +
           '</g>' +
           /* Front arm */
           '<g class="rm-walker-arm-a">' +
-            '<path class="rm-ink" d="M 0 156 L 8 171 L 12 182" />' +
+            '<path class="rm-ink" d="M 0 150 L 8 166 L 12 178" />' +
           '</g>' +
         '</g>' +
       '</g>'
@@ -318,103 +318,103 @@
         /* Desk */
         '<g class="rm-desk">' +
           /* Tabletop */
-          '<rect class="rm-ink" x="14" y="166" width="84" height="6" rx="2" />' +
+          '<rect class="rm-ink" x="14" y="178" width="84" height="5" rx="2" />' +
           /* Desk legs */
-          '<line class="rm-ink" x1="22" y1="172" x2="22" y2="228" />' +
-          '<line class="rm-ink" x1="90" y1="172" x2="90" y2="228" />' +
-          '<line class="rm-ink-faint" x1="22" y1="212" x2="90" y2="212" />' +
+          '<line class="rm-ink" x1="22" y1="183" x2="22" y2="228" />' +
+          '<line class="rm-ink" x1="90" y1="183" x2="90" y2="228" />' +
+          '<line class="rm-ink-faint" x1="22" y1="215" x2="90" y2="215" />' +
 
           /* Coffee mug on far left of desk */
           '<g id="rm-desk-mug">' +
-            '<path class="rm-ink-thin" d="M 19 156 L 19 166 L 28 166 L 28 156 Z" />' +
-            '<path class="rm-ink-thin" d="M 19 158 C 15 158 15 164 19 164" />' +
+            '<path class="rm-ink-thin" d="M 19 169 L 19 178 L 27 178 L 27 169 Z" />' +
+            '<path class="rm-ink-thin" d="M 19 171 C 15.5 171 15.5 176 19 176" />' +
             /* Steam wisps */
             '<g class="rm-steam">' +
-              '<path class="rm-ink-thin rm-steam-1" d="M 22 152 Q 20 147 23 143" />' +
-              '<path class="rm-ink-thin rm-steam-2" d="M 26 151 Q 28 146 25 141" />' +
+              '<path class="rm-ink-thin rm-steam-1" d="M 22 165 Q 20 160 23 156" />' +
+              '<path class="rm-ink-thin rm-steam-2" d="M 25 164 Q 27 159 24 155" />' +
             '</g>' +
           '</g>' +
 
           /* Desktop Monitor */
-          '<rect class="rm-ink" x="32" y="114" width="48" height="38" rx="3" />' +
-          '<rect class="rm-ink-faint" x="36" y="118" width="40" height="29" rx="1.5" />' +
-          '<line class="rm-ink" x1="56" y1="152" x2="56" y2="162" />' +
-          '<path class="rm-ink" d="M 45 162 L 67 162 L 69 166 L 43 166 Z" />' +
+          '<rect class="rm-ink" x="32" y="130" width="46" height="35" rx="3" />' +
+          '<rect class="rm-ink-faint" x="36" y="134" width="38" height="26" rx="1.5" />' +
+          '<line class="rm-ink" x1="55" y1="165" x2="55" y2="174" />' +
+          '<path class="rm-ink" d="M 45 174 L 65 174 L 67 178 L 43 178 Z" />' +
 
           /* Screen active (CODING) */
           '<g id="rm-screen-active">' +
-            '<line class="rm-ink-thin rm-code-line-1" x1="40" y1="124" x2="64" y2="124" />' +
-            '<line class="rm-ink-thin rm-code-line-2" x1="43" y1="129" x2="71" y2="129" />' +
-            '<line class="rm-ink-thin rm-code-line-3" x1="43" y1="134" x2="60" y2="134" />' +
-            '<line class="rm-ink-thin rm-code-line-4" x1="40" y1="139" x2="66" y2="139" />' +
-            '<line class="rm-ink-thin rm-cursor-blink" x1="69" y1="137" x2="69" y2="142" />' +
+            '<line class="rm-ink-thin rm-code-line-1" x1="40" y1="140" x2="62" y2="140" />' +
+            '<line class="rm-ink-thin rm-code-line-2" x1="43" y1="145" x2="69" y2="145" />' +
+            '<line class="rm-ink-thin rm-code-line-3" x1="43" y1="150" x2="59" y2="150" />' +
+            '<line class="rm-ink-thin rm-code-line-4" x1="40" y1="155" x2="64" y2="155" />' +
+            '<line class="rm-ink-thin rm-cursor-blink" x1="67" y1="153" x2="67" y2="158" />' +
           '</g>' +
 
           /* Screen idle (SLEEPING / walking) */
           '<g id="rm-screen-idle" class="rm-actor-hidden">' +
-            '<line class="rm-ink-thin rm-cursor-blink" x1="43" y1="141" x2="49" y2="141" />' +
-            '<text class="rm-label rm-idle-z" x="62" y="133">z</text>' +
+            '<line class="rm-ink-thin rm-cursor-blink" x1="43" y1="155" x2="49" y2="155" />' +
+            '<text class="rm-label rm-idle-z" x="61" y="147">z</text>' +
           '</g>' +
 
           /* Keyboard */
-          '<path class="rm-ink-thin" d="M 76 164 L 94 164 L 96 166 L 75 166 Z" />' +
+          '<path class="rm-ink-thin" d="M 76 176 L 94 176 L 96 178 L 75 178 Z" />' +
         '</g>' +
 
-        /* WC Door on right side of left margin */
+        /* WC Door on right side of left margin (tall enough for standing human) */
         '<g id="rm-wc-door" class="rm-wc-door">' +
           /* Outer door frame */
-          '<path class="rm-ink-thin" d="M 152 228 L 152 124 L 196 124 L 196 228" />' +
+          '<path class="rm-ink-thin" d="M 152 228 L 152 100 L 198 100 L 198 228" />' +
           /* Swinging door panel */
           '<g class="rm-wc-door-panel">' +
-            '<rect class="rm-ink-thin" x="155" y="127" width="38" height="101" rx="1" />' +
-            '<rect class="rm-ink-faint" x="161" y="135" width="26" height="14" rx="1.5" />' +
-            '<text class="rm-label rm-wc-label" x="174" y="145">WC</text>' +
-            '<circle class="rm-dot" cx="161" cy="182" r="1.5" />' +
+            '<rect class="rm-ink-thin" x="155" y="103" width="40" height="125" rx="1" />' +
+            '<rect class="rm-ink-faint" x="162" y="114" width="26" height="14" rx="1.5" />' +
+            '<text class="rm-label rm-wc-label" x="175" y="124">WC</text>' +
+            '<circle class="rm-dot" cx="161" cy="172" r="1.5" />' +
           '</g>' +
         '</g>' +
 
-        /* Desk Chair */
+        /* Desk Chair (lower seat so seated person is clearly shorter than standing) */
         '<g class="rm-chair">' +
-          '<path class="rm-ink" d="M 100 190 L 128 190" />' +
-          '<path class="rm-ink" d="M 127 190 Q 132 172 130 154" />' +
-          '<line class="rm-ink" x1="114" y1="190" x2="114" y2="220" />' +
-          '<path class="rm-ink" d="M 114 220 L 101 226 M 114 220 L 127 226 M 114 220 L 114 226" />' +
-          '<circle class="rm-dot" cx="101" cy="227" r="1.4" />' +
+          '<path class="rm-ink" d="M 100 198 L 128 198" />' +
+          '<path class="rm-ink" d="M 127 198 Q 131 182 129 166" />' +
+          '<line class="rm-ink" x1="114" y1="198" x2="114" y2="221" />' +
+          '<path class="rm-ink" d="M 114 221 L 102 226 M 114 221 L 126 226 M 114 221 L 114 226" />' +
+          '<circle class="rm-dot" cx="102" cy="227" r="1.4" />' +
           '<circle class="rm-dot" cx="114" cy="227" r="1.4" />' +
-          '<circle class="rm-dot" cx="127" cy="227" r="1.4" />' +
+          '<circle class="rm-dot" cx="126" cy="227" r="1.4" />' +
         '</g>' +
 
-        /* Seated Programmer (#rm-coder) — visible ONLY in CODING */
+        /* Seated Programmer (#rm-coder) — shorter seated legs & torso */
         '<g id="rm-coder">' +
           /* Seated legs */
-          '<path class="rm-ink" d="M 114 185 L 95 189 L 92 224 L 85 224" />' +
-          '<path class="rm-ink-thin" d="M 114 186 L 99 192 L 98 224 L 91 224" />' +
-          /* Torso leaning slightly toward screen */
-          '<path class="rm-ink" d="M 114 185 Q 116 166 111 148" />' +
+          '<path class="rm-ink" d="M 114 195 L 96 198 L 93 225 L 86 225" />' +
+          '<path class="rm-ink-thin" d="M 114 196 L 100 200 L 99 225 L 92 225" />' +
+          /* Shorter seated torso leaning slightly toward screen */
+          '<path class="rm-ink" d="M 114 195 Q 115 178 110 164" />' +
           /* Head facing left toward monitor */
           '<g class="rm-coder-head">' +
-            '<circle class="rm-ink" cx="108" cy="136" r="10.5" />' +
-            '<path class="rm-ink-thin" d="M 102 127 Q 108 122 115 128" />' +
-            '<circle class="rm-dot" cx="103" cy="135" r="1.2" />' +
+            '<circle class="rm-ink" cx="108" cy="153" r="9.5" />' +
+            '<path class="rm-ink-thin" d="M 102 145 Q 108 140 114 146" />' +
+            '<circle class="rm-dot" cx="103" cy="152" r="1.2" />' +
             /* Minimalist glasses glint */
-            '<path class="rm-ink-thin" d="M 99 135 L 105 135" />' +
+            '<path class="rm-ink-thin" d="M 100 152 L 105 152" />' +
           '</g>' +
           /* Typing arms */
           '<g id="rm-coder-typing-arms">' +
             '<g class="rm-coder-arm-r">' +
-              '<path class="rm-ink-thin" d="M 112 152 L 100 164 L 84 162" />' +
+              '<path class="rm-ink-thin" d="M 111 168 L 100 177 L 84 175" />' +
             '</g>' +
             '<g class="rm-coder-arm-l">' +
-              '<path class="rm-ink" d="M 112 152 L 99 166 L 80 163" />' +
+              '<path class="rm-ink" d="M 111 168 L 99 179 L 80 176" />' +
             '</g>' +
           '</g>' +
           /* Coffee sipping pose (shown ONLY at 20s for ~3.2s) */
           '<g id="rm-coder-sip" class="rm-coder-sip rm-actor-hidden">' +
-            '<path class="rm-ink-thin" d="M 112 152 L 102 164 L 91 163" />' +
-            '<path class="rm-ink" d="M 111 153 L 99 156 L 96 144" />' +
-            '<path class="rm-ink-thin" d="M 88 137 L 88 146 L 96 146 L 96 137 Z" />' +
-            '<path class="rm-ink-thin" d="M 96 139 C 99 139 99 144 96 144" />' +
-            '<path class="rm-ink-thin rm-steam-1" d="M 91 134 Q 89 130 92 127" />' +
+            '<path class="rm-ink-thin" d="M 111 168 L 102 177 L 91 176" />' +
+            '<path class="rm-ink" d="M 110 169 L 99 171 L 96 160" />' +
+            '<path class="rm-ink-thin" d="M 88 153 L 88 162 L 96 162 L 96 153 Z" />' +
+            '<path class="rm-ink-thin" d="M 96 155 C 99 155 99 160 96 160" />' +
+            '<path class="rm-ink-thin rm-steam-1" d="M 91 150 Q 89 146 92 143" />' +
           '</g>' +
         '</g>' +
 
