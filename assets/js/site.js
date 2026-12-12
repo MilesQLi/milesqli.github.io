@@ -357,4 +357,50 @@
       window.addEventListener('pagehide', () => cancelAnimationFrame(rafId));
     }
   }
+
+  /* ---------- 6. Hero Avatar Wink (2s every 60s) ---------- */
+  const avatarImg = document.querySelector('img.hero-editorial__avatar[data-wink-src]');
+  if (avatarImg) {
+    const normalSrc = avatarImg.getAttribute('src');
+    const winkSrc = avatarImg.getAttribute('data-wink-src');
+    if (normalSrc && winkSrc) {
+      const preload = new Image();
+      preload.src = winkSrc;
+
+      let winkRestoreTimer = null;
+      const reducedMotion = () =>
+        Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      const endWink = () => {
+        if (winkRestoreTimer !== null) {
+          clearTimeout(winkRestoreTimer);
+          winkRestoreTimer = null;
+        }
+        if (avatarImg.getAttribute('src') !== normalSrc) {
+          avatarImg.setAttribute('src', normalSrc);
+        }
+      };
+
+      const triggerWink = () => {
+        if (currentAnimations() === 'off' || reducedMotion() || document.visibilityState === 'hidden') {
+          return;
+        }
+        avatarImg.setAttribute('src', winkSrc);
+        if (winkRestoreTimer !== null) clearTimeout(winkRestoreTimer);
+        winkRestoreTimer = setTimeout(endWink, 2000);
+      };
+
+      const winkInterval = setInterval(triggerWink, 60000);
+
+      window.addEventListener('milesqli:animations-change', (evt) => {
+        if (evt && evt.detail && !evt.detail.enabled) {
+          endWink();
+        }
+      });
+      window.addEventListener('pagehide', () => {
+        clearInterval(winkInterval);
+        endWink();
+      });
+    }
+  }
 })();

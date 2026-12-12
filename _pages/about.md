@@ -26,7 +26,7 @@ redirect_from:
 </div>
 </div>
 <aside class="hero-aside">
-<img class="hero-editorial__avatar" src="{{ '/images/IMG_6635.JPG' | relative_url }}" alt="Miles Q. Li">
+<img class="hero-editorial__avatar" src="{{ '/images/IMG_6635.JPG' | relative_url }}" data-wink-src="{{ '/images/IMG_6635_wink.png' | relative_url }}" alt="Miles Q. Li">
 <div class="hero-aside__info">
 <p class="hero-aside__motto">Making agents capable, and knowing when they go wrong.</p>
 <div class="hero-aside__affils">
