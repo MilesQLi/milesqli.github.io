@@ -387,7 +387,7 @@
         }
         avatarImg.setAttribute('src', winkSrc);
         if (winkRestoreTimer !== null) clearTimeout(winkRestoreTimer);
-        winkRestoreTimer = setTimeout(endWink, 2000);
+        winkRestoreTimer = setTimeout(endWink, 1000);
       };
 
       const winkInterval = setInterval(triggerWink, 60000);
