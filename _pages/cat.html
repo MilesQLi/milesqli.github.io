@@ -27,9 +27,13 @@ excerpt: "Raise a cozy digital cat from a tiny kitten, saved in your browser coo
       </form>
       <span id="cat-stage-pill" class="cat-pill cat-pill--stage">Newborn Kitten</span>
       <span id="cat-cookie-pill" class="cat-pill cat-pill--cookie">Saved in cookie</span>
+      <span id="cat-eaten-pill" class="cat-pill cat-pill--eaten" hidden>0 words nibbled</span>
     </div>
 
     <div class="cat-header__controls">
+      <button id="cat-roam-toggle" class="cat-util-btn" type="button" aria-pressed="true">
+        Roam: On
+      </button>
       <button id="cat-sound-toggle" class="cat-util-btn" type="button" aria-pressed="false">
         Sound: Off
       </button>
@@ -189,159 +193,10 @@ excerpt: "Raise a cozy digital cat from a tiny kitten, saved in your browser coo
               <path d="M94 -2 L95.5 2 L99.5 3.5 L95.5 5 L94 9 L92.5 5 L88.5 3.5 L92.5 2 Z" fill="var(--accent)" />
             </g>
           </g>
-
-          <!-- Center: Clickable Digital Cat -->
-          <g
-            id="cat-character"
-            class="cat-character"
-            role="button"
-            tabindex="0"
-            aria-label="Pet your cat"
-          >
-            <!-- Soft ground shadow -->
-            <ellipse class="cat-shadow" cx="320" cy="316" rx="56" ry="12" fill="var(--room-shadow)" opacity="0.26" />
-
-            <!-- Scalable Cat Rig anchored at bottom center (320, 312) -->
-            <g id="cat-rig" class="cat-rig">
-              <g class="cat-body-group">
-                <!-- Tail -->
-                <path
-                  class="cat-tail"
-                  d="M362 292 C398 292 414 260 404 234 C398 219 384 218 386 230 C388 242 388 266 362 276"
-                  fill="none"
-                  stroke="var(--cat-fur)"
-                  stroke-width="15"
-                  stroke-linecap="round"
-                />
-                <path
-                  class="cat-tail-tip"
-                  d="M404 234 C398 219 384 218 386 230"
-                  fill="none"
-                  stroke="var(--cat-fur-light)"
-                  stroke-width="15"
-                  stroke-linecap="round"
-                />
-                <path
-                  class="cat-tail-stroke"
-                  d="M362 292 C398 292 414 260 404 234 C398 219 384 218 386 230"
-                  fill="none"
-                  stroke="var(--cat-outline)"
-                  stroke-opacity="0.35"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                />
-
-                <!-- Torso -->
-                <ellipse cx="320" cy="272" rx="50" ry="42" fill="var(--cat-fur)" stroke="var(--cat-outline)" stroke-width="2.2" />
-                <!-- Cream belly patch -->
-                <ellipse cx="320" cy="281" rx="28" ry="27" fill="var(--cat-fur-light)" />
-
-                <!-- Front Paws -->
-                <ellipse cx="298" cy="306" rx="14" ry="10" fill="var(--cat-fur-light)" stroke="var(--cat-outline)" stroke-width="2" />
-                <ellipse cx="342" cy="306" rx="14" ry="10" fill="var(--cat-fur-light)" stroke="var(--cat-outline)" stroke-width="2" />
-                <line x1="295" y1="305" x2="295" y2="313" stroke="var(--cat-outline)" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />
-                <line x1="302" y1="305" x2="302" y2="313" stroke="var(--cat-outline)" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />
-                <line x1="338" y1="305" x2="338" y2="313" stroke="var(--cat-outline)" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />
-                <line x1="345" y1="305" x2="345" y2="313" stroke="var(--cat-outline)" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round" />
-
-                <!-- Head Group -->
-                <g class="cat-head">
-                  <!-- Left Ear -->
-                  <g class="cat-ear cat-ear--left">
-                    <path d="M276 208 L266 164 L305 186 Z" fill="var(--cat-fur)" stroke="var(--cat-outline)" stroke-width="2.2" stroke-linejoin="round" />
-                    <path d="M279 201 L273 175 L297 189 Z" fill="var(--cat-ear-inner)" />
-                  </g>
-                  <!-- Right Ear -->
-                  <g class="cat-ear cat-ear--right">
-                    <path d="M364 208 L374 164 L335 186 Z" fill="var(--cat-fur)" stroke="var(--cat-outline)" stroke-width="2.2" stroke-linejoin="round" />
-                    <path d="M361 201 L367 175 L343 189 Z" fill="var(--cat-ear-inner)" />
-                  </g>
-
-                  <!-- Head Shape -->
-                  <ellipse cx="320" cy="216" rx="54" ry="44" fill="var(--cat-fur)" stroke="var(--cat-outline)" stroke-width="2.2" />
-
-                  <!-- Forehead tabby stripes -->
-                  <path d="M312 175 L314 188 M320 173 L320 190 M328 175 L326 188" stroke="var(--cat-stripe)" stroke-width="3" stroke-linecap="round" opacity="0.72" />
-
-                  <!-- Cheek blush -->
-                  <g class="cat-blush">
-                    <ellipse cx="284" cy="228" rx="9" ry="5" fill="#e88a8a" opacity="0.45" />
-                    <ellipse cx="356" cy="228" rx="9" ry="5" fill="#e88a8a" opacity="0.45" />
-                  </g>
-
-                  <!-- Eyes: Normal -->
-                  <g class="cat-eyes cat-eyes--normal">
-                    <circle cx="298" cy="214" r="7.2" fill="var(--cat-eye)" />
-                    <circle cx="342" cy="214" r="7.2" fill="var(--cat-eye)" />
-                    <circle cx="295.5" cy="211.5" r="2.4" fill="#ffffff" />
-                    <circle cx="339.5" cy="211.5" r="2.4" fill="#ffffff" />
-                    <circle cx="300.5" cy="216.5" r="1.1" fill="#ffffff" opacity="0.8" />
-                    <circle cx="344.5" cy="216.5" r="1.1" fill="#ffffff" opacity="0.8" />
-                  </g>
-
-                  <!-- Eyes: Happy / Purring -->
-                  <g class="cat-eyes cat-eyes--happy">
-                    <path d="M290 216 Q298 206 306 216" fill="none" stroke="var(--cat-eye)" stroke-width="3" stroke-linecap="round" />
-                    <path d="M334 216 Q342 206 350 216" fill="none" stroke="var(--cat-eye)" stroke-width="3" stroke-linecap="round" />
-                  </g>
-
-                  <!-- Eyes: Sleepy -->
-                  <g class="cat-eyes cat-eyes--sleepy">
-                    <path d="M290 215 Q298 221 306 215" fill="none" stroke="var(--cat-eye)" stroke-width="2.8" stroke-linecap="round" />
-                    <path d="M334 215 Q342 221 350 215" fill="none" stroke="var(--cat-eye)" stroke-width="2.8" stroke-linecap="round" />
-                  </g>
-
-                  <!-- Eyes: Sick -->
-                  <g class="cat-eyes cat-eyes--sick">
-                    <path d="M292 209 L304 220 M304 209 L292 220" stroke="var(--cat-eye)" stroke-width="2.6" stroke-linecap="round" />
-                    <path d="M336 209 L348 220 M348 209 L336 220" stroke="var(--cat-eye)" stroke-width="2.6" stroke-linecap="round" />
-                  </g>
-
-                  <!-- Nose -->
-                  <polygon points="315,224 325,224 320,230" fill="#d97b7b" />
-
-                  <!-- Mouth: Smile -->
-                  <path class="cat-mouth cat-mouth--smile" d="M311 234 Q315.5 239 320 233 Q324.5 239 329 234" fill="none" stroke="var(--cat-outline)" stroke-width="2.1" stroke-linecap="round" />
-                  <!-- Mouth: Eating/Drinking -->
-                  <ellipse class="cat-mouth cat-mouth--open" cx="320" cy="236" rx="5.5" ry="4.5" fill="#c96b6b" stroke="var(--cat-outline)" stroke-width="1.6" />
-                  <!-- Mouth: Sick / Hungry -->
-                  <path class="cat-mouth cat-mouth--worried" d="M312 238 Q320 232 328 238" fill="none" stroke="var(--cat-outline)" stroke-width="2.1" stroke-linecap="round" />
-
-                  <!-- Whiskers -->
-                  <g stroke="var(--cat-outline)" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round">
-                    <line x1="254" y1="219" x2="276" y2="222" />
-                    <line x1="252" y1="228" x2="276" y2="228" />
-                    <line x1="256" y1="237" x2="277" y2="234" />
-                    <line x1="386" y1="219" x2="364" y2="222" />
-                    <line x1="388" y1="228" x2="364" y2="228" />
-                    <line x1="384" y1="237" x2="363" y2="234" />
-                  </g>
-
-                  <!-- Sick Thermometer & Sweat Drop -->
-                  <g class="cat-sick-props">
-                    <path d="M358 190 C358 190 364 198 364 202 A6 6 0 1 1 352 202 C352 198 358 190 358 190 Z" fill="#72c7df" opacity="0.9" />
-                    <g transform="translate(324, 236) rotate(22)">
-                      <rect x="0" y="-3" width="32" height="6" rx="3" fill="#ffffff" stroke="var(--cat-outline)" stroke-width="1.4" />
-                      <rect x="14" y="-1.5" width="14" height="3" rx="1.5" fill="#dc4c4c" />
-                      <circle cx="30" cy="0" r="3.5" fill="#dc4c4c" />
-                    </g>
-                  </g>
-                </g>
-              </g>
-            </g>
-
-            <!-- Syringe micro-animation (shown briefly on cure) -->
-            <g id="cat-syringe" class="cat-syringe" aria-hidden="true">
-              <g transform="translate(362, 232) rotate(-32)">
-                <line x1="-14" y1="0" x2="0" y2="0" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" />
-                <rect x="0" y="-6" width="32" height="12" rx="2.5" fill="var(--surface)" stroke="var(--teal)" stroke-width="1.8" />
-                <rect x="3" y="-4" width="16" height="8" rx="1" fill="var(--teal)" opacity="0.55" />
-                <line x1="32" y1="0" x2="44" y2="0" stroke="var(--teal)" stroke-width="2.5" />
-                <line x1="44" y1="-6" x2="44" y2="6" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" />
-              </g>
-            </g>
-          </g>
         </svg>
+
+        <!-- Portable Cat Actor Overlay (aligned with 640x380 room SVG) -->
+        <div id="cat-room-actor-layer" class="cat-room-actor-layer"></div>
 
         <!-- Floating Particles Overlay -->
         <div id="cat-particles" class="cat-particles" aria-hidden="true"></div>
@@ -349,6 +204,8 @@ excerpt: "Raise a cozy digital cat from a tiny kitten, saved in your browser coo
 
       <div class="cat-stage-footer">
         <span>Click your cat to pet</span>
+        <span class="cat-stage-footer__sep" aria-hidden="true">&middot;</span>
+        <span>Click floor to call</span>
         <span class="cat-stage-footer__sep" aria-hidden="true">&middot;</span>
         <span>Keys <kbd>1</kbd>&ndash;<kbd>6</kbd> for quick care</span>
       </div>
