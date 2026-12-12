@@ -568,12 +568,106 @@
     }
   }
 
+  function stripSvgIds(markup) {
+    return markup.replace(/\bid="([^"]+)"/g, 'data-intro-id="$1"');
+  }
+
+  function flashAnimButton() {
+    var btn = document.getElementById('anim-toggle');
+    if (!btn) return;
+    btn.classList.remove('is-flash');
+    void btn.offsetWidth;
+    btn.classList.add('is-flash');
+    window.setTimeout(function () {
+      btn.classList.remove('is-flash');
+    }, 2200);
+  }
+
+  function runOpeningIntro(prefersReducedMotion) {
+    var htmlEl = document.documentElement;
+    if (!htmlEl.classList.contains('is-anim-intro')) return;
+    if (prefersReducedMotion() || htmlEl.dataset.animations === 'on') {
+      htmlEl.classList.remove('is-anim-intro', 'is-anim-intro-reveal');
+      return;
+    }
+
+    try {
+      sessionStorage.setItem('milesqli-intro-seen', '1');
+    } catch (_) {}
+
+    var overlay = document.createElement('div');
+    overlay.id = 'rm-intro-overlay';
+    overlay.className = 'rm-intro-overlay';
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.innerHTML =
+      '<div class="rm-intro-piece rm-intro-piece--left">' +
+        stripSvgIds(buildLeftSceneSVG()) +
+      '</div>' +
+      '<div class="rm-intro-piece rm-intro-piece--right">' +
+        stripSvgIds(buildRightSceneSVG()) +
+      '</div>';
+
+    /* Show both live animations during the centered intro preview */
+    var introSleeper = overlay.querySelector('[data-intro-id="rm-sleeper"]');
+    var introDream = overlay.querySelector('[data-intro-id="rm-dream-bubble"]');
+    var introEmptyBlanket = overlay.querySelector('[data-intro-id="rm-empty-blanket"]');
+    if (introSleeper) introSleeper.classList.remove('rm-actor-hidden');
+    if (introDream) introDream.classList.remove('rm-actor-hidden');
+    if (introEmptyBlanket) introEmptyBlanket.classList.add('rm-actor-hidden');
+
+    document.body.appendChild(overlay);
+
+    var finished = false;
+    var partTimer = null;
+    var revealTimer = null;
+    var endTimer = null;
+
+    function finishIntro(shouldFlash) {
+      if (finished) return;
+      finished = true;
+      window.clearTimeout(partTimer);
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(endTimer);
+      htmlEl.classList.remove('is-anim-intro', 'is-anim-intro-reveal');
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      if (shouldFlash && htmlEl.dataset.animations !== 'on') {
+        flashAnimButton();
+      }
+    }
+
+    partTimer = window.setTimeout(function () {
+      if (finished) return;
+      overlay.classList.add('is-parting');
+      revealTimer = window.setTimeout(function () {
+        if (finished) return;
+        htmlEl.classList.add('is-anim-intro-reveal');
+      }, 260);
+      endTimer = window.setTimeout(function () {
+        finishIntro(true);
+      }, 1220);
+    }, 1050);
+
+    window.addEventListener('milesqli:animations-change', function () {
+      finishIntro(false);
+    }, { once: true });
+
+    document.addEventListener('keydown', function (evt) {
+      if (evt.key === 'Escape') finishIntro(true);
+    }, { once: true });
+  }
+
   function init() {
     if (typeof window === 'undefined' || typeof document === 'undefined') return null;
-    if (!isResearchMarginPage(window.location.pathname)) return null;
+    if (!isResearchMarginPage(window.location.pathname)) {
+      document.documentElement.classList.remove('is-anim-intro', 'is-anim-intro-reveal');
+      return null;
+    }
 
     var pageMain = document.querySelector('.page-main');
-    if (!pageMain) return null;
+    if (!pageMain) {
+      document.documentElement.classList.remove('is-anim-intro', 'is-anim-intro-reveal');
+      return null;
+    }
 
     /* Avoid double initialization */
     if (document.getElementById('rm-diorama')) return null;
@@ -585,6 +679,8 @@
     function prefersReducedMotion() {
       return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
     }
+
+    runOpeningIntro(prefersReducedMotion);
 
     var container = document.createElement('div');
     container.id = 'rm-diorama';

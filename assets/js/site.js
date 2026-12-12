@@ -37,7 +37,7 @@
   const animBtn = document.getElementById('anim-toggle');
 
   function currentAnimations() {
-    return htmlEl.dataset.animations === 'off' ? 'off' : 'on';
+    return htmlEl.dataset.animations === 'on' ? 'on' : 'off';
   }
 
   function applyAnimations(mode, persist) {

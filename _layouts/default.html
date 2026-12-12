@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light" data-animations="on">
+<html lang="en" data-theme="light" data-animations="off">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,8 +17,15 @@
             document.documentElement.dataset.theme = 'dark';
           }
           var savedAnim = localStorage.getItem('milesqli-animations');
-          if (savedAnim === 'off' || savedAnim === 'on') {
-            document.documentElement.dataset.animations = savedAnim;
+          var animMode = savedAnim === 'on' ? 'on' : 'off';
+          document.documentElement.dataset.animations = animMode;
+          var p = window.location.pathname || '/';
+          var isResearch = p === '/' || p === '/index.html' || p.indexOf('/publications') === 0 || p.indexOf('/talks') === 0 || p.indexOf('/cv') === 0;
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          var navEntries = window.performance && window.performance.getEntriesByType ? window.performance.getEntriesByType('navigation') : [];
+          var isReload = navEntries && navEntries.length > 0 && navEntries[0].type === 'reload';
+          if (animMode === 'off' && isResearch && !reduce && (isReload || !sessionStorage.getItem('milesqli-intro-seen'))) {
+            document.documentElement.classList.add('is-anim-intro');
           }
         } catch (_) {}
       })();
@@ -61,7 +68,7 @@
             {% endif %}
             <a class="nav__link{% if is_active %} is-active{% endif %}" href="{{ link.url | relative_url }}"{% if is_active %} aria-current="page"{% endif %}>{{ link.title }}</a>
           {% endfor %}
-          <button id="anim-toggle" class="theme-toggle" type="button" aria-pressed="true" aria-label="Turn animations off">Anim: On</button>
+          <button id="anim-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Turn animations on">Anim: Off</button>
           <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to dark theme">Dark</button>
         </nav>
       </div>
