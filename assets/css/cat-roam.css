@@ -199,23 +199,23 @@ html[data-theme="dark"] {
   opacity: 1;
 }
 
-/* Walk state: true 4-legged diagonal feline gait */
+/* Walk state: true 4-legged diagonal feline gait synced to live speed */
 .cat-actor[data-state="walk"] .cat-actor-body {
-  animation: cat-actor-walk-bob 0.24s ease-in-out infinite;
+  animation: cat-actor-walk-bob calc(var(--cat-gait-duration, 0.46s) * 0.5) ease-in-out infinite;
 }
 
 .cat-actor[data-state="walk"] .cat-actor-leg--fn,
 .cat-actor[data-state="walk"] .cat-actor-leg--bf {
-  animation: cat-actor-leg-stride-a 0.48s ease-in-out infinite;
+  animation: cat-actor-leg-stride-a var(--cat-gait-duration, 0.46s) ease-in-out infinite;
 }
 
 .cat-actor[data-state="walk"] .cat-actor-leg--ff,
 .cat-actor[data-state="walk"] .cat-actor-leg--bn {
-  animation: cat-actor-leg-stride-b 0.48s ease-in-out infinite;
+  animation: cat-actor-leg-stride-b var(--cat-gait-duration, 0.46s) ease-in-out infinite;
 }
 
 .cat-actor[data-state="walk"] .cat-actor-tail {
-  animation: cat-actor-tail-sway 1.2s ease-in-out infinite;
+  animation: cat-actor-tail-sway calc(var(--cat-gait-duration, 0.46s) * 2.4) ease-in-out infinite;
 }
 
 /* Nap state: curled low on the ground */

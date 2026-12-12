@@ -2,10 +2,10 @@
   'use strict';
 
   var STAGE_SPEEDS = {
-    newborn: 88,
-    kitten: 102,
-    young: 116,
-    adult: 128
+    newborn: 92,
+    kitten: 112,
+    young: 132,
+    adult: 148
   };
 
   function prefersReducedMotion() {
@@ -216,15 +216,19 @@
       }
       walkTarget = null;
       lastFrameTs = 0;
+      el.style.removeProperty('--cat-gait-duration');
       if (currentState === 'walk') {
         currentState = isSick ? 'sick' : 'idle';
         el.setAttribute('data-state', currentState);
       }
     }
 
-    function getWalkSpeed(overrideSpeed) {
-      if (typeof overrideSpeed === 'number' && overrideSpeed > 0) return overrideSpeed;
-      var base = STAGE_SPEEDS[stageId] || 100;
+    function getWalkSpeed(overrideSpeed, gait) {
+      var base = (typeof overrideSpeed === 'number' && overrideSpeed > 0)
+        ? overrideSpeed
+        : (STAGE_SPEEDS[stageId] || 120);
+      if (gait === 'trot') base *= 1.55;
+      else if (gait === 'stalk') base *= 0.72;
       if (isSick) base *= 0.5;
       if (prefersReducedMotion()) base *= 0.78;
       return base;
@@ -239,17 +243,24 @@
       var dt = Math.min(0.05, Math.max(0.001, (ts - lastFrameTs) / 1000));
       lastFrameTs = ts;
 
-      var dx = walkTarget.x - pos.x;
-      var dy = walkTarget.y - pos.y;
-      var dist = Math.sqrt(dx * dx + dy * dy);
-      var tol = walkTarget.tolerance;
-
-      if (Math.abs(dx) > 3) {
-        setFacing(dx < 0 ? 'left' : 'right');
+      // Handle brief curious mid-stroll pause
+      if (walkTarget.pauseLeft > 0) {
+        walkTarget.pauseLeft -= dt;
+        if (walkTarget.pauseLeft <= 0) {
+          walkTarget.pauseLeft = 0;
+          currentState = 'walk';
+          el.setAttribute('data-state', 'walk');
+        }
+        rafId = window.requestAnimationFrame(stepWalk);
+        return;
       }
 
-      if (dist <= tol) {
+      var total = walkTarget.totalDist;
+      var remaining = Math.max(0, total - walkTarget.traveled);
+
+      if (remaining <= walkTarget.tolerance) {
         setPosition(walkTarget.x, walkTarget.y);
+        el.style.removeProperty('--cat-gait-duration');
         var arrived = walkTarget;
         walkTarget = null;
         rafId = null;
@@ -262,9 +273,52 @@
         return;
       }
 
-      var speed = getWalkSpeed(walkTarget.speed);
-      var step = Math.min(dist, speed * dt);
-      setPosition(pos.x + (dx / dist) * step, pos.y + (dy / dist) * step);
+      var progress = total > 0 ? walkTarget.traveled / total : 1;
+
+      // Trigger one optional brief curious pause mid-stroll
+      if (walkTarget.pauseAt > 0 && !walkTarget.didPause && progress >= walkTarget.pauseAt) {
+        walkTarget.didPause = true;
+        walkTarget.pauseLeft = 0.42 + Math.random() * 0.48;
+        currentState = 'idle';
+        el.setAttribute('data-state', 'idle');
+        rafId = window.requestAnimationFrame(stepWalk);
+        return;
+      }
+
+      // Smooth acceleration (ease-in) and natural braking (ease-out)
+      var accelRamp = Math.min(1, walkTarget.traveled / 58);
+      var easeIn = 0.34 + 0.66 * (1 - Math.pow(1 - accelRamp, 2));
+      var decelWindow = walkTarget.gait === 'stalk' ? 110 : 78;
+      var decelRamp = Math.min(1, remaining / decelWindow);
+      var easeOut = 0.26 + 0.74 * Math.sqrt(decelRamp);
+
+      // Rhythmic hind-leg push-off pulse coupled to stride phase
+      var baseSpeed = walkTarget.baseSpeed * walkTarget.moodFactor;
+      var strideFreq = walkTarget.gait === 'trot' ? 17.5 : (walkTarget.gait === 'stalk' ? 9.5 : 12.8);
+      walkTarget.stridePhase += dt * strideFreq * Math.max(0.45, Math.min(easeIn, easeOut));
+      var pulseAmp = prefersReducedMotion() ? 0 : (walkTarget.gait === 'trot' ? 0.2 : 0.14);
+      var stridePulse = 1 + pulseAmp * Math.sin(walkTarget.stridePhase);
+
+      var curSpeed = Math.max(22, baseSpeed * Math.min(easeIn, easeOut) * stridePulse);
+
+      // Sync CSS four-leg gait duration to instantaneous speed (prevents ice-skating)
+      var gaitSec = Math.max(0.24, Math.min(0.64, 54 / curSpeed));
+      el.style.setProperty('--cat-gait-duration', gaitSec.toFixed(3) + 's');
+
+      var step = Math.min(remaining, curSpeed * dt);
+      walkTarget.traveled += step;
+
+      var t = total > 0 ? Math.min(1, walkTarget.traveled / total) : 1;
+      var arcOffset = walkTarget.arcAmp * Math.sin(t * Math.PI);
+      var nextX = walkTarget.startX + walkTarget.dirX * walkTarget.traveled + walkTarget.perpX * arcOffset;
+      var nextY = walkTarget.startY + walkTarget.dirY * walkTarget.traveled + walkTarget.perpY * arcOffset;
+
+      var moveDx = nextX - pos.x;
+      if (Math.abs(moveDx) > 0.4) {
+        setFacing(moveDx < 0 ? 'left' : 'right');
+      }
+
+      setPosition(nextX, nextY);
       rafId = window.requestAnimationFrame(stepWalk);
     }
 
@@ -274,15 +328,15 @@
       window.clearTimeout(stateTimer);
       stateTimer = null;
 
-      var onArrive = typeof walkOpts === 'function' ? walkOpts : (walkOpts && walkOpts.onArrive);
-      var speed = walkOpts && typeof walkOpts === 'object' ? walkOpts.speed : null;
-      var tolerance = walkOpts && typeof walkOpts === 'object' && typeof walkOpts.tolerance === 'number'
-        ? walkOpts.tolerance
-        : 6;
+      var optsObj = walkOpts && typeof walkOpts === 'object' ? walkOpts : {};
+      var onArrive = typeof walkOpts === 'function' ? walkOpts : optsObj.onArrive;
+      var speed = optsObj.speed || null;
+      var tolerance = typeof optsObj.tolerance === 'number' ? optsObj.tolerance : 6;
 
       var dx = x - pos.x;
       var dy = y - pos.y;
-      if (Math.sqrt(dx * dx + dy * dy) <= tolerance) {
+      var totalDist = Math.sqrt(dx * dx + dy * dy);
+      if (totalDist <= tolerance) {
         setPosition(x, y);
         if (typeof onArrive === 'function') onArrive();
         return;
@@ -292,10 +346,36 @@
         setFacing(dx < 0 ? 'left' : 'right');
       }
 
+      var gait = optsObj.gait || (totalDist > 380 && !isSick ? 'trot' : 'stroll');
+      var baseSpeed = getWalkSpeed(speed, gait);
+      var dirX = dx / totalDist;
+      var dirY = dy / totalDist;
+      var perpX = -dirY;
+      var perpY = dirX;
+      var arcAmp = (!prefersReducedMotion() && totalDist > 90)
+        ? Math.min(22, totalDist * 0.065) * (Math.random() < 0.5 ? 1 : -1)
+        : 0;
+      var allowPause = !optsObj.noPause && gait === 'stroll' && !isSick && totalDist > 240 && Math.random() < 0.35;
+
       walkTarget = {
+        startX: pos.x,
+        startY: pos.y,
         x: x,
         y: y,
-        speed: speed,
+        dirX: dirX,
+        dirY: dirY,
+        perpX: perpX,
+        perpY: perpY,
+        totalDist: totalDist,
+        traveled: 0,
+        arcAmp: arcAmp,
+        gait: gait,
+        baseSpeed: baseSpeed,
+        moodFactor: 0.88 + Math.random() * 0.28,
+        stridePhase: Math.random() * Math.PI * 2,
+        pauseAt: allowPause ? (0.35 + Math.random() * 0.3) : 0,
+        didPause: false,
+        pauseLeft: 0,
         tolerance: tolerance,
         onArrive: onArrive
       };

@@ -324,33 +324,34 @@
     actor.mount(el.actorLayer);
     syncActorScaleAndPosition();
 
-    function walkToRoomSpot(rx, ry, onArrive) {
+    function walkToRoomSpot(rx, ry, onArrive, extraOpts) {
       var clampedX = Store.clamp(rx, FLOOR_BOUNDS.minX, FLOOR_BOUNDS.maxX);
       var clampedY = Store.clamp(ry, FLOOR_BOUNDS.minY, FLOOR_BOUNDS.maxY);
       var targetPx = roomToPx(clampedX, clampedY);
-      actor.walkTo(targetPx.x, targetPx.y, {
+      var walkOpts = {
         onArrive: function () {
           lastRoomPos = { x: clampedX, y: clampedY };
           if (typeof onArrive === 'function') onArrive();
         }
-      });
+      };
+      if (extraOpts && typeof extraOpts === 'object') {
+        if (extraOpts.gait) walkOpts.gait = extraOpts.gait;
+        if (extraOpts.noPause) walkOpts.noPause = extraOpts.noPause;
+      }
+      actor.walkTo(targetPx.x, targetPx.y, walkOpts);
     }
 
     var prevLayerW = el.actorLayer.clientWidth || ROOM_W;
     var prevLayerH = el.actorLayer.clientHeight || ROOM_H;
 
     function handleRoomResize() {
-      var s = getScale();
-      actor.el.style.setProperty('--cat-size-scale', computeCatScale(s.sx));
-      if (prevLayerW > 0 && prevLayerH > 0 && (s.w !== prevLayerW || s.h !== prevLayerH)) {
-        var cur = actor.getPosition();
-        var nextX = (cur.x / prevLayerW) * s.w;
-        var nextY = (cur.y / prevLayerH) * s.h;
-        lastRoomPos = { x: nextX / s.sx, y: nextY / s.sy };
-        actor.setPosition(nextX, nextY);
+      var curW = el.roomWrap.clientWidth || ROOM_W;
+      var curH = el.roomWrap.clientHeight || ROOM_H;
+      if (curW !== prevLayerW || curH !== prevLayerH) {
+        syncActorScaleAndPosition();
+        prevLayerW = curW;
+        prevLayerH = curH;
       }
-      prevLayerW = s.w;
-      prevLayerH = s.h;
     }
 
     if (typeof window.ResizeObserver === 'function') {
@@ -527,10 +528,10 @@
               actor.setState('idle');
               activeSequence = null;
               actor.setPaused(false);
-            });
-          }, 640);
-        }, 360);
-      });
+            }, { gait: 'trot', noPause: true });
+          }, 560);
+        }, 320);
+      }, { gait: 'trot', noPause: true });
     }
 
     function visitLitterBox() {
