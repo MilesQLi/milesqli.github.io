@@ -168,9 +168,11 @@ html[data-theme="dark"] {
 .cat-actor[data-state="eat"]     .cat-actor-eyes--happy,
 .cat-actor[data-state="nibble"]  .cat-actor-eyes--happy,
 .cat-actor[data-state="pet"]     .cat-actor-eyes--happy,
+.cat-actor[data-state="play"]    .cat-actor-eyes--happy,
 .cat-actor[data-state="sparkle"] .cat-actor-eyes--happy,
 .cat-actor[data-state="cured"]   .cat-actor-eyes--happy,
 .cat-actor[data-state="nap"]     .cat-actor-eyes--sleepy,
+.cat-actor[data-state="litter"]  .cat-actor-eyes--sleepy,
 .cat-actor[data-state="sick"]    .cat-actor-eyes--sick {
   opacity: 1;
 }
@@ -179,9 +181,11 @@ html[data-theme="dark"] {
 .cat-actor[data-state="idle"]    .cat-actor-mouth--smile,
 .cat-actor[data-state="walk"]    .cat-actor-mouth--smile,
 .cat-actor[data-state="pet"]     .cat-actor-mouth--smile,
+.cat-actor[data-state="play"]    .cat-actor-mouth--smile,
 .cat-actor[data-state="sparkle"] .cat-actor-mouth--smile,
 .cat-actor[data-state="cured"]   .cat-actor-mouth--smile,
-.cat-actor[data-state="nap"]     .cat-actor-mouth--smile {
+.cat-actor[data-state="nap"]     .cat-actor-mouth--smile,
+.cat-actor[data-state="litter"]  .cat-actor-mouth--smile {
   opacity: 1;
 }
 
@@ -258,6 +262,34 @@ html[data-theme="dark"] {
 .cat-actor[data-state="nibble"] .cat-actor-chomp {
   opacity: 1;
   animation: cat-actor-chomp-pop 0.45s ease-out infinite;
+}
+
+/* Play state: playful bat & hop at yarn ball */
+.cat-actor[data-state="play"] .cat-actor-body {
+  animation: cat-actor-play-hop 0.36s ease-in-out infinite;
+}
+
+.cat-actor[data-state="play"] .cat-actor-leg--fn {
+  animation: cat-actor-paw-bat 0.32s ease-in-out infinite;
+}
+
+.cat-actor[data-state="play"] .cat-actor-tail {
+  animation: cat-actor-tail-sway 0.7s ease-in-out infinite;
+}
+
+/* Litter state: subtle focused crouch in the litter box */
+.cat-actor[data-state="litter"] .cat-actor-body {
+  animation: none;
+  transform: translateY(10px) scaleY(0.92);
+}
+
+.cat-actor[data-state="litter"] .cat-actor-leg--bn,
+.cat-actor[data-state="litter"] .cat-actor-leg--bf {
+  transform: rotate(-26deg);
+}
+
+.cat-actor[data-state="litter"] .cat-actor-head {
+  transform: translate(-2px, 4px) rotate(4deg);
 }
 
 /* Pet, sparkle & cured states: happy feline arch */
@@ -576,6 +608,16 @@ html[data-theme="dark"] {
 @keyframes cat-actor-purr-bounce {
   0%, 100% { transform: translateY(0) scaleY(1); }
   50% { transform: translateY(-2.5px) scaleY(1.06); }
+}
+
+@keyframes cat-actor-play-hop {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  45% { transform: translateY(-7px) rotate(-3deg); }
+}
+
+@keyframes cat-actor-paw-bat {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(-64deg); }
 }
 
 @keyframes cat-actor-shiver {

@@ -2,14 +2,17 @@
   'use strict';
 
   var TICK_MS = 15000;
-  var ROOM_W = 640;
-  var ROOM_H = 380;
-  var FLOOR_BOUNDS = { minX: 108, maxX: 522, minY: 292, maxY: 356 };
+  var BOWL_VISIBLE_MS = 5500;
+  var ROOM_W = 1040;
+  var ROOM_H = 460;
+  var FLOOR_BOUNDS = { minX: 90, maxX: 940, minY: 325, maxY: 430 };
+  var YARN_BOUNDS = { minX: 480, maxX: 790, minY: 338, maxY: 422 };
   var SPOTS = {
-    rug: { x: 320, y: 324 },
-    bowl: { x: 184, y: 334 },
-    litter: { x: 432, y: 326 },
-    sunbeam: { x: 254, y: 322 }
+    rug: { x: 420, y: 374 },
+    foodBowl: { x: 165, y: 376 },
+    drinkBowl: { x: 260, y: 388 },
+    litter: { x: 895, y: 362 },
+    sunbeam: { x: 420, y: 370 }
   };
 
   /* ---------- Optional Web Audio Synthesizer ---------- */
@@ -94,6 +97,8 @@
     var el = {
       roomWrap: roomWrap,
       actorLayer: actorLayer,
+      yarnBall: document.getElementById('cat-yarn-ball'),
+      yarnSphere: document.querySelector('#cat-yarn-ball .cat-yarn-ball__sphere'),
       particles: document.getElementById('cat-particles'),
       bubble: document.getElementById('cat-bubble'),
       nameForm: document.getElementById('cat-rename-form'),
@@ -123,13 +128,22 @@
 
     var sound = createSoundEngine();
     var animTimer = null;
-    var bowlTimer = null;
+    var foodBowlTimer = null;
+    var drinkBowlTimer = null;
     var resetTimer = null;
+    var activityTimer = null;
+    var postMealLitterTimer = null;
+    var roomBehaviorTimer = null;
+    var yarnRollRaf = null;
     var confirmReset = false;
     var transientMood = null;
-    var transientBowl = 'empty';
+    var transientFoodBowl = 'empty';
+    var transientDrinkBowl = 'empty';
     var customBubble = null;
     var lastRoomPos = { x: SPOTS.rug.x, y: SPOTS.rug.y };
+    var yarnPos = { x: 650, y: 386 };
+    var yarnRot = 0;
+    var activeSequence = null;
 
     var now = Date.now();
     var loaded = Store.readCookieState(now);
@@ -165,9 +179,13 @@
       };
     }
 
+    function computeCatScale(sx) {
+      return Math.max(0.45, Math.min(0.88, sx * 0.84)).toFixed(3);
+    }
+
     function syncActorScaleAndPosition() {
       var s = getScale();
-      actor.el.style.setProperty('--cat-size-scale', Math.max(0.45, Math.min(1.15, s.sx)).toFixed(3));
+      actor.el.style.setProperty('--cat-size-scale', computeCatScale(s.sx));
       var p = roomToPx(lastRoomPos.x, lastRoomPos.y);
       actor.setPosition(p.x, p.y);
     }
@@ -205,7 +223,7 @@
 
     function handleRoomResize() {
       var s = getScale();
-      actor.el.style.setProperty('--cat-size-scale', Math.max(0.45, Math.min(1.15, s.sx)).toFixed(3));
+      actor.el.style.setProperty('--cat-size-scale', computeCatScale(s.sx));
       if (prevLayerW > 0 && prevLayerH > 0 && (s.w !== prevLayerW || s.h !== prevLayerH)) {
         var cur = actor.getPosition();
         var nextX = (cur.x / prevLayerW) * s.w;
@@ -223,6 +241,204 @@
     }
     window.addEventListener('resize', handleRoomResize);
 
+    /* ---------- Yarn Ball & Litter Box Sequences ---------- */
+    function applyYarnTransform() {
+      if (el.yarnBall) {
+        el.yarnBall.setAttribute('transform', 'translate(' + yarnPos.x.toFixed(1) + ', ' + yarnPos.y.toFixed(1) + ')');
+      }
+      if (el.yarnSphere) {
+        el.yarnSphere.setAttribute('transform', 'rotate(' + yarnRot.toFixed(1) + ')');
+      }
+    }
+
+    function stopYarnRoll() {
+      if (yarnRollRaf !== null) {
+        window.cancelAnimationFrame(yarnRollRaf);
+        yarnRollRaf = null;
+      }
+    }
+
+    function rollYarnTo(targetX, targetY) {
+      stopYarnRoll();
+      var startX = yarnPos.x;
+      var startY = yarnPos.y;
+      var startRot = yarnRot;
+      var dx = targetX - startX;
+      var dy = targetY - startY;
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      var rotDelta = (dx >= 0 ? 1 : -1) * Math.max(160, dist * 1.65);
+      var duration = 680;
+      var startTs = 0;
+
+      function step(ts) {
+        if (!startTs) startTs = ts;
+        var t = Math.min(1, (ts - startTs) / duration);
+        var eased = 1 - Math.pow(1 - t, 3);
+        yarnPos.x = startX + dx * eased;
+        yarnPos.y = startY + dy * eased;
+        yarnRot = startRot + rotDelta * eased;
+        applyYarnTransform();
+        if (t < 1) {
+          yarnRollRaf = window.requestAnimationFrame(step);
+        } else {
+          yarnRollRaf = null;
+        }
+      }
+
+      yarnRollRaf = window.requestAnimationFrame(step);
+    }
+
+    function pickNextYarnSpot() {
+      var best = { x: 650, y: 386 };
+      for (var tries = 0; tries < 8; tries += 1) {
+        var cx = YARN_BOUNDS.minX + Math.random() * (YARN_BOUNDS.maxX - YARN_BOUNDS.minX);
+        var cy = YARN_BOUNDS.minY + Math.random() * (YARN_BOUNDS.maxY - YARN_BOUNDS.minY);
+        var dx = cx - yarnPos.x;
+        var dy = cy - yarnPos.y;
+        best = { x: cx, y: cy };
+        if (Math.sqrt(dx * dx + dy * dy) >= 120) break;
+      }
+      return best;
+    }
+
+    function cancelActiveSequence() {
+      window.clearTimeout(activityTimer);
+      activityTimer = null;
+      if (activeSequence) {
+        activeSequence = null;
+        actor.setPaused(false);
+      }
+    }
+
+    function playWithYarn(isUserInitiated) {
+      if (state.sick) {
+        if (isUserInitiated) {
+          customBubble = state.name + ' feels too unwell to play right now — try Needle first!';
+          render();
+        }
+        return;
+      }
+      if (activeSequence === 'yarn') return;
+      cancelActiveSequence();
+      activeSequence = 'yarn';
+      actor.setPaused(true);
+
+      var curPx = actor.getPosition();
+      var curRoom = pxToRoom(curPx.x, curPx.y);
+      var approachSide = curRoom.x <= yarnPos.x ? -44 : 44;
+      var approachX = Store.clamp(yarnPos.x + approachSide, FLOOR_BOUNDS.minX, FLOOR_BOUNDS.maxX);
+      var approachY = Store.clamp(yarnPos.y + 4, FLOOR_BOUNDS.minY, FLOOR_BOUNDS.maxY);
+
+      walkToRoomSpot(approachX, approachY, function () {
+        if (activeSequence !== 'yarn') return;
+        actor.setFacing(yarnPos.x >= approachX ? 'right' : 'left');
+        actor.setState('play', 920);
+        actor.showThought('bat!', 900);
+        sound.play('chirp');
+
+        activityTimer = window.setTimeout(function () {
+          if (activeSequence !== 'yarn') return;
+          var nextSpot = pickNextYarnSpot();
+          rollYarnTo(nextSpot.x, nextSpot.y);
+
+          var prevStage = Store.getStage(state.exp);
+          state = Store.recordYarnPlay(state, Date.now());
+          var nextStage = Store.getStage(state.exp);
+          var stageUp = nextStage.id !== prevStage.id ? nextStage : null;
+          customBubble = stageUp
+            ? state.name + ' grew into a ' + stageUp.label + '!'
+            : state.name + ' bats the ball of yarn across the room!';
+          spawnParticles({ kind: 'xp', text: '+5 XP' });
+          if (stageUp) {
+            spawnParticles({ kind: 'sparkle', text: '✦' });
+            sound.play('cure');
+          }
+          persist();
+          render();
+
+          activityTimer = window.setTimeout(function () {
+            if (activeSequence !== 'yarn') return;
+            var chaseOffset = nextSpot.x >= approachX ? -42 : 42;
+            var chaseX = Store.clamp(nextSpot.x + chaseOffset, FLOOR_BOUNDS.minX, FLOOR_BOUNDS.maxX);
+            var chaseY = Store.clamp(nextSpot.y + 4, FLOOR_BOUNDS.minY, FLOOR_BOUNDS.maxY);
+            walkToRoomSpot(chaseX, chaseY, function () {
+              if (activeSequence !== 'yarn') return;
+              actor.setFacing(nextSpot.x >= chaseX ? 'right' : 'left');
+              actor.setState('idle');
+              activeSequence = null;
+              actor.setPaused(false);
+            });
+          }, 640);
+        }, 360);
+      });
+    }
+
+    function visitLitterBox() {
+      if (state.sick || activeSequence || state.cleanliness <= 15) return;
+      activeSequence = 'litter';
+      actor.setPaused(true);
+
+      walkToRoomSpot(SPOTS.litter.x, SPOTS.litter.y, function () {
+        if (activeSequence !== 'litter') return;
+        actor.setFacing(Math.random() < 0.5 ? 'left' : 'right');
+        actor.setState('litter', 2600);
+        actor.showThought('...', 2500);
+
+        activityTimer = window.setTimeout(function () {
+          if (activeSequence !== 'litter') return;
+          state = Store.recordLitterUse(state, Date.now());
+          customBubble = state.name + ' used the litter box.';
+          persist();
+          render();
+
+          var exitX = 680 + (Math.random() * 110 - 55);
+          var exitY = 382 + (Math.random() * 34 - 17);
+          walkToRoomSpot(exitX, exitY, function () {
+            if (activeSequence !== 'litter') return;
+            actor.setState('idle');
+            activeSequence = null;
+            actor.setPaused(false);
+          });
+        }, 2600);
+      });
+    }
+
+    function schedulePostMealLitter() {
+      if (postMealLitterTimer !== null) return;
+      var delay = 25000 + Math.random() * 20000;
+      postMealLitterTimer = window.setTimeout(function () {
+        postMealLitterTimer = null;
+        if (!state.sick && !activeSequence && !actor.isBusy() && state.cleanliness > 15) {
+          visitLitterBox();
+        }
+      }, delay);
+    }
+
+    function scheduleRoomActivities() {
+      window.clearTimeout(roomBehaviorTimer);
+      var delay = 14000 + Math.random() * 14000;
+      roomBehaviorTimer = window.setTimeout(function () {
+        if (!state.sick && !activeSequence && !actor.isBusy()) {
+          var roll = Math.random();
+          if (roll < 0.32 && state.happiness > 30) {
+            playWithYarn(false);
+          } else if (roll < 0.52 && state.cleanliness > 15) {
+            visitLitterBox();
+          } else if (roll < 0.72) {
+            walkToRoomSpot(SPOTS.rug.x + (Math.random() * 44 - 22), SPOTS.rug.y + (Math.random() * 14 - 7), function () {
+              if (!state.sick && !activeSequence) {
+                actor.setState('nap', 6400);
+              }
+            });
+          }
+        }
+        scheduleRoomActivities();
+      }, delay);
+    }
+
+    applyYarnTransform();
+    scheduleRoomActivities();
+
     /* ---------- Autonomous Room Wandering ---------- */
     actor.startAutoBehavior({
       minDelay: 3800,
@@ -233,7 +449,7 @@
         return { minX: tl.x, maxX: br.x, minY: tl.y, maxY: br.y };
       },
       getSunbeamSpot: function () {
-        return roomToPx(SPOTS.sunbeam.x, SPOTS.sunbeam.y);
+        return roomToPx(SPOTS.rug.x, SPOTS.rug.y);
       },
       getMood: function () {
         if (state.sick) return 'sick';
@@ -305,7 +521,8 @@
       el.roomWrap.dataset.stage = stage.id;
       el.roomWrap.dataset.mood = mood;
       el.roomWrap.dataset.sick = state.sick ? 'true' : 'false';
-      el.roomWrap.dataset.bowl = transientBowl;
+      el.roomWrap.dataset.foodBowl = transientFoodBowl;
+      el.roomWrap.dataset.drinkBowl = transientDrinkBowl;
       el.roomWrap.dataset.clumps = String(clumps);
 
       actor.setStage(stage.id);
@@ -371,6 +588,7 @@
       var res = Store.applyAction(state, actionId, Date.now());
       if (!res) return;
 
+      cancelActiveSequence();
       state = res.state;
       customBubble = res.effect.bubble;
 
@@ -383,20 +601,36 @@
         }, 1800);
       }
 
-      if (res.effect.bowl) {
-        transientBowl = res.effect.bowl;
-        window.clearTimeout(bowlTimer);
-        bowlTimer = window.setTimeout(function () {
-          transientBowl = 'empty';
+      if (res.effect.bowl === 'food') {
+        transientFoodBowl = 'food';
+        window.clearTimeout(foodBowlTimer);
+        foodBowlTimer = window.setTimeout(function () {
+          transientFoodBowl = 'empty';
           render();
-        }, 3800);
+        }, BOWL_VISIBLE_MS);
 
-        walkToRoomSpot(SPOTS.bowl.x, SPOTS.bowl.y, function () {
+        walkToRoomSpot(SPOTS.foodBowl.x, SPOTS.foodBowl.y, function () {
           actor.setFacing('left');
-          actor.setState('eat', 1600);
+          actor.setState('eat', 1800);
           if (res.effect.particle) spawnParticles(res.effect.particle);
           if (res.effect.sound) sound.play(res.effect.sound);
         });
+        schedulePostMealLitter();
+      } else if (res.effect.bowl === 'milk' || res.effect.bowl === 'water') {
+        transientDrinkBowl = res.effect.bowl;
+        window.clearTimeout(drinkBowlTimer);
+        drinkBowlTimer = window.setTimeout(function () {
+          transientDrinkBowl = 'empty';
+          render();
+        }, BOWL_VISIBLE_MS);
+
+        walkToRoomSpot(SPOTS.drinkBowl.x, SPOTS.drinkBowl.y, function () {
+          actor.setFacing('left');
+          actor.setState('eat', 1800);
+          if (res.effect.particle) spawnParticles(res.effect.particle);
+          if (res.effect.sound) sound.play(res.effect.sound);
+        });
+        schedulePostMealLitter();
       } else {
         if (actionId === 'litter') {
           actor.setFacing('right');
@@ -438,13 +672,29 @@
       }
     });
 
+    if (el.yarnBall) {
+      el.yarnBall.addEventListener('click', function (evt) {
+        evt.stopPropagation();
+        playWithYarn(true);
+      });
+      el.yarnBall.addEventListener('keydown', function (evt) {
+        if (evt.key === 'Enter' || evt.key === ' ') {
+          evt.preventDefault();
+          evt.stopPropagation();
+          playWithYarn(true);
+        }
+      });
+    }
+
     el.roomWrap.addEventListener('click', function (evt) {
       if (evt.target && actor.el.contains(evt.target)) return;
+      if (evt.target && el.yarnBall && el.yarnBall.contains(evt.target)) return;
+      cancelActiveSequence();
       var rect = el.actorLayer.getBoundingClientRect();
       var clickPxX = evt.clientX - rect.left;
       var clickPxY = evt.clientY - rect.top;
       var roomPt = pxToRoom(clickPxX, clickPxY);
-      if (roomPt.y < 245) roomPt.y = FLOOR_BOUNDS.minY;
+      if (roomPt.y < 280) roomPt.y = FLOOR_BOUNDS.minY;
       walkToRoomSpot(roomPt.x, roomPt.y, function () {
         actor.showThought('meow?', 1100);
       });
@@ -510,10 +760,21 @@
       el.resetBtn.textContent = 'Adopt New Pet';
       el.resetBtn.classList.remove('is-confirm');
 
+      cancelActiveSequence();
+      stopYarnRoll();
+      window.clearTimeout(foodBowlTimer);
+      window.clearTimeout(drinkBowlTimer);
+      window.clearTimeout(postMealLitterTimer);
+      postMealLitterTimer = null;
+
       state = Store.createInitialState(Date.now(), 'Mochi');
       transientMood = null;
-      transientBowl = 'empty';
+      transientFoodBowl = 'empty';
+      transientDrinkBowl = 'empty';
       lastRoomPos = { x: SPOTS.rug.x, y: SPOTS.rug.y };
+      yarnPos = { x: 650, y: 386 };
+      yarnRot = 0;
+      applyYarnTransform();
       actor.stopWalking();
       syncActorScaleAndPosition();
       actor.setState('idle');

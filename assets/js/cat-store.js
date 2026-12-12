@@ -433,6 +433,54 @@
     };
   }
 
+  function recordYarnPlay(state, now) {
+    var ts = typeof now === 'number' && Number.isFinite(now) ? now : Date.now();
+    var prevStage = getStage(state.exp);
+    var nextExp = Math.max(0, Math.floor(state.exp || 0)) + 5;
+    var nextLog = appendLog(state.log, ts, 'Played with yarn ball');
+    var nextStage = getStage(nextExp);
+    if (nextStage.id !== prevStage.id) {
+      nextLog = appendLog(nextLog, ts, 'Grew into a ' + nextStage.label + '!');
+    }
+
+    return {
+      v: 1,
+      name: state.name,
+      bornAt: state.bornAt,
+      lastUpdated: ts,
+      hunger: state.hunger,
+      thirst: state.thirst,
+      cleanliness: state.cleanliness,
+      happiness: clamp(state.happiness + 6, 0, 100),
+      exp: nextExp,
+      actions: state.actions + 1,
+      sick: state.sick,
+      roam: sanitizeRoam(state.roam),
+      eaten: Math.max(0, Math.floor(state.eaten || 0)),
+      log: nextLog
+    };
+  }
+
+  function recordLitterUse(state, now) {
+    var ts = typeof now === 'number' && Number.isFinite(now) ? now : Date.now();
+    return {
+      v: 1,
+      name: state.name,
+      bornAt: state.bornAt,
+      lastUpdated: ts,
+      hunger: state.hunger,
+      thirst: state.thirst,
+      cleanliness: clamp(state.cleanliness - 12, 0, 100),
+      happiness: state.happiness,
+      exp: state.exp,
+      actions: state.actions,
+      sick: state.sick,
+      roam: sanitizeRoam(state.roam),
+      eaten: Math.max(0, Math.floor(state.eaten || 0)),
+      log: appendLog(state.log, ts, 'Used the litter box')
+    };
+  }
+
   function setRoamEnabled(state, enabled, now) {
     var ts = typeof now === 'number' && Number.isFinite(now) ? now : Date.now();
     var prevRoam = sanitizeRoam(state.roam);
@@ -543,6 +591,8 @@
     applyElapsed: applyElapsed,
     applyAction: applyAction,
     recordNibble: recordNibble,
+    recordYarnPlay: recordYarnPlay,
+    recordLitterUse: recordLitterUse,
     setRoamEnabled: setRoamEnabled,
     setRoamTab: setRoamTab,
     deriveIdleMood: deriveIdleMood,
