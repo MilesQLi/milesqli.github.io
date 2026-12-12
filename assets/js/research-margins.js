@@ -325,12 +325,14 @@
           '<line class="rm-ink-faint" x1="22" y1="212" x2="90" y2="212" />' +
 
           /* Coffee mug on far left of desk */
-          '<path class="rm-ink-thin" d="M 19 156 L 19 166 L 28 166 L 28 156 Z" />' +
-          '<path class="rm-ink-thin" d="M 19 158 C 15 158 15 164 19 164" />' +
-          /* Steam wisps */
-          '<g class="rm-steam">' +
-            '<path class="rm-ink-thin rm-steam-1" d="M 22 152 Q 20 147 23 143" />' +
-            '<path class="rm-ink-thin rm-steam-2" d="M 26 151 Q 28 146 25 141" />' +
+          '<g id="rm-desk-mug">' +
+            '<path class="rm-ink-thin" d="M 19 156 L 19 166 L 28 166 L 28 156 Z" />' +
+            '<path class="rm-ink-thin" d="M 19 158 C 15 158 15 164 19 164" />' +
+            /* Steam wisps */
+            '<g class="rm-steam">' +
+              '<path class="rm-ink-thin rm-steam-1" d="M 22 152 Q 20 147 23 143" />' +
+              '<path class="rm-ink-thin rm-steam-2" d="M 26 151 Q 28 146 25 141" />' +
+            '</g>' +
           '</g>' +
 
           /* Desktop Monitor */
@@ -356,6 +358,19 @@
 
           /* Keyboard */
           '<path class="rm-ink-thin" d="M 76 164 L 94 164 L 96 166 L 75 166 Z" />' +
+        '</g>' +
+
+        /* WC Door on right side of left margin */
+        '<g id="rm-wc-door" class="rm-wc-door">' +
+          /* Outer door frame */
+          '<path class="rm-ink-thin" d="M 152 228 L 152 124 L 196 124 L 196 228" />' +
+          /* Swinging door panel */
+          '<g class="rm-wc-door-panel">' +
+            '<rect class="rm-ink-thin" x="155" y="127" width="38" height="101" rx="1" />' +
+            '<rect class="rm-ink-faint" x="161" y="135" width="26" height="14" rx="1.5" />' +
+            '<text class="rm-label rm-wc-label" x="174" y="145">WC</text>' +
+            '<circle class="rm-dot" cx="161" cy="182" r="1.5" />' +
+          '</g>' +
         '</g>' +
 
         /* Desk Chair */
@@ -385,11 +400,21 @@
             '<path class="rm-ink-thin" d="M 99 135 L 105 135" />' +
           '</g>' +
           /* Typing arms */
-          '<g class="rm-coder-arm-r">' +
-            '<path class="rm-ink-thin" d="M 112 152 L 100 164 L 84 162" />' +
+          '<g id="rm-coder-typing-arms">' +
+            '<g class="rm-coder-arm-r">' +
+              '<path class="rm-ink-thin" d="M 112 152 L 100 164 L 84 162" />' +
+            '</g>' +
+            '<g class="rm-coder-arm-l">' +
+              '<path class="rm-ink" d="M 112 152 L 99 166 L 80 163" />' +
+            '</g>' +
           '</g>' +
-          '<g class="rm-coder-arm-l">' +
-            '<path class="rm-ink" d="M 112 152 L 99 166 L 80 163" />' +
+          /* Coffee sipping pose (shown ONLY at 20s for ~3.2s) */
+          '<g id="rm-coder-sip" class="rm-coder-sip rm-actor-hidden">' +
+            '<path class="rm-ink-thin" d="M 112 152 L 102 164 L 91 163" />' +
+            '<path class="rm-ink" d="M 111 153 L 99 156 L 96 144" />' +
+            '<path class="rm-ink-thin" d="M 88 137 L 88 146 L 96 146 L 96 137 Z" />' +
+            '<path class="rm-ink-thin" d="M 96 139 C 99 139 99 144 96 144" />' +
+            '<path class="rm-ink-thin rm-steam-1" d="M 91 134 Q 89 130 92 127" />' +
           '</g>' +
         '</g>' +
 
@@ -715,8 +740,89 @@
     var screenActiveEl = container.querySelector('#rm-screen-active');
     var screenIdleEl = container.querySelector('#rm-screen-idle');
     var emptyBlanketEl = container.querySelector('#rm-empty-blanket');
+    var deskMugEl = container.querySelector('#rm-desk-mug');
+    var typingArmsEl = container.querySelector('#rm-coder-typing-arms');
+    var coderSipEl = container.querySelector('#rm-coder-sip');
+    var wcDoorEl = container.querySelector('#rm-wc-door');
 
     var activeRaf = null;
+    var codingEventTimers = [];
+
+    function scheduleCodingTimer(fn, ms) {
+      var id = window.setTimeout(fn, ms);
+      codingEventTimers.push(id);
+      return id;
+    }
+
+    function cancelCodingEvents() {
+      for (var i = 0; i < codingEventTimers.length; i += 1) {
+        window.clearTimeout(codingEventTimers[i]);
+      }
+      codingEventTimers = [];
+      setVisible(deskMugEl, true);
+      setVisible(typingArmsEl, true);
+      setVisible(coderSipEl, false);
+      if (wcDoorEl) wcDoorEl.classList.remove('is-open');
+    }
+
+    function scheduleCodingEvents() {
+      cancelCodingEvents();
+
+      /* 1. Drink coffee ONLY at 20s (~3.2s sip) */
+      scheduleCodingTimer(function () {
+        if (machine.getState() !== STATES.CODING) return;
+        setVisible(deskMugEl, false);
+        setVisible(typingArmsEl, false);
+        setVisible(coderSipEl, true);
+
+        scheduleCodingTimer(function () {
+          setVisible(coderSipEl, false);
+          setVisible(deskMugEl, true);
+          setVisible(typingArmsEl, true);
+        }, 3200);
+      }, 20000);
+
+      /* 2. Walk to WC door at 37s, stay inside 4s, then return to desk */
+      scheduleCodingTimer(function () {
+        if (machine.getState() !== STATES.CODING) return;
+        setVisible(coderEl, false);
+        setVisible(screenActiveEl, false);
+        setVisible(screenIdleEl, true);
+        setVisible(leftWalkerEl, true);
+        animateWalker(leftWalkerEl, 114, 172, 1, 900);
+
+        scheduleCodingTimer(function () {
+          if (machine.getState() !== STATES.CODING) return;
+          if (wcDoorEl) wcDoorEl.classList.add('is-open');
+
+          scheduleCodingTimer(function () {
+            if (machine.getState() !== STATES.CODING) return;
+            setVisible(leftWalkerEl, false);
+            if (wcDoorEl) wcDoorEl.classList.remove('is-open');
+
+            /* Stay inside WC for 4 seconds */
+            scheduleCodingTimer(function () {
+              if (machine.getState() !== STATES.CODING) return;
+              if (wcDoorEl) wcDoorEl.classList.add('is-open');
+              setVisible(leftWalkerEl, true);
+              animateWalker(leftWalkerEl, 172, 114, -1, 900);
+
+              scheduleCodingTimer(function () {
+                if (wcDoorEl) wcDoorEl.classList.remove('is-open');
+              }, 350);
+
+              scheduleCodingTimer(function () {
+                if (machine.getState() !== STATES.CODING) return;
+                setVisible(leftWalkerEl, false);
+                setVisible(coderEl, true);
+                setVisible(screenActiveEl, true);
+                setVisible(screenIdleEl, false);
+              }, 920);
+            }, 4000);
+          }, 260);
+        }, 880);
+      }, 37000);
+    }
 
     function cancelWalkAnim() {
       if (activeRaf !== null && typeof cancelAnimationFrame === 'function') {
@@ -791,6 +897,8 @@
         container.dataset.state = evt.state;
         container.dataset.phase = evt.phase;
 
+        cancelCodingEvents();
+
         setVisible(coderEl, vis.coder);
         setVisible(leftWalkerEl, vis.leftWalker);
         setVisible(rightWalkerEl, vis.rightWalker);
@@ -808,6 +916,10 @@
           animateWalker(rightWalkerEl, evt.meta.fromX, evt.meta.toX, evt.meta.dir, evt.meta.durationMs);
         } else {
           cancelWalkAnim();
+        }
+
+        if (evt.state === STATES.CODING) {
+          scheduleCodingEvents();
         }
       }
     });

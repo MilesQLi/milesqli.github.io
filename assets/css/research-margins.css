@@ -523,3 +523,34 @@ html.is-anim-intro.is-anim-intro-reveal .site-footer {
     animation: none !important;
   }
 }
+
+/* ---------- Coffee Sip & WC Door ---------- */
+.rm-wc-door-panel {
+  transform-origin: 196px 175px;
+  transition: transform 260ms ease;
+}
+
+.rm-wc-door.is-open .rm-wc-door-panel {
+  transform: scaleX(0.32);
+}
+
+.rm-wc-label {
+  font-size: 8.5px;
+  letter-spacing: 0.06em;
+}
+
+.rm-coder-sip {
+  transform-origin: 108px 146px;
+  animation: rm-sip-tilt 1.4s ease-in-out infinite;
+}
+
+@keyframes rm-sip-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  45% { transform: rotate(7deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rm-coder-sip {
+    animation: none !important;
+  }
+}
