@@ -254,18 +254,28 @@
       huntTimer = window.setTimeout(runWordHunt, delay);
     }
 
+    var currentEatenSpan = null;
+
+    function restoreEatenSpan(span) {
+      if (!span) return;
+      if (currentEatenSpan === span) currentEatenSpan = null;
+      if (!span.classList.contains('cat-word--eaten')) return;
+      span.classList.remove('cat-word--eaten');
+      span.classList.add('cat-word--restored');
+      span.removeAttribute('title');
+      span.removeAttribute('role');
+      span.removeAttribute('tabindex');
+      window.setTimeout(function () {
+        if (!span.classList.contains('cat-word--eaten')) {
+          unwrapWordSpan(span);
+        }
+      }, 750);
+    }
+
     function attachRestoreHandler(span) {
       function restore(evt) {
         if (evt) evt.stopPropagation();
-        if (!span.classList.contains('cat-word--eaten')) return;
-        span.classList.remove('cat-word--eaten');
-        span.classList.add('cat-word--restored');
-        span.removeAttribute('title');
-        span.removeAttribute('role');
-        span.removeAttribute('tabindex');
-        window.setTimeout(function () {
-          span.classList.remove('cat-word--restored');
-        }, 750);
+        restoreEatenSpan(span);
       }
       span.addEventListener('click', restore);
       span.addEventListener('keydown', function (evt) {
@@ -331,11 +341,16 @@
           actor.spawnParticle('✦', 'var(--teal)');
           actor.showThought("nom '" + word + "'!", 2200);
 
+          if (currentEatenSpan && currentEatenSpan !== span) {
+            restoreEatenSpan(currentEatenSpan);
+          }
+
           span.classList.add('cat-word--eaten');
           span.setAttribute('title', state.name + ' nibbled this word — click to restore');
           span.setAttribute('role', 'button');
           span.setAttribute('tabindex', '0');
           attachRestoreHandler(span);
+          currentEatenSpan = span;
 
           state = Store.recordNibble(state, word, getPageLabel(), Date.now());
           Store.writeCookieState(state);
