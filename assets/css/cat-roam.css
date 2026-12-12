@@ -424,7 +424,7 @@ html[data-theme="dark"] {
 }
 
 .cat-roam-layer .cat-actor {
-  --cat-size-scale: 0.54;
+  --cat-size-scale: 0.85;
 }
 
 /* Floating Popover Card above Roaming Cat */
