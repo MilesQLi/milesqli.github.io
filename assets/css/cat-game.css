@@ -165,8 +165,8 @@ html[data-theme="dark"] {
 /* ---------- Compact Top HUD Strip (3 Zones) ---------- */
 .cat-hud {
   display: grid;
-  grid-template-columns: minmax(215px, 0.92fr) minmax(240px, 1.02fr) minmax(300px, 1.26fr);
-  gap: 16px 20px;
+  grid-template-columns: minmax(195px, 0.76fr) minmax(210px, 0.84fr) minmax(380px, 1.52fr);
+  gap: 14px 16px;
   align-items: stretch;
   background: transparent;
   border: 1px solid var(--border-strong);
@@ -506,13 +506,13 @@ html[data-theme="dark"] {
   flex-direction: row;
   align-items: center;
   justify-content: flex-start;
-  gap: 6px;
-  padding: 7px 22px 7px 9px;
+  gap: 5px;
+  padding: 7px 20px 7px 8px;
   background: transparent;
   border: 1px solid var(--border-strong);
   border-radius: 6px;
   color: var(--pet-ink);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
   line-height: 1.2;
   text-align: left;
