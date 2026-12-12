@@ -334,28 +334,28 @@
   50% { transform: translateY(-3px); }
 }
 
-/* 9.2s AI Safety Nightmare loop:
+/* 14s AI Safety Nightmare loop:
    Phase A (0-42%): Cute friendly robot + intact SAFE barrier
    Phase B (42-100%): Rogue robot (!), cracked barrier, sparks, worried sweat drop */
 .rm-dream-safe {
-  animation: rm-phase-safe 9.2s linear infinite;
+  animation: rm-phase-safe 14s linear infinite;
 }
 
 .rm-dream-rogue {
-  animation: rm-phase-rogue 9.2s linear infinite;
+  animation: rm-phase-rogue 14s linear infinite;
 }
 
 .rm-robot-group {
   transform-origin: 150px 76px;
-  animation: rm-robot-jitter 9.2s linear infinite;
+  animation: rm-robot-jitter 14s linear infinite;
 }
 
 .rm-sleeper-sweat {
-  animation: rm-sweat-drop 9.2s linear infinite;
+  animation: rm-sweat-drop 14s linear infinite;
 }
 
 .rm-dream-spark {
-  animation: rm-spark-flash 9.2s linear infinite;
+  animation: rm-spark-flash 14s linear infinite;
 }
 
 @keyframes rm-phase-safe {
