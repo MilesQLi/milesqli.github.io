@@ -551,17 +551,17 @@ html[data-theme="dark"] {
 }
 
 .cat-word--eaten {
-  color: transparent !important;
-  border-bottom: 1.5px dotted var(--cat-stroke, #263840);
+  opacity: 0.28;
+  border-bottom: 1px dotted var(--cat-stroke, #263840);
   border-radius: 2px;
   cursor: pointer;
-  user-select: none;
   position: relative;
 }
 
 .cat-word--eaten:hover,
 .cat-word--eaten:focus-visible {
-  background: rgba(38, 56, 64, 0.08);
+  opacity: 0.65;
+  background: rgba(38, 56, 64, 0.06);
   outline: none;
 }
 
