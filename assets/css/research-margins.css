@@ -497,7 +497,7 @@ html.is-anim-intro.is-anim-intro-reveal .site-footer {
 }
 
 .theme-toggle.is-flash {
-  animation: rm-anim-btn-flash 0.65s ease-in-out 3;
+  animation: rm-anim-btn-flash 0.65s ease-in-out 6;
 }
 
 @keyframes rm-anim-btn-flash {

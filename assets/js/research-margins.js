@@ -580,7 +580,7 @@
     btn.classList.add('is-flash');
     window.setTimeout(function () {
       btn.classList.remove('is-flash');
-    }, 2200);
+    }, 4100);
   }
 
   function runOpeningIntro(prefersReducedMotion) {
