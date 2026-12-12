@@ -4,17 +4,17 @@
    ========================================================================== */
 
 :root {
-  --pet-ink: var(--cat-stroke, #263840);
-  --pet-ink-soft: rgba(38, 56, 64, 0.56);
-  --pet-ink-faint: rgba(38, 56, 64, 0.14);
-  --pet-ink-tint: rgba(38, 56, 64, 0.05);
+  --pet-ink: var(--cat-stroke, #2b241f);
+  --pet-ink-soft: rgba(43, 36, 31, 0.56);
+  --pet-ink-faint: rgba(43, 36, 31, 0.14);
+  --pet-ink-tint: rgba(43, 36, 31, 0.05);
 }
 
 html[data-theme="dark"] {
-  --pet-ink: var(--cat-stroke, #d2dfe4);
-  --pet-ink-soft: rgba(210, 223, 228, 0.62);
-  --pet-ink-faint: rgba(210, 223, 228, 0.16);
-  --pet-ink-tint: rgba(210, 223, 228, 0.06);
+  --pet-ink: var(--cat-stroke, #e8dfd6);
+  --pet-ink-soft: rgba(232, 223, 214, 0.62);
+  --pet-ink-faint: rgba(232, 223, 214, 0.16);
+  --pet-ink-tint: rgba(232, 223, 214, 0.06);
 }
 
 .page-main:has(.cat-page) {

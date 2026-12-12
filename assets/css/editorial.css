@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Miles Q. Li — Editorial Minimal (Wide 1140px, Solarized Slate-Teal + Blue)
+   Miles Q. Li — Editorial Minimal (Wide 1140px, Warm Paper + Terracotta)
    ========================================================================== */
 
 :root {
@@ -11,38 +11,38 @@
   --radius-md: 6px;
   --transition: 160ms ease;
 
-  /* Light theme (default) */
-  --bg: #fbf7ec;
-  --surface: #fffdf7;
-  --surface-subtle: #f3ede0;
-  --border: #e3dcc8;
-  --border-strong: #cfc6ae;
-  --text: #073642;
-  --text-secondary: #485e65;
-  --text-muted: #657b83;
-  --accent: #1c75b4;
-  --accent-soft: rgba(28, 117, 180, 0.09);
-  --accent-border: rgba(28, 117, 180, 0.32);
-  --teal: #2aa198;
-  --teal-soft: rgba(42, 161, 152, 0.10);
-  --highlight-bg: #f4eedf;
+  /* Light theme (default) — Warm Paper + Terracotta / Burnt Sienna */
+  --bg: #fbf7f0;
+  --surface: #fffdf8;
+  --surface-subtle: #f3ece0;
+  --border: #e4dac8;
+  --border-strong: #cfc2ac;
+  --text: #221c18;
+  --text-secondary: #534840;
+  --text-muted: #7a6d63;
+  --accent: #c15f3c;
+  --accent-soft: rgba(193, 95, 60, 0.10);
+  --accent-border: rgba(193, 95, 60, 0.34);
+  --teal: #a85032;
+  --teal-soft: rgba(168, 80, 50, 0.10);
+  --highlight-bg: #f5ede0;
 }
 
 html[data-theme="dark"] {
-  --bg: #0f161b;
-  --surface: #151f26;
-  --surface-subtle: #1b2831;
-  --border: #263742;
-  --border-strong: #374e5d;
-  --text: #e6eff2;
-  --text-secondary: #b1c3cc;
-  --text-muted: #7f97a3;
-  --accent: #58a6df;
-  --accent-soft: rgba(88, 166, 223, 0.14);
-  --accent-border: rgba(88, 166, 223, 0.36);
-  --teal: #2dd4bf;
-  --teal-soft: rgba(45, 212, 191, 0.12);
-  --highlight-bg: #152129;
+  --bg: #161311;
+  --surface: #1e1a17;
+  --surface-subtle: #26211d;
+  --border: #352e28;
+  --border-strong: #4a4038;
+  --text: #f3ece4;
+  --text-secondary: #c9beb3;
+  --text-muted: #988b7f;
+  --accent: #df7b57;
+  --accent-soft: rgba(223, 123, 87, 0.15);
+  --accent-border: rgba(223, 123, 87, 0.38);
+  --teal: #d06f4b;
+  --teal-soft: rgba(208, 111, 75, 0.14);
+  --highlight-bg: #201b18;
 }
 
 /* ---------- Reset & Base ---------- */

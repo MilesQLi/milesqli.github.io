@@ -4,28 +4,28 @@
    ========================================================================== */
 
 :root {
-  --cat-stroke: #263840;
-  --cat-fur: #263840;
+  --cat-stroke: #2b241f;
+  --cat-fur: #2b241f;
   --cat-fur-light: #fdf4e3;
-  --cat-stripe: #586e75;
+  --cat-stripe: #7a6d63;
   --cat-ear-inner: #f2b7b1;
-  --cat-eye: #263840;
-  --cat-outline: #263840;
+  --cat-eye: #2b241f;
+  --cat-outline: #2b241f;
   --cat-shadow: #3d3224;
   --cat-warn: #d9822b;
-  --cat-danger: #d14949;
-  --cat-danger-soft: rgba(209, 73, 73, 0.12);
-  --cat-danger-border: rgba(209, 73, 73, 0.42);
+  --cat-danger: #c44536;
+  --cat-danger-soft: rgba(196, 69, 54, 0.12);
+  --cat-danger-border: rgba(196, 69, 54, 0.42);
 }
 
 html[data-theme="dark"] {
-  --cat-stroke: #d2dfe4;
-  --cat-fur: #d2dfe4;
+  --cat-stroke: #e8dfd6;
+  --cat-fur: #e8dfd6;
   --cat-fur-light: #f3e4cb;
-  --cat-stripe: #93a1a1;
+  --cat-stripe: #a6988c;
   --cat-ear-inner: #d89690;
-  --cat-eye: #d2dfe4;
-  --cat-outline: #d2dfe4;
+  --cat-eye: #e8dfd6;
+  --cat-outline: #e8dfd6;
   --cat-shadow: #05090c;
   --cat-warn: #e6a24c;
   --cat-danger: #ef6b6b;
