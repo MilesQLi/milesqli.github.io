@@ -96,7 +96,17 @@
 
     var el = {
       roomWrap: roomWrap,
+      roomSvg: document.getElementById('cat-room-svg'),
       actorLayer: actorLayer,
+      windowGroup: document.getElementById('room-window-group'),
+      shelfGroup: document.getElementById('room-shelf-group'),
+      rugGroup: document.getElementById('room-rug-group'),
+      sunbeam1: document.getElementById('sunbeam-1'),
+      sunbeam2: document.getElementById('sunbeam-2'),
+      sunbeam3: document.getElementById('sunbeam-3'),
+      foodBowl: document.getElementById('cat-food-bowl'),
+      drinkBowl: document.getElementById('cat-drink-bowl'),
+      litterBox: document.getElementById('cat-litter-box'),
       yarnBall: document.getElementById('cat-yarn-ball'),
       yarnSphere: document.querySelector('#cat-yarn-ball .cat-yarn-ball__sphere'),
       particles: document.getElementById('cat-particles'),
@@ -141,7 +151,7 @@
     var transientDrinkBowl = 'empty';
     var customBubble = null;
     var lastRoomPos = { x: SPOTS.rug.x, y: SPOTS.rug.y };
-    var yarnPos = { x: 650, y: 386 };
+    var yarnPos = { x: Math.round(ROOM_W * 0.62), y: Math.min(YARN_BOUNDS.maxY, ROOM_H - 64) };
     var yarnRot = 0;
     var activeSequence = null;
 
@@ -159,7 +169,112 @@
     state = Store.setRoamTab(state, '/pet/', now);
     Store.writeCookieState(state);
 
-    /* ---------- Coordinate Projection ---------- */
+    /* ---------- Dynamic 1:1 Pixel Coordinate Layout ---------- */
+    function layoutDynamicRoom() {
+      var w = Math.max(320, Math.round(el.roomWrap.clientWidth || 1040));
+      var h = Math.max(320, Math.round(el.roomWrap.clientHeight || 460));
+      var prevW = ROOM_W || w;
+      var prevH = ROOM_H || h;
+      ROOM_W = w;
+      ROOM_H = h;
+
+      if (el.roomSvg) {
+        el.roomSvg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      }
+
+      var isCompact = w < 640;
+      var floorTop = Math.round(h * 0.56);
+      var floorBottom = h - 22;
+
+      FLOOR_BOUNDS = {
+        minX: Math.min(54, Math.round(w * 0.08)),
+        maxX: Math.max(260, w - 54),
+        minY: floorTop,
+        maxY: floorBottom
+      };
+
+      YARN_BOUNDS = {
+        minX: Math.min(72, Math.round(w * 0.1)),
+        maxX: Math.max(240, w - 72),
+        minY: floorTop + 14,
+        maxY: floorBottom - 8
+      };
+
+      // Place natural 1:1 props cleanly across the full width
+      var winX = Math.max(20, Math.round(w * 0.12));
+      var winY = 22;
+      if (el.windowGroup) {
+        el.windowGroup.setAttribute('transform', 'translate(' + winX + ', ' + winY + ')');
+      }
+
+      var shelfX = Math.max(winX + 230, Math.round(w * 0.78) - 78);
+      if (shelfX + 164 > w - 16) shelfX = Math.max(20, w - 176);
+      var shelfY = 50;
+      if (el.shelfGroup) {
+        el.shelfGroup.setAttribute('transform', 'translate(' + shelfX + ', ' + shelfY + ')');
+        el.shelfGroup.style.display = isCompact ? 'none' : '';
+      }
+
+      var rugX = Math.round(w * (isCompact ? 0.5 : 0.38));
+      var rugY = h - 78;
+      if (el.rugGroup) {
+        el.rugGroup.setAttribute('transform', 'translate(' + rugX + ', ' + rugY + ')');
+      }
+
+      if (el.sunbeam1 && el.sunbeam2 && el.sunbeam3) {
+        var sy = winY + 134;
+        el.sunbeam1.setAttribute('x1', String(winX + 28));
+        el.sunbeam1.setAttribute('y1', String(sy));
+        el.sunbeam1.setAttribute('x2', String(rugX - 108));
+        el.sunbeam1.setAttribute('y2', String(rugY + 2));
+
+        el.sunbeam2.setAttribute('x1', String(winX + 100));
+        el.sunbeam2.setAttribute('y1', String(sy));
+        el.sunbeam2.setAttribute('x2', String(rugX - 8));
+        el.sunbeam2.setAttribute('y2', String(rugY + 16));
+
+        el.sunbeam3.setAttribute('x1', String(winX + 172));
+        el.sunbeam3.setAttribute('y1', String(sy));
+        el.sunbeam3.setAttribute('x2', String(rugX + 98));
+        el.sunbeam3.setAttribute('y2', String(rugY + 6));
+      }
+
+      var foodX = Math.max(20, Math.round(w * 0.06));
+      var foodY = h - 92;
+      if (el.foodBowl) {
+        el.foodBowl.setAttribute('transform', 'translate(' + foodX + ', ' + foodY + ')');
+      }
+
+      var drinkX = foodX + (isCompact ? 80 : 94);
+      var drinkY = h - 80;
+      if (el.drinkBowl) {
+        el.drinkBowl.setAttribute('transform', 'translate(' + drinkX + ', ' + drinkY + ')');
+      }
+
+      var litterX = Math.max(drinkX + 110, w - Math.max(150, Math.round(w * 0.11)));
+      if (litterX + 128 > w - 16) litterX = Math.max(180, w - 144);
+      var litterY = h - 114;
+      if (el.litterBox) {
+        el.litterBox.setAttribute('transform', 'translate(' + litterX + ', ' + litterY + ')');
+      }
+
+      SPOTS.rug = { x: rugX, y: rugY + 6 };
+      SPOTS.sunbeam = { x: rugX, y: rugY + 2 };
+      SPOTS.foodBowl = { x: foodX + 100, y: foodY + 34 };
+      SPOTS.drinkBowl = { x: drinkX + 90, y: drinkY + 30 };
+      SPOTS.litter = { x: litterX + 54, y: litterY + 40 };
+
+      // Keep yarn and cat smoothly scaled/clamped when viewport resizes
+      if (typeof yarnPos !== 'undefined' && yarnPos) {
+        yarnPos.x = Store.clamp((yarnPos.x / prevW) * w, YARN_BOUNDS.minX, YARN_BOUNDS.maxX);
+        yarnPos.y = Store.clamp((yarnPos.y / prevH) * h, YARN_BOUNDS.minY, YARN_BOUNDS.maxY);
+      }
+      if (typeof lastRoomPos !== 'undefined' && lastRoomPos) {
+        lastRoomPos.x = Store.clamp((lastRoomPos.x / prevW) * w, FLOOR_BOUNDS.minX, FLOOR_BOUNDS.maxX);
+        lastRoomPos.y = Store.clamp((lastRoomPos.y / prevH) * h, FLOOR_BOUNDS.minY, FLOOR_BOUNDS.maxY);
+      }
+    }
+
     function getScale() {
       var w = el.actorLayer.clientWidth || ROOM_W;
       var h = el.actorLayer.clientHeight || ROOM_H;
@@ -179,16 +294,19 @@
       };
     }
 
-    function computeCatScale(sx) {
-      return Math.max(0.45, Math.min(0.88, sx * 0.84)).toFixed(3);
+    function computeCatScale() {
+      return ROOM_W < 640 ? '0.82' : '0.92';
     }
 
     function syncActorScaleAndPosition() {
-      var s = getScale();
-      actor.el.style.setProperty('--cat-size-scale', computeCatScale(s.sx));
+      layoutDynamicRoom();
+      actor.el.style.setProperty('--cat-size-scale', computeCatScale());
       var p = roomToPx(lastRoomPos.x, lastRoomPos.y);
       actor.setPosition(p.x, p.y);
+      applyYarnTransform();
     }
+
+    layoutDynamicRoom();
 
     /* ---------- Mount Portable Cat Actor ---------- */
     var initialStage = Store.getStage(state.exp);

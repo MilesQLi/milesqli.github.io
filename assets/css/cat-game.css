@@ -234,6 +234,8 @@ html[data-theme="dark"] {
 
 .cat-room-wrap {
   position: relative;
+  width: 100%;
+  height: clamp(360px, 56vh, 520px);
   border-radius: 0;
   overflow: visible;
   border: none;
@@ -245,7 +247,7 @@ html[data-theme="dark"] {
 .cat-room-svg {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
 }
 
 .cat-room-actor-layer {
