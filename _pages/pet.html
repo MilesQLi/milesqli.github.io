@@ -1,9 +1,9 @@
 ---
 layout: default
-title: "Cat"
-permalink: /cat/
+title: "Pet"
+permalink: /pet/
 extra_css: /assets/css/cat-game.css
-excerpt: "Raise a cozy digital cat from a tiny kitten, saved in your browser cookie."
+excerpt: "Raise a digital pet in a minimalist line-art room, saved in your browser cookie."
 ---
 
 <section class="section section--first cat-page">
@@ -11,17 +11,17 @@ excerpt: "Raise a cozy digital cat from a tiny kitten, saved in your browser coo
 
   <div class="section__head cat-header">
     <div class="cat-header__title-wrap">
-      <h1 class="section__title section__title--page">Digital Cat</h1>
+      <h1 class="section__title section__title--page">Digital Pet</h1>
       <form id="cat-rename-form" class="cat-name-editor" autocomplete="off">
-        <label class="sr-only" for="cat-name-input">Cat name</label>
+        <label class="sr-only" for="cat-name-input">Pet name</label>
         <input
           id="cat-name-input"
           class="cat-name-input"
           type="text"
           maxlength="20"
           value="Mochi"
-          aria-label="Cat name"
-          title="Click to rename your cat"
+          aria-label="Pet name"
+          title="Click to rename your pet"
         >
         <span class="cat-name-editor__hint" aria-hidden="true">edit</span>
       </form>
@@ -38,13 +38,13 @@ excerpt: "Raise a cozy digital cat from a tiny kitten, saved in your browser coo
         Sound: Off
       </button>
       <button id="cat-reset-btn" class="cat-util-btn cat-util-btn--reset" type="button">
-        Adopt New Kitten
+        Adopt New Pet
       </button>
     </div>
   </div>
 
   <div class="cat-layout">
-    <!-- Left Column: Cozy Interactive Room Stage -->
+    <!-- Left Column: Transparent Line-Art Room Stage -->
     <div class="cat-stage-card">
       <div class="cat-bubble-wrap">
         <div id="cat-bubble" class="cat-bubble" role="status" aria-live="polite">
@@ -60,142 +60,139 @@ excerpt: "Raise a cozy digital cat from a tiny kitten, saved in your browser coo
           role="img"
           aria-labelledby="cat-room-title cat-room-desc"
         >
-          <title id="cat-room-title">Cozy digital cat room</title>
-          <desc id="cat-room-desc">An illustrated sunlit room with a food bowl, a clickable digital cat on a rug, and a litter box.</desc>
+          <title id="cat-room-title">Minimalist line-art digital pet room</title>
+          <desc id="cat-room-desc">A transparent ink-string room with a window, shelf, rug, food bowl, litter box, and a clickable digital pet.</desc>
 
-          <defs>
-            <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="var(--room-wall-top)" />
-              <stop offset="100%" stop-color="var(--room-wall-bottom)" />
-            </linearGradient>
-            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="var(--room-sky-top)" />
-              <stop offset="100%" stop-color="var(--room-sky-bottom)" />
-            </linearGradient>
-            <linearGradient id="sunBeam" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="var(--room-sunbeam)" stop-opacity="0.34" />
-              <stop offset="100%" stop-color="var(--room-sunbeam)" stop-opacity="0" />
-            </linearGradient>
-            <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="var(--room-floor-top)" />
-              <stop offset="100%" stop-color="var(--room-floor-bottom)" />
-            </linearGradient>
-            <clipPath id="windowClip">
-              <rect x="76" y="42" width="166" height="122" rx="6" />
-            </clipPath>
-          </defs>
+          <g fill="none" stroke="var(--cat-stroke)" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Wall & Baseboard Horizon Strings -->
+            <line x1="0" y1="248" x2="640" y2="248" stroke-opacity="0.22" stroke-width="1.2" />
+            <line x1="0" y1="258" x2="640" y2="258" stroke-opacity="0.38" stroke-width="1.5" />
 
-          <!-- Wall & Baseboard -->
-          <rect x="0" y="0" width="640" height="256" fill="url(#wallGrad)" />
-          <rect x="0" y="246" width="640" height="12" fill="var(--room-trim)" />
-          <line x1="0" y1="246" x2="640" y2="246" stroke="var(--room-outline)" stroke-opacity="0.28" stroke-width="1.5" />
-
-          <!-- Sunlit Window -->
-          <g class="room-window">
-            <rect x="70" y="36" width="178" height="134" rx="8" fill="var(--room-frame)" stroke="var(--room-outline)" stroke-opacity="0.35" stroke-width="2" />
-            <g clip-path="url(#windowClip)">
-              <rect x="76" y="42" width="166" height="122" fill="url(#skyGrad)" />
-              <circle cx="204" cy="76" r="22" fill="var(--room-sun)" opacity="0.88" />
-              <ellipse cx="122" cy="84" rx="28" ry="10" fill="var(--room-cloud)" opacity="0.72" />
-              <ellipse cx="144" cy="88" rx="20" ry="8" fill="var(--room-cloud)" opacity="0.65" />
-              <ellipse cx="190" cy="120" rx="22" ry="7" fill="var(--room-cloud)" opacity="0.48" />
+            <!-- Window (pure line-art) -->
+            <g class="room-window" stroke-opacity="0.45">
+              <rect x="70" y="36" width="178" height="130" rx="5" stroke-width="1.6" />
+              <rect x="78" y="44" width="162" height="114" rx="2" stroke-width="1.1" stroke-opacity="0.3" />
+              <!-- Window panes -->
+              <line x1="159" y1="44" x2="159" y2="158" stroke-width="1.4" />
+              <line x1="78" y1="101" x2="240" y2="101" stroke-width="1.4" />
+              <!-- Line-art sun & clouds -->
+              <circle cx="204" cy="74" r="15" stroke-width="1.4" stroke-opacity="0.42" />
+              <g stroke-width="1.1" stroke-opacity="0.32">
+                <line x1="204" y1="51" x2="204" y2="55" />
+                <line x1="204" y1="93" x2="204" y2="97" />
+                <line x1="181" y1="74" x2="185" y2="74" />
+                <line x1="223" y1="74" x2="227" y2="74" />
+                <line x1="188" y1="58" x2="191" y2="61" />
+                <line x1="217" y1="87" x2="220" y2="90" />
+                <line x1="220" y1="58" x2="217" y2="61" />
+                <line x1="191" y1="87" x2="188" y2="90" />
+              </g>
+              <path d="M96 86 C96 80 105 78 110 82 C114 76 127 77 129 83 C135 83 138 88 134 91 L98 91 C94 90 94 87 96 86 Z" stroke-width="1.2" stroke-opacity="0.34" />
+              <path d="M174 128 C176 123 185 122 190 125 C195 121 206 123 207 129 L174 129 Z" stroke-width="1.1" stroke-opacity="0.28" />
+              <!-- Sill -->
+              <rect x="64" y="166" width="190" height="9" rx="3" stroke-width="1.5" />
             </g>
-            <!-- Window panes -->
-            <line x1="159" y1="42" x2="159" y2="164" stroke="var(--room-frame)" stroke-width="5" />
-            <line x1="76" y1="104" x2="242" y2="104" stroke="var(--room-frame)" stroke-width="5" />
-            <rect x="64" y="166" width="190" height="11" rx="4" fill="var(--room-sill)" stroke="var(--room-outline)" stroke-opacity="0.3" stroke-width="1.5" />
-          </g>
 
-          <!-- Soft sunbeam onto floor -->
-          <polygon points="78,176 240,176 376,348 148,348" fill="url(#sunBeam)" />
+            <!-- Subtle sunbeam string rays -->
+            <g stroke-opacity="0.14" stroke-width="1.1" stroke-dasharray="4 6">
+              <line x1="88" y1="176" x2="164" y2="330" />
+              <line x1="160" y1="176" x2="262" y2="336" />
+              <line x1="232" y1="176" x2="360" y2="334" />
+            </g>
 
-          <!-- Wall shelf & tiny plant on right wall -->
-          <g class="room-decor" opacity="0.92">
-            <rect x="444" y="96" width="124" height="9" rx="4" fill="var(--room-sill)" stroke="var(--room-outline)" stroke-opacity="0.28" stroke-width="1.5" />
-            <!-- Potted sprout -->
-            <path d="M518 96 L523 74 L547 74 L552 96 Z" fill="var(--room-pot)" stroke="var(--room-outline)" stroke-opacity="0.35" stroke-width="1.5" />
-            <path d="M535 74 C535 58 522 52 516 58 C523 64 530 68 535 74 Z" fill="var(--teal)" opacity="0.85" />
-            <path d="M535 74 C537 56 550 50 556 57 C549 63 542 68 535 74 Z" fill="var(--teal)" opacity="0.72" />
-            <!-- Small framed cat sketch -->
-            <rect x="458" y="54" width="42" height="42" rx="4" fill="var(--surface)" stroke="var(--room-outline)" stroke-opacity="0.35" stroke-width="1.8" />
-            <path d="M469 82 C469 72 489 72 489 82" fill="none" stroke="var(--text-muted)" stroke-width="1.5" stroke-linecap="round" />
-            <circle cx="479" cy="71" r="6" fill="none" stroke="var(--text-muted)" stroke-width="1.5" />
-          </g>
+            <!-- Wall shelf, framed sketch & potted plant (pure line-art) -->
+            <g class="room-decor" stroke-opacity="0.45">
+              <rect x="444" y="96" width="124" height="7" rx="3" stroke-width="1.4" />
+              <!-- Potted sprout -->
+              <path d="M518 96 L523 74 L547 74 L552 96 Z" stroke-width="1.5" />
+              <line x1="521" y1="79" x2="549" y2="79" stroke-width="1.1" stroke-opacity="0.32" />
+              <path d="M535 74 C535 59 522 53 516 59 C523 65 530 69 535 74 Z" stroke-width="1.4" />
+              <path d="M535 74 C537 57 550 51 556 58 C549 64 542 69 535 74 Z" stroke-width="1.4" />
+              <!-- Small framed portrait -->
+              <rect x="458" y="54" width="42" height="42" rx="3" stroke-width="1.5" />
+              <path d="M469 83 C469 73 489 73 489 83" stroke-width="1.3" />
+              <circle cx="479" cy="71" r="5.5" stroke-width="1.3" />
+            </g>
 
-          <!-- Wooden Floor -->
-          <rect x="0" y="258" width="640" height="122" fill="url(#floorGrad)" />
-          <line x1="0" y1="258" x2="640" y2="258" stroke="var(--room-outline)" stroke-opacity="0.3" stroke-width="1.5" />
-          <g stroke="var(--room-plank)" stroke-width="1.2" opacity="0.55">
-            <line x1="0" y1="288" x2="640" y2="288" />
-            <line x1="0" y1="322" x2="640" y2="322" />
-            <line x1="0" y1="356" x2="640" y2="356" />
-            <line x1="172" y1="258" x2="172" y2="288" />
-            <line x1="430" y1="288" x2="430" y2="322" />
-            <line x1="248" y1="322" x2="248" y2="356" />
-          </g>
+            <!-- Floor Plank Hairlines -->
+            <g stroke-opacity="0.16" stroke-width="1.1">
+              <line x1="0" y1="290" x2="640" y2="290" />
+              <line x1="0" y1="324" x2="640" y2="324" />
+              <line x1="0" y1="358" x2="640" y2="358" />
+              <line x1="172" y1="258" x2="172" y2="290" />
+              <line x1="430" y1="290" x2="430" y2="324" />
+              <line x1="248" y1="324" x2="248" y2="358" />
+            </g>
 
-          <!-- Cozy Rug under cat -->
-          <ellipse cx="320" cy="316" rx="132" ry="30" fill="var(--room-rug)" stroke="var(--room-rug-border)" stroke-width="2" />
-          <ellipse cx="320" cy="316" rx="112" ry="22" fill="none" stroke="var(--room-rug-border)" stroke-dasharray="5 5" stroke-width="1.4" opacity="0.7" />
+            <!-- Rug (pure dashed & solid string ellipses) -->
+            <ellipse cx="320" cy="316" rx="132" ry="30" stroke-opacity="0.38" stroke-width="1.5" />
+            <ellipse cx="320" cy="316" rx="114" ry="22" stroke-opacity="0.26" stroke-dasharray="5 5" stroke-width="1.2" />
 
-          <!-- Left: Food / Milk / Water Bowl -->
-          <g id="cat-bowl" class="room-bowl" transform="translate(88, 294)">
-            <ellipse cx="44" cy="38" rx="42" ry="10" fill="var(--room-shadow)" opacity="0.24" />
-            <!-- Bowl contents -->
-            <g class="bowl-content bowl-content--food">
-              <ellipse cx="44" cy="18" rx="28" ry="9" fill="#9a6338" />
-              <circle cx="31" cy="17" r="4" fill="#7c4b27" />
-              <circle cx="42" cy="14" r="4.2" fill="#8b552c" />
-              <circle cx="53" cy="17" r="4" fill="#7c4b27" />
-              <circle cx="37" cy="20" r="3.6" fill="#6f4120" />
-              <circle cx="49" cy="20" r="3.6" fill="#8b552c" />
+            <!-- Left Gear: Food / Milk / Water Bowl (pure line-art) -->
+            <g id="cat-bowl" class="room-bowl" transform="translate(88, 294)" stroke-opacity="0.72">
+              <path d="M10 41 Q44 45 78 41" stroke-opacity="0.24" stroke-width="1.2" />
+              <!-- Bowl contents (all pure strings) -->
+              <g class="bowl-content bowl-content--food" stroke-width="1.4">
+                <circle cx="30" cy="17" r="3.6" />
+                <circle cx="40" cy="14" r="3.8" />
+                <circle cx="51" cy="16" r="3.6" />
+                <circle cx="36" cy="20" r="3.2" />
+                <circle cx="47" cy="20" r="3.2" />
+                <circle cx="58" cy="18" r="3.0" />
+              </g>
+              <g class="bowl-content bowl-content--milk" stroke-width="1.4">
+                <ellipse cx="44" cy="19" rx="26" ry="7" stroke-opacity="0.55" />
+                <path d="M34 18 Q44 15 54 18" stroke-opacity="0.65" />
+                <path d="M36 6 Q34 2 37 -1" stroke-opacity="0.45" stroke-width="1.2" />
+                <path d="M48 5 Q46 1 49 -2" stroke-opacity="0.45" stroke-width="1.2" />
+              </g>
+              <g class="bowl-content bowl-content--water" stroke-width="1.4">
+                <path d="M24 18 Q34 14 44 18 T64 18" />
+                <path d="M30 22 Q39 19 48 22 T58 22" stroke-opacity="0.55" />
+              </g>
+              <!-- Bowl rim & body -->
+              <path d="M12 18 L18 35 C22 41 66 41 70 35 L76 18" stroke-width="1.8" />
+              <ellipse cx="44" cy="18" rx="32" ry="10" stroke-width="1.8" />
+              <circle cx="44" cy="30" r="2.8" stroke-width="1.4" stroke-opacity="0.55" />
             </g>
-            <g class="bowl-content bowl-content--milk">
-              <ellipse cx="44" cy="19" rx="29" ry="9" fill="#fffdf8" stroke="#e4dcc8" stroke-width="1" />
-              <ellipse cx="37" cy="17" rx="8" ry="2.4" fill="#ffffff" opacity="0.9" />
-            </g>
-            <g class="bowl-content bowl-content--water">
-              <ellipse cx="44" cy="19" rx="29" ry="9" fill="#72c7df" opacity="0.88" />
-              <path d="M30 19 Q38 15 46 19 T60 19" fill="none" stroke="#e8fbff" stroke-width="1.6" stroke-linecap="round" />
-            </g>
-            <!-- Bowl rim & body -->
-            <path d="M12 18 L18 35 C22 41 66 41 70 35 L76 18 Z" fill="var(--room-bowl)" stroke="var(--room-outline)" stroke-opacity="0.4" stroke-width="1.8" />
-            <ellipse cx="44" cy="18" rx="32" ry="10" fill="none" stroke="var(--room-outline)" stroke-opacity="0.45" stroke-width="1.8" />
-            <circle cx="44" cy="30" r="3.2" fill="var(--surface)" opacity="0.7" />
-          </g>
 
-          <!-- Right: Litter Box -->
-          <g id="cat-litter-box" class="room-litter" transform="translate(462, 274)">
-            <ellipse cx="64" cy="60" rx="64" ry="12" fill="var(--room-shadow)" opacity="0.22" />
-            <!-- Back tray rim -->
-            <path d="M10 26 L18 8 L110 8 L118 26 Z" fill="var(--room-litter-rim)" stroke="var(--room-outline)" stroke-opacity="0.38" stroke-width="1.8" />
-            <!-- Sand bed -->
-            <polygon points="16,26 23,13 105,13 112,26" fill="var(--room-sand)" />
-            <!-- Litter clumps (visibility controlled by JS via data-clumps) -->
-            <g id="litter-clump-1" class="litter-clump">
-              <ellipse cx="42" cy="21" rx="7" ry="4" fill="#8f7254" />
-              <circle cx="38" cy="19" r="3" fill="#7c6044" />
-            </g>
-            <g id="litter-clump-2" class="litter-clump">
-              <ellipse cx="74" cy="20" rx="8" ry="4.5" fill="#85684b" />
-              <circle cx="79" cy="18" r="3.2" fill="#70563c" />
-            </g>
-            <g id="litter-clump-3" class="litter-clump">
-              <ellipse cx="94" cy="22" rx="6.5" ry="3.8" fill="#8f7254" />
-              <circle cx="91" cy="20" r="2.8" fill="#70563c" />
-            </g>
-            <!-- Front tray wall -->
-            <path d="M10 26 L118 26 L112 56 C110 60 18 60 16 56 Z" fill="var(--room-litter-box)" stroke="var(--room-outline)" stroke-opacity="0.4" stroke-width="1.8" />
-            <rect x="46" y="37" width="36" height="6" rx="3" fill="var(--room-litter-rim)" opacity="0.65" />
-            <!-- Clean sparkles -->
-            <g id="litter-sparkles" class="litter-sparkles">
-              <path d="M36 4 L38 9 L43 11 L38 13 L36 18 L34 13 L29 11 L34 9 Z" fill="var(--teal)" />
-              <path d="M94 -2 L95.5 2 L99.5 3.5 L95.5 5 L94 9 L92.5 5 L88.5 3.5 L92.5 2 Z" fill="var(--accent)" />
+            <!-- Right Gear: Litter Box (pure line-art) -->
+            <g id="cat-litter-box" class="room-litter" transform="translate(462, 274)" stroke-opacity="0.72">
+              <path d="M8 62 Q64 66 120 62" stroke-opacity="0.24" stroke-width="1.2" />
+              <!-- Back tray rim -->
+              <path d="M10 26 L18 8 L110 8 L118 26" stroke-width="1.7" />
+              <line x1="22" y1="14" x2="106" y2="14" stroke-width="1.1" stroke-opacity="0.34" />
+              <!-- Sand bed stipple strings -->
+              <g stroke-width="1.2" stroke-opacity="0.32">
+                <line x1="28" y1="21" x2="31" y2="21" />
+                <line x1="56" y1="19" x2="59" y2="19" />
+                <line x1="84" y1="22" x2="87" y2="22" />
+              </g>
+              <!-- Litter clumps (pure line-art, visibility controlled by JS via data-clumps) -->
+              <g id="litter-clump-1" class="litter-clump" stroke-width="1.5">
+                <path d="M34 24 C34 18 41 16 45 19 C49 18 52 21 50 24 Z" />
+                <path d="M41 12 Q39 8 42 5" stroke-width="1.1" stroke-opacity="0.45" />
+              </g>
+              <g id="litter-clump-2" class="litter-clump" stroke-width="1.5">
+                <path d="M65 24 C65 18 72 16 77 19 C81 18 84 21 82 24 Z" />
+                <path d="M74 11 Q72 7 75 4" stroke-width="1.1" stroke-opacity="0.45" />
+              </g>
+              <g id="litter-clump-3" class="litter-clump" stroke-width="1.5">
+                <path d="M87 24 C87 19 93 17 97 20 C100 19 102 22 100 24 Z" />
+              </g>
+              <!-- Front tray wall -->
+              <path d="M10 26 L118 26 L112 56 C110 60 18 60 16 56 Z" stroke-width="1.8" />
+              <rect x="46" y="37" width="36" height="6" rx="3" stroke-width="1.3" stroke-opacity="0.52" />
+              <!-- Clean sparkles (pure line-art stars) -->
+              <g id="litter-sparkles" class="litter-sparkles" stroke-width="1.5">
+                <path d="M36 3 L36 17 M29 10 L43 10 M31 5 L41 15 M41 5 L31 15" />
+                <path d="M94 -2 L94 8 M89 3 L99 3" />
+              </g>
             </g>
           </g>
         </svg>
 
-        <!-- Portable Cat Actor Overlay (aligned with 640x380 room SVG) -->
+        <!-- Portable Pet Actor Overlay (aligned with 640x380 room SVG) -->
         <div id="cat-room-actor-layer" class="cat-room-actor-layer"></div>
 
         <!-- Floating Particles Overlay -->
@@ -203,7 +200,7 @@ excerpt: "Raise a cozy digital cat from a tiny kitten, saved in your browser coo
       </div>
 
       <div class="cat-stage-footer">
-        <span>Click your cat to pet</span>
+        <span>Click your pet to pet</span>
         <span class="cat-stage-footer__sep" aria-hidden="true">&middot;</span>
         <span>Click floor to call</span>
         <span class="cat-stage-footer__sep" aria-hidden="true">&middot;</span>
@@ -237,7 +234,7 @@ excerpt: "Raise a cozy digital cat from a tiny kitten, saved in your browser coo
       </section>
 
       <!-- Need Bars Card -->
-      <section class="cat-card" aria-label="Cat needs">
+      <section class="cat-card" aria-label="Pet needs">
         <div class="cat-card__eyebrow">Needs</div>
         <div class="cat-needs">
           <div class="cat-need" data-need="hunger">
@@ -326,7 +323,7 @@ excerpt: "Raise a cozy digital cat from a tiny kitten, saved in your browser coo
             <kbd class="cat-action-btn__key">4</kbd>
           </button>
 
-          <button class="cat-action-btn" type="button" data-action="pet" title="Pet your cat (+Happiness) [5]">
+          <button class="cat-action-btn" type="button" data-action="pet" title="Pet your pet (+Happiness) [5]">
             <svg class="cat-action-btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 20s-7-4.4-7-9.6A4.1 4.1 0 0 1 12 7.5a4.1 4.1 0 0 1 7 2.9C19 15.6 12 20 12 20Z" />
             </svg>
@@ -353,7 +350,7 @@ excerpt: "Raise a cozy digital cat from a tiny kitten, saved in your browser coo
       <section class="cat-card" aria-label="Recent care log">
         <div class="cat-card__eyebrow">Recent Care Log</div>
         <ul id="cat-log" class="cat-log">
-          <li class="cat-log__empty">No care actions yet. Say hello to your kitten!</li>
+          <li class="cat-log__empty">No care actions yet. Say hello to your pet!</li>
         </ul>
       </section>
     </div>

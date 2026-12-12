@@ -8,7 +8,7 @@
   function isCatRoomPage() {
     if (document.getElementById('cat-room-wrap')) return true;
     var path = window.location.pathname || '';
-    return /(?:^|\/)cat(?:\/|\/index\.html)?$/i.test(path);
+    return /(?:^|\/)(?:pet|cat)(?:\/|\/index\.html)?$/i.test(path);
   }
 
   function getPageLabel() {
@@ -191,7 +191,7 @@
         '<span>Happy: <strong class="js-cat-happy"></strong></span>' +
       '</div>' +
       '<div class="cat-roam-card__actions">' +
-        '<a class="cat-roam-card__btn cat-roam-card__btn--primary" href="/cat/">Cat Room</a>' +
+        '<a class="cat-roam-card__btn cat-roam-card__btn--primary" href="/pet/">Pet Room</a>' +
         '<button class="cat-roam-card__btn js-cat-pause" type="button">Pause Roaming</button>' +
       '</div>';
     layer.appendChild(card);

@@ -142,7 +142,7 @@
         customBubble = state.name + ' caught a cold while you were away — give a gentle shot (Needle)!';
       }
     }
-    state = Store.setRoamTab(state, '/cat/', now);
+    state = Store.setRoamTab(state, '/pet/', now);
     Store.writeCookieState(state);
 
     /* ---------- Coordinate Projection ---------- */
@@ -479,7 +479,7 @@
         state = Store.setRoamEnabled(state, nextOn, Date.now());
         customBubble = nextOn
           ? state.name + ' will now roam across other pages of the site!'
-          : state.name + ' will stay cozy here in the cat room.';
+          : state.name + ' will stay cozy here in the pet room.';
         persist();
         render();
       });
@@ -499,7 +499,7 @@
         window.clearTimeout(resetTimer);
         resetTimer = window.setTimeout(function () {
           confirmReset = false;
-          el.resetBtn.textContent = 'Adopt New Kitten';
+          el.resetBtn.textContent = 'Adopt New Pet';
           el.resetBtn.classList.remove('is-confirm');
         }, 4000);
         return;
@@ -507,7 +507,7 @@
 
       confirmReset = false;
       window.clearTimeout(resetTimer);
-      el.resetBtn.textContent = 'Adopt New Kitten';
+      el.resetBtn.textContent = 'Adopt New Pet';
       el.resetBtn.classList.remove('is-confirm');
 
       state = Store.createInitialState(Date.now(), 'Mochi');

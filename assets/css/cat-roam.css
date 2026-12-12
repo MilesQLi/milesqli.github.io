@@ -414,7 +414,7 @@ html[data-theme="dark"] {
 .cat-roam-card__stage {
   font-family: var(--font-mono, monospace);
   font-size: 10.5px;
-  color: var(--teal, #2aa198);
+  color: var(--text-muted, #657b83);
 }
 
 .cat-roam-card__stats {
@@ -448,7 +448,7 @@ html[data-theme="dark"] {
   padding: 5px 8px;
   border-radius: 6px;
   border: 1px solid var(--border-strong, rgba(47, 67, 74, 0.25));
-  background: var(--surface-subtle, #f7f0df);
+  background: transparent;
   color: var(--text, #2f434a);
   font-family: var(--font-mono, monospace);
   font-size: 11px;
@@ -458,15 +458,15 @@ html[data-theme="dark"] {
 }
 
 .cat-roam-card__btn:hover {
-  border-color: var(--accent, #268bd2);
-  color: var(--accent, #268bd2);
-  background: var(--accent-soft, rgba(38, 139, 210, 0.08));
+  border-color: var(--cat-stroke, #263840);
+  color: var(--cat-stroke, #263840);
+  background: rgba(38, 56, 64, 0.06);
 }
 
 .cat-roam-card__btn--primary {
-  border-color: rgba(42, 161, 152, 0.36);
-  background: var(--teal-soft, rgba(42, 161, 152, 0.12));
-  color: var(--teal, #2aa198);
+  border-color: var(--cat-stroke, #263840);
+  background: transparent;
+  color: var(--cat-stroke, #263840);
 }
 
 /* ---------- Nav Tab Paw-Print Indicator ---------- */
@@ -477,15 +477,15 @@ html[data-theme="dark"] {
 .nav__link[data-cat-here="true"]::after {
   content: "";
   display: inline-block;
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   margin-left: 5px;
   border-radius: 50%;
-  background: var(--cat-fur, #e7a461);
+  background: var(--cat-stroke, #263840);
   box-shadow:
-    -3px -3px 0 -1.5px var(--cat-fur, #e7a461),
-    3px -3px 0 -1.5px var(--cat-fur, #e7a461),
-    0 -4.5px 0 -1.5px var(--cat-fur, #e7a461);
+    -3px -3px 0 -1.5px var(--cat-stroke, #263840),
+    3px -3px 0 -1.5px var(--cat-stroke, #263840),
+    0 -4.5px 0 -1.5px var(--cat-stroke, #263840);
   vertical-align: middle;
 }
 
@@ -498,7 +498,7 @@ html[data-theme="dark"] {
 
 .cat-word--eaten {
   color: transparent !important;
-  border-bottom: 1.5px dotted var(--cat-fur, #e7a461);
+  border-bottom: 1.5px dotted var(--cat-stroke, #263840);
   border-radius: 2px;
   cursor: pointer;
   user-select: none;
@@ -507,7 +507,7 @@ html[data-theme="dark"] {
 
 .cat-word--eaten:hover,
 .cat-word--eaten:focus-visible {
-  background: rgba(231, 164, 97, 0.14);
+  background: rgba(38, 56, 64, 0.08);
   outline: none;
 }
 

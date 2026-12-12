@@ -27,15 +27,15 @@
   }
 
   function sanitizeTab(raw) {
-    if (typeof raw !== 'string') return '/cat/';
+    if (typeof raw !== 'string') return '/pet/';
     var cleaned = raw.trim().slice(0, MAX_TAB_LEN);
-    if (!cleaned || cleaned.charAt(0) !== '/') return '/cat/';
-    return cleaned;
+    if (!cleaned || cleaned.charAt(0) !== '/') return '/pet/';
+    return cleaned === '/cat/' ? '/pet/' : cleaned;
   }
 
   function sanitizeRoam(rawRoam) {
     if (!rawRoam || typeof rawRoam !== 'object') {
-      return { on: 1, tab: '/cat/' };
+      return { on: 1, tab: '/pet/' };
     }
     return {
       on: rawRoam.on === 0 || rawRoam.on === false ? 0 : 1,
@@ -66,7 +66,7 @@
       exp: 0,
       actions: 0,
       sick: false,
-      roam: { on: 1, tab: '/cat/' },
+      roam: { on: 1, tab: '/pet/' },
       eaten: 0,
       log: []
     };
