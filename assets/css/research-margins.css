@@ -334,79 +334,79 @@
   50% { transform: translateY(-3px); }
 }
 
-/* 14s AI Safety Nightmare loop:
-   Phase A (0-42%): Cute friendly robot + intact SAFE barrier
-   Phase B (42-100%): Rogue robot (!), cracked barrier, sparks, worried sweat drop */
+/* 20s AI Safety Nightmare loop:
+   Phase A (0-75%, 15s): Cute friendly robot + smiling researcher + intact SAFE barrier
+   Phase B (75-100%, 5s): Rogue robot (!), scared hands-on-head researcher, cracked barrier, sparks, worried sweat drop */
 .rm-dream-safe {
-  animation: rm-phase-safe 14s linear infinite;
+  animation: rm-phase-safe 20s linear infinite;
 }
 
 .rm-dream-rogue {
-  animation: rm-phase-rogue 14s linear infinite;
+  animation: rm-phase-rogue 20s linear infinite;
 }
 
 .rm-robot-group {
   transform-origin: 150px 76px;
-  animation: rm-robot-jitter 14s linear infinite;
+  animation: rm-robot-jitter 20s linear infinite;
 }
 
 .rm-sleeper-sweat {
-  animation: rm-sweat-drop 14s linear infinite;
+  animation: rm-sweat-drop 20s linear infinite;
 }
 
 .rm-dream-spark {
-  animation: rm-spark-flash 14s linear infinite;
+  animation: rm-spark-flash 20s linear infinite;
 }
 
 @keyframes rm-phase-safe {
-  0%, 39% { opacity: 1; }
-  43%, 96% { opacity: 0; }
+  0%, 73.5% { opacity: 1; }
+  75.5%, 98% { opacity: 0; }
   100% { opacity: 1; }
 }
 
 @keyframes rm-phase-rogue {
-  0%, 39% { opacity: 0; }
-  43%, 95% { opacity: 1; }
+  0%, 73.5% { opacity: 0; }
+  75.5%, 97.5% { opacity: 1; }
   100% { opacity: 0; }
 }
 
 @keyframes rm-robot-jitter {
-  0%, 41% { transform: translate(0, 0) rotate(0deg); }
-  46% { transform: translate(-1.5px, -0.5px) rotate(-2deg); }
-  51% { transform: translate(1.5px, 0.5px) rotate(2deg); }
-  56% { transform: translate(-1.2px, 0px) rotate(-1.5deg); }
-  62% { transform: translate(1.2px, -0.5px) rotate(1.5deg); }
-  68% { transform: translate(-1px, 0.4px) rotate(-1deg); }
-  75% { transform: translate(1px, -0.4px) rotate(1deg); }
-  84% { transform: translate(-0.8px, 0px) rotate(-0.8deg); }
-  94%, 100% { transform: translate(0, 0) rotate(0deg); }
+  0%, 74% { transform: translate(0, 0) rotate(0deg); }
+  77% { transform: translate(-1.5px, -0.5px) rotate(-2deg); }
+  80% { transform: translate(1.5px, 0.5px) rotate(2deg); }
+  83% { transform: translate(-1.2px, 0px) rotate(-1.5deg); }
+  86% { transform: translate(1.2px, -0.5px) rotate(1.5deg); }
+  89% { transform: translate(-1px, 0.4px) rotate(-1deg); }
+  92% { transform: translate(1px, -0.4px) rotate(1deg); }
+  95% { transform: translate(-0.8px, 0px) rotate(-0.8deg); }
+  98%, 100% { transform: translate(0, 0) rotate(0deg); }
 }
 
 @keyframes rm-sweat-drop {
-  0%, 44% {
+  0%, 75% {
     opacity: 0;
     transform: translateY(-2px);
   }
-  52% {
+  79% {
     opacity: 0.9;
     transform: translateY(0px);
   }
-  84% {
+  92% {
     opacity: 0.85;
     transform: translateY(3px);
   }
-  95%, 100% {
+  98%, 100% {
     opacity: 0;
     transform: translateY(5px);
   }
 }
 
 @keyframes rm-spark-flash {
-  0%, 41% { opacity: 0; }
-  45%, 56% { opacity: 1; }
-  60%, 66% { opacity: 0.35; }
-  70%, 84% { opacity: 1; }
-  88%, 95% { opacity: 0.5; }
+  0%, 74.5% { opacity: 0; }
+  77%, 82% { opacity: 1; }
+  84%, 87% { opacity: 0.35; }
+  89%, 94% { opacity: 1; }
+  96%, 98% { opacity: 0.5; }
   100% { opacity: 0; }
 }
 
