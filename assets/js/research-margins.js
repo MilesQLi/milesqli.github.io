@@ -39,8 +39,8 @@
   });
 
   var TIMINGS = Object.freeze({
-    CODING_MS: 20000,
-    SLEEPING_MS: 15000,
+    CODING_MS: 40000,
+    SLEEPING_MS: 30000,
     EXIT_MS: 950,
     CROSSING_MS: 400,
     ENTER_MS: 1000
