@@ -33,7 +33,7 @@
   }
 
   /* ---------- 1b. Site-Wide Animations Toggle ---------- */
-  const ANIM_STORAGE_KEY = 'milesqli-animations';
+  const ANIM_STORAGE_KEY = 'milesqli-animations-v2';
   const animBtn = document.getElementById('anim-toggle');
 
   function currentAnimations() {

@@ -645,7 +645,7 @@
       endTimer = window.setTimeout(function () {
         finishIntro(true);
       }, 1220);
-    }, 1050);
+    }, 1500);
 
     window.addEventListener('milesqli:animations-change', function () {
       finishIntro(false);

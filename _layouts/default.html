@@ -16,7 +16,7 @@
           } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
             document.documentElement.dataset.theme = 'dark';
           }
-          var savedAnim = localStorage.getItem('milesqli-animations');
+          var savedAnim = localStorage.getItem('milesqli-animations-v2');
           var animMode = savedAnim === 'on' ? 'on' : 'off';
           document.documentElement.dataset.animations = animMode;
           var p = window.location.pathname || '/';
