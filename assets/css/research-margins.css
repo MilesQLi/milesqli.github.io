@@ -1,0 +1,448 @@
+/* ==========================================================================
+   Research Margin Diorama — Transparent Monochrome Line-Art
+   Shown in blank side margins on research pages (/, /publications/, /talks/, /cv/)
+   when viewport has >= 185px of margin on both sides of .page-main.
+   ========================================================================== */
+
+.rm-diorama {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rm-diorama[hidden] {
+  display: none !important;
+}
+
+.rm-side {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  height: 290px;
+}
+
+.rm-side--left {
+  left: 0;
+  justify-content: flex-end;
+  padding-right: clamp(4px, 1.2vw, 22px);
+}
+
+.rm-side--right {
+  justify-content: flex-start;
+  padding-left: clamp(4px, 1.2vw, 22px);
+}
+
+.rm-scene-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  width: min(220px, 100%);
+  height: auto;
+  display: block;
+  pointer-events: auto;
+  cursor: default;
+  color: var(--cat-stroke, var(--text));
+  opacity: 0.84;
+  transition: opacity 200ms ease, transform 200ms ease;
+  outline: none;
+}
+
+.rm-scene-btn.is-clickable {
+  cursor: pointer;
+}
+
+.rm-scene-btn.is-clickable:hover {
+  opacity: 1;
+}
+
+.rm-scene-btn:focus-visible {
+  outline: 1.5px dashed var(--accent, currentColor);
+  outline-offset: 4px;
+  border-radius: 6px;
+  opacity: 1;
+}
+
+.rm-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* ---------- Line-art stroke tokens ---------- */
+.rm-ink {
+  fill: none;
+  stroke: var(--cat-stroke, var(--text));
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rm-ink-thin {
+  fill: none;
+  stroke: var(--cat-stroke, var(--text));
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rm-ink-faint {
+  fill: none;
+  stroke: var(--cat-stroke, var(--text));
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.4;
+}
+
+.rm-dot {
+  fill: var(--cat-stroke, var(--text));
+  stroke: none;
+}
+
+.rm-danger-stroke {
+  fill: none;
+  stroke: var(--cat-danger, #d14949);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rm-danger-thin {
+  fill: none;
+  stroke: var(--cat-danger, #d14949);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rm-danger-dot {
+  fill: var(--cat-danger, #d14949);
+  stroke: none;
+}
+
+.rm-label {
+  fill: var(--cat-stroke, var(--text));
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-anchor: middle;
+}
+
+.rm-label--danger {
+  fill: var(--cat-danger, #d14949);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- Actor visibility ---------- */
+.rm-actor-hidden {
+  display: none;
+}
+
+/* ---------- Left scene animations (Coding) ---------- */
+.rm-steam {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.rm-diorama[data-state="CODING"] .rm-steam {
+  opacity: 0.55;
+}
+
+.rm-steam-1 {
+  animation: rm-steam-rise 2.6s ease-in-out infinite;
+}
+
+.rm-steam-2 {
+  animation: rm-steam-rise 2.6s ease-in-out 1.3s infinite;
+}
+
+@keyframes rm-steam-rise {
+  0% {
+    transform: translateY(3px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateY(-9px);
+    opacity: 0;
+  }
+}
+
+.rm-code-line-1 {
+  animation: rm-code-pulse 2.2s steps(1, end) infinite;
+}
+
+.rm-code-line-2 {
+  animation: rm-code-pulse 2.2s steps(1, end) 0.45s infinite;
+}
+
+.rm-code-line-3 {
+  animation: rm-code-pulse 2.2s steps(1, end) 0.9s infinite;
+}
+
+.rm-code-line-4 {
+  animation: rm-code-pulse 2.2s steps(1, end) 1.35s infinite;
+}
+
+@keyframes rm-code-pulse {
+  0%, 14% { opacity: 0.25; }
+  15%, 92% { opacity: 0.9; }
+  93%, 100% { opacity: 0.25; }
+}
+
+.rm-cursor-blink {
+  animation: rm-blink 0.9s steps(2, start) infinite;
+}
+
+.rm-idle-z {
+  animation: rm-idle-float 3.2s ease-in-out infinite;
+}
+
+@keyframes rm-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.1; }
+}
+
+@keyframes rm-idle-float {
+  0%, 100% {
+    transform: translate(0, 0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate(2px, -3px);
+    opacity: 0.8;
+  }
+}
+
+.rm-coder-head {
+  transform-origin: 108px 136px;
+  animation: rm-head-nod 2.8s ease-in-out infinite;
+}
+
+@keyframes rm-head-nod {
+  0%, 100% { transform: rotate(0deg); }
+  45% { transform: rotate(-2.5deg) translateY(0.6px); }
+  75% { transform: rotate(1deg); }
+}
+
+.rm-coder-arm-l {
+  transform-origin: 112px 152px;
+  animation: rm-type-l 0.34s ease-in-out infinite alternate;
+}
+
+.rm-coder-arm-r {
+  transform-origin: 112px 152px;
+  animation: rm-type-r 0.34s ease-in-out 0.17s infinite alternate;
+}
+
+@keyframes rm-type-l {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(3.2deg); }
+}
+
+@keyframes rm-type-r {
+  0% { transform: rotate(1.5deg); }
+  100% { transform: rotate(-2.8deg); }
+}
+
+/* ---------- Walking human animation ---------- */
+.rm-walker-body {
+  animation: rm-walk-bob 0.38s ease-in-out infinite;
+}
+
+.rm-walker-leg-a {
+  transform-origin: 0px 186px;
+  animation: rm-leg-swing-a 0.38s ease-in-out infinite;
+}
+
+.rm-walker-leg-b {
+  transform-origin: 0px 186px;
+  animation: rm-leg-swing-b 0.38s ease-in-out infinite;
+}
+
+.rm-walker-arm-a {
+  transform-origin: 0px 156px;
+  animation: rm-arm-swing-a 0.38s ease-in-out infinite;
+}
+
+.rm-walker-arm-b {
+  transform-origin: 0px 156px;
+  animation: rm-arm-swing-b 0.38s ease-in-out infinite;
+}
+
+@keyframes rm-walk-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.2px); }
+}
+
+@keyframes rm-leg-swing-a {
+  0%, 100% { transform: rotate(22deg); }
+  50% { transform: rotate(-22deg); }
+}
+
+@keyframes rm-leg-swing-b {
+  0%, 100% { transform: rotate(-22deg); }
+  50% { transform: rotate(22deg); }
+}
+
+@keyframes rm-arm-swing-a {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(18deg); }
+}
+
+@keyframes rm-arm-swing-b {
+  0%, 100% { transform: rotate(18deg); }
+  50% { transform: rotate(-18deg); }
+}
+
+/* ---------- Right scene animations (Sleeping & AI Safety Nightmare) ---------- */
+.rm-sleeper-breath {
+  transform-origin: 136px 195px;
+  animation: rm-breathe 3.4s ease-in-out infinite;
+}
+
+@keyframes rm-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.06); }
+}
+
+.rm-dream-float {
+  animation: rm-dream-drift 4.2s ease-in-out infinite;
+}
+
+@keyframes rm-dream-drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* 4.6s AI Safety Nightmare loop:
+   Phase A (0-42%): Cute friendly robot + intact SAFE barrier
+   Phase B (42-100%): Rogue robot (!), cracked barrier, sparks, worried sweat drop */
+.rm-dream-safe {
+  animation: rm-phase-safe 4.6s linear infinite;
+}
+
+.rm-dream-rogue {
+  animation: rm-phase-rogue 4.6s linear infinite;
+}
+
+.rm-robot-group {
+  transform-origin: 150px 76px;
+  animation: rm-robot-jitter 4.6s linear infinite;
+}
+
+.rm-sleeper-sweat {
+  animation: rm-sweat-drop 4.6s linear infinite;
+}
+
+.rm-dream-spark {
+  animation: rm-spark-flash 4.6s linear infinite;
+}
+
+@keyframes rm-phase-safe {
+  0%, 39% { opacity: 1; }
+  43%, 96% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes rm-phase-rogue {
+  0%, 39% { opacity: 0; }
+  43%, 95% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes rm-robot-jitter {
+  0%, 41% { transform: translate(0, 0) rotate(0deg); }
+  46% { transform: translate(-1.5px, -0.5px) rotate(-2deg); }
+  51% { transform: translate(1.5px, 0.5px) rotate(2deg); }
+  56% { transform: translate(-1.2px, 0px) rotate(-1.5deg); }
+  62% { transform: translate(1.2px, -0.5px) rotate(1.5deg); }
+  68% { transform: translate(-1px, 0.4px) rotate(-1deg); }
+  75% { transform: translate(1px, -0.4px) rotate(1deg); }
+  84% { transform: translate(-0.8px, 0px) rotate(-0.8deg); }
+  94%, 100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+@keyframes rm-sweat-drop {
+  0%, 44% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  52% {
+    opacity: 0.9;
+    transform: translateY(0px);
+  }
+  84% {
+    opacity: 0.85;
+    transform: translateY(3px);
+  }
+  95%, 100% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+
+@keyframes rm-spark-flash {
+  0%, 41% { opacity: 0; }
+  45%, 56% { opacity: 1; }
+  60%, 66% { opacity: 0.35; }
+  70%, 84% { opacity: 1; }
+  88%, 95% { opacity: 0.5; }
+  100% { opacity: 0; }
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .rm-steam-1,
+  .rm-steam-2,
+  .rm-code-line-1,
+  .rm-code-line-2,
+  .rm-code-line-3,
+  .rm-code-line-4,
+  .rm-cursor-blink,
+  .rm-idle-z,
+  .rm-coder-head,
+  .rm-coder-arm-l,
+  .rm-coder-arm-r,
+  .rm-walker-body,
+  .rm-walker-leg-a,
+  .rm-walker-leg-b,
+  .rm-walker-arm-a,
+  .rm-walker-arm-b,
+  .rm-sleeper-breath,
+  .rm-dream-float,
+  .rm-robot-group,
+  .rm-dream-spark {
+    animation: none !important;
+  }
+
+  .rm-dream-safe {
+    animation: none !important;
+    opacity: 0;
+  }
+
+  .rm-dream-rogue,
+  .rm-sleeper-sweat {
+    animation: none !important;
+    opacity: 1;
+  }
+}
