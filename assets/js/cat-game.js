@@ -5,12 +5,12 @@
   var BOWL_VISIBLE_MS = 5500;
   var ROOM_W = 1040;
   var ROOM_H = 460;
-  var FLOOR_BOUNDS = { minX: 90, maxX: 940, minY: 325, maxY: 430 };
-  var YARN_BOUNDS = { minX: 480, maxX: 790, minY: 338, maxY: 422 };
+  var FLOOR_BOUNDS = { minX: 60, maxX: 980, minY: 270, maxY: 438 };
+  var YARN_BOUNDS = { minX: 110, maxX: 930, minY: 288, maxY: 430 };
   var SPOTS = {
     rug: { x: 420, y: 374 },
-    foodBowl: { x: 165, y: 376 },
-    drinkBowl: { x: 260, y: 388 },
+    foodBowl: { x: 184, y: 386 },
+    drinkBowl: { x: 274, y: 396 },
     litter: { x: 895, y: 362 },
     sunbeam: { x: 420, y: 370 }
   };
@@ -288,18 +288,75 @@
       yarnRollRaf = window.requestAnimationFrame(step);
     }
 
-    function pickNextYarnSpot() {
-      var best = { x: 650, y: 386 };
-      for (var tries = 0; tries < 8; tries += 1) {
-        var cx = YARN_BOUNDS.minX + Math.random() * (YARN_BOUNDS.maxX - YARN_BOUNDS.minX);
-        var cy = YARN_BOUNDS.minY + Math.random() * (YARN_BOUNDS.maxY - YARN_BOUNDS.minY);
-        var dx = cx - yarnPos.x;
-        var dy = cy - yarnPos.y;
-        best = { x: cx, y: cy };
-        if (Math.sqrt(dx * dx + dy * dy) >= 120) break;
+    function pickKickTarget(fromX, fromY) {
+      var dx = yarnPos.x - fromX;
+      var dy = yarnPos.y - fromY;
+      var len = Math.sqrt(dx * dx + dy * dy);
+      var dirX = len > 1 ? dx / len : (Math.random() < 0.5 ? 1 : -1);
+      var dirY = len > 1 ? dy / len : (Math.random() * 0.6 - 0.3);
+      var kickDist = 190 + Math.random() * 170;
+      var jitterY = (Math.random() - 0.5) * 76;
+
+      var targetX = yarnPos.x + dirX * kickDist;
+      var targetY = yarnPos.y + dirY * (kickDist * 0.45) + jitterY;
+
+      // Soft bounce off open-space edges if kicked near a side
+      if (targetX < YARN_BOUNDS.minX) {
+        targetX = YARN_BOUNDS.minX + Math.min(220, YARN_BOUNDS.minX - targetX + 70);
+      } else if (targetX > YARN_BOUNDS.maxX) {
+        targetX = YARN_BOUNDS.maxX - Math.min(220, targetX - YARN_BOUNDS.maxX + 70);
       }
-      return best;
+      targetX = Store.clamp(targetX, YARN_BOUNDS.minX, YARN_BOUNDS.maxX);
+      targetY = Store.clamp(targetY, YARN_BOUNDS.minY, YARN_BOUNDS.maxY);
+
+      if (Math.abs(targetX - yarnPos.x) < 90) {
+        targetX = yarnPos.x > (YARN_BOUNDS.minX + YARN_BOUNDS.maxX) / 2
+          ? Store.clamp(yarnPos.x - 220, YARN_BOUNDS.minX, YARN_BOUNDS.maxX)
+          : Store.clamp(yarnPos.x + 220, YARN_BOUNDS.minX, YARN_BOUNDS.maxX);
+      }
+      return { x: targetX, y: targetY };
     }
+
+    var lastBumpKickAt = 0;
+
+    function triggerYarnKick(kickerX, kickerY, isUserOrPlay) {
+      var nextSpot = pickKickTarget(kickerX, kickerY);
+      rollYarnTo(nextSpot.x, nextSpot.y);
+
+      var prevStage = Store.getStage(state.exp);
+      state = Store.recordYarnPlay(state, Date.now());
+      var nextStage = Store.getStage(state.exp);
+      var stageUp = nextStage.id !== prevStage.id ? nextStage : null;
+      customBubble = stageUp
+        ? state.name + ' grew into a ' + stageUp.label + '!'
+        : state.name + ' kicks the ball of yarn across the space!';
+      spawnParticles({ kind: 'xp', text: '+5 XP' });
+      if (stageUp) {
+        spawnParticles({ kind: 'sparkle', text: '✦' });
+        sound.play('cure');
+      } else if (isUserOrPlay) {
+        sound.play('chirp');
+      }
+      persist();
+      render();
+      return nextSpot;
+    }
+
+    // Automatically kick the yarn ball if the cat bumps into it while roaming
+    window.setInterval(function () {
+      if (state.sick || yarnRollRaf !== null || activeSequence === 'yarn') return;
+      var nowTs = Date.now();
+      if (nowTs - lastBumpKickAt < 2200) return;
+      var curPx = actor.getPosition();
+      var curRoom = pxToRoom(curPx.x, curPx.y);
+      var dx = yarnPos.x - curRoom.x;
+      var dy = yarnPos.y - curRoom.y;
+      if (Math.sqrt(dx * dx + dy * dy) < 48) {
+        lastBumpKickAt = nowTs;
+        actor.showThought('kick!', 800);
+        triggerYarnKick(curRoom.x, curRoom.y, false);
+      }
+    }, 240);
 
     function cancelActiveSequence() {
       window.clearTimeout(activityTimer);
@@ -338,23 +395,8 @@
 
         activityTimer = window.setTimeout(function () {
           if (activeSequence !== 'yarn') return;
-          var nextSpot = pickNextYarnSpot();
-          rollYarnTo(nextSpot.x, nextSpot.y);
-
-          var prevStage = Store.getStage(state.exp);
-          state = Store.recordYarnPlay(state, Date.now());
-          var nextStage = Store.getStage(state.exp);
-          var stageUp = nextStage.id !== prevStage.id ? nextStage : null;
-          customBubble = stageUp
-            ? state.name + ' grew into a ' + stageUp.label + '!'
-            : state.name + ' bats the ball of yarn across the room!';
-          spawnParticles({ kind: 'xp', text: '+5 XP' });
-          if (stageUp) {
-            spawnParticles({ kind: 'sparkle', text: '✦' });
-            sound.play('cure');
-          }
-          persist();
-          render();
+          lastBumpKickAt = Date.now();
+          var nextSpot = triggerYarnKick(approachX, approachY, true);
 
           activityTimer = window.setTimeout(function () {
             if (activeSequence !== 'yarn') return;

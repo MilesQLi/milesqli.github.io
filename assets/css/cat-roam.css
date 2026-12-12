@@ -40,7 +40,7 @@ html[data-theme="dark"] {
   top: 0;
   width: 0;
   height: 0;
-  --cat-stage-scale: 0.72;
+  --cat-stage-scale: 0.48;
   --cat-size-scale: 1;
   user-select: none;
   -webkit-user-select: none;
@@ -49,10 +49,10 @@ html[data-theme="dark"] {
   outline: none;
 }
 
-.cat-actor[data-stage="newborn"] { --cat-stage-scale: 0.72; }
-.cat-actor[data-stage="kitten"]  { --cat-stage-scale: 0.84; }
-.cat-actor[data-stage="young"]   { --cat-stage-scale: 0.94; }
-.cat-actor[data-stage="adult"]   { --cat-stage-scale: 1.04; }
+.cat-actor[data-stage="newborn"] { --cat-stage-scale: 0.48; }
+.cat-actor[data-stage="kitten"]  { --cat-stage-scale: 0.56; }
+.cat-actor[data-stage="young"]   { --cat-stage-scale: 0.63; }
+.cat-actor[data-stage="adult"]   { --cat-stage-scale: 0.69; }
 
 .cat-actor__anchor {
   position: absolute;

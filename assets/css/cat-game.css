@@ -17,6 +17,13 @@ html[data-theme="dark"] {
   --pet-ink-tint: rgba(210, 223, 228, 0.06);
 }
 
+.page-main:has(.cat-page) {
+  max-width: none;
+  width: 100%;
+  padding-left: clamp(16px, 2.6vw, 40px);
+  padding-right: clamp(16px, 2.6vw, 40px);
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -188,18 +195,18 @@ html[data-theme="dark"] {
   padding-left: 18px;
 }
 
-/* ---------- Full-Width Interactive Room Stage ---------- */
+/* ---------- Frameless Full-Width Open Playground ---------- */
 .cat-stage-card {
   background: transparent;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  padding: 14px 16px 12px;
+  border: none;
+  border-radius: 0;
+  padding: 6px 0 4px;
   min-width: 0;
   width: 100%;
 }
 
 .cat-bubble-wrap {
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   display: flex;
   justify-content: center;
 }
@@ -227,9 +234,9 @@ html[data-theme="dark"] {
 
 .cat-room-wrap {
   position: relative;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  overflow: visible;
+  border: none;
   background: transparent;
   user-select: none;
   cursor: pointer;
