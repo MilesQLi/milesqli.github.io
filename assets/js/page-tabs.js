@@ -1,12 +1,13 @@
 (function () {
   'use strict';
 
-  const tabs = Array.from(document.querySelectorAll('.pet-tabs [role="tab"]'));
-  const key = 'milesqli_pet_view';
+  const list = document.querySelector('.page-tabs');
+  const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+  const key = list.dataset.storageKey;
 
   function select(id) {
     for (const tab of tabs) {
-      const active = tab.dataset.pet === id;
+      const active = tab.dataset.view === id;
       tab.setAttribute('aria-selected', active);
       tab.tabIndex = active ? 0 : -1;
       document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
@@ -19,17 +20,22 @@
     if (!id) {
       try { id = localStorage.getItem(key); } catch (_) {}
     }
-    select(id === 'fish' ? 'fish' : 'cat');
+    select(tabs.some(tab => tab.dataset.view === id) ? id : tabs[0].dataset.view);
   }
 
   tabs.forEach((tab, index) => {
     tab.addEventListener('click', () => {
-      const hash = '#' + tab.dataset.pet;
+      const hash = '#' + tab.dataset.view;
       if (location.hash !== hash) history.pushState(null, '', hash);
-      select(tab.dataset.pet);
+      select(tab.dataset.view);
     });
     tab.addEventListener('keydown', event => {
-      const next = { ArrowLeft: 1 - index, ArrowRight: 1 - index, Home: 0, End: 1 }[event.key];
+      const next = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
       if (next === undefined) return;
       event.preventDefault();
       tabs[next].focus();
@@ -38,6 +44,6 @@
   });
 
   restore();
-  if (!location.hash) history.replaceState(null, '', '#' + tabs.find(tab => !tab.tabIndex).dataset.pet);
+  if (!location.hash) history.replaceState(null, '', '#' + tabs.find(tab => !tab.tabIndex).dataset.view);
   window.addEventListener('hashchange', restore);
 })();

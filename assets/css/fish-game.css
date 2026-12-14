@@ -1,26 +1,3 @@
-.pet-tabs {
-  display: inline-flex;
-  gap: 20px;
-  margin: 0 0 18px 22px;
-  padding-left: 22px;
-  border-left: 1px solid var(--border-strong);
-}
-
-.pet-tabs button {
-  color: var(--pet-ink-soft);
-  padding: 3px 0;
-  background: transparent;
-  border: 0;
-  font: 500 13px var(--font-sans);
-  border-bottom: 1px solid transparent;
-}
-
-.pet-tabs button:hover,
-.pet-tabs [aria-selected="true"] {
-  color: var(--pet-ink);
-  border-bottom-color: currentColor;
-}
-
 #fish-panel .cat-action-btn__label { white-space: normal; }
 #fish-panel .cat-need__head { flex-wrap: wrap; }
 #fish-panel .cat-action-btn:last-child { grid-column: span 2; }

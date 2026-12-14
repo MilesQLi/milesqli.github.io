@@ -995,29 +995,37 @@ html[data-theme="dark"] .filter-pill.is-active {
   font-family: var(--font-sans);
 }
 
-/* ---------- Video Page (/relax/) ---------- */
-.video-figure {
-  margin: 20px 0 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 10px;
+/* ---------- Pet and Relax tabs ---------- */
+.page-tabs {
+  display: inline-flex;
+  gap: 20px;
+  margin: 0 0 18px 22px;
+  padding-left: 22px;
+  border-left: 1px solid var(--border-strong);
 }
 
-.video-player {
-  width: 100%;
+.page-tabs button {
+  color: var(--pet-ink-soft, var(--text-muted));
+  padding: 3px 0;
+  background: transparent;
+  border: 0;
+  font: 500 13px var(--font-sans);
+  border-bottom: 1px solid transparent;
+}
+
+.page-tabs button:hover,
+.page-tabs [aria-selected="true"] {
+  color: var(--pet-ink, var(--text));
+  border-bottom-color: currentColor;
+}
+
+.relax-scene {
   display: block;
-  border-radius: 4px;
-  background: #0b1620;
-}
-
-.video-figure__caption {
-  margin-top: 10px;
-  padding: 0 4px 2px;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 14px;
-  color: var(--text-muted);
+  width: 100%;
+  height: clamp(340px, 72svh, 780px);
+  border: 0;
+  border-radius: 8px;
+  background: #0a5666;
 }
 
 /* ---------- Single Article / Detail Pages ---------- */

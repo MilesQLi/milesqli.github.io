@@ -11,9 +11,9 @@ excerpt: "Raise a digital pet in a minimalist line-art room, saved in your brows
 <section class="section section--first cat-page">
   <a class="back-link" href="{{ '/' | relative_url }}">&larr; Home</a>
 
-  <div class="pet-tabs" role="tablist" aria-label="Pet">
-    <button type="button" role="tab" id="cat-tab" data-pet="cat" aria-selected="true" aria-controls="cat-panel">Cat</button>
-    <button type="button" role="tab" id="fish-tab" data-pet="fish" aria-selected="false" aria-controls="fish-panel" tabindex="-1">Fish Tank</button>
+  <div class="page-tabs" role="tablist" aria-label="Pet" data-storage-key="milesqli_pet_view">
+    <button type="button" role="tab" id="cat-tab" data-view="cat" aria-selected="true" aria-controls="cat-panel">Cat</button>
+    <button type="button" role="tab" id="fish-tab" data-view="fish" aria-selected="false" aria-controls="fish-panel" tabindex="-1">Fish Tank</button>
   </div>
 
   <div id="cat-panel" role="tabpanel" aria-labelledby="cat-tab">
@@ -565,7 +565,7 @@ excerpt: "Raise a digital pet in a minimalist line-art room, saved in your brows
   </div>
 </section>
 
-<script src="{{ '/assets/js/pet-tabs.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/page-tabs.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/cat-game.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/fish-store.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/fish-game.js' | relative_url }}" defer></script>

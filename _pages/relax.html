@@ -1,20 +1,20 @@
 ---
 layout: default
-title: "Quiet Sea"
+title: "Relax"
 permalink: /relax/
-excerpt: "A short Miyazaki-inspired relaxation video generated with Gemini tools."
+excerpt: "Explore Cayo Miles, a Caribbean island where you can walk, swim, and snorkel."
 ---
 
 <section class="section section--first">
   <a class="back-link" href="{{ '/' | relative_url }}">&larr; Home</a>
-  <div class="section__head">
-    <h1 class="section__title section__title--page">Quiet Sea</h1>
+
+  <div class="page-tabs" role="tablist" aria-label="Relax" data-storage-key="milesqli_relax_view">
+    <button type="button" role="tab" id="cayo-miles-tab" data-view="cayo-miles" aria-selected="true" aria-controls="cayo-miles-panel">Cayo Miles</button>
   </div>
-  <figure class="video-figure">
-    <video id="relax-video" class="video-player" controls playsinline loop preload="metadata" poster="{{ '/images/quiet-sea-poster.jpg' | relative_url }}">
-      <source src="{{ '/assets/videos/quiet-sea.mp4' | relative_url }}" type="video/mp4">
-      Your browser does not support HTML5 video.
-    </video>
-    <figcaption class="video-figure__caption">Quiet Sea &middot; Sunlit ocean and cumulus clouds (1280&times;720, loopable)</figcaption>
-  </figure>
+
+  <div id="cayo-miles-panel" role="tabpanel" aria-labelledby="cayo-miles-tab">
+    <iframe class="relax-scene" title="Cayo Miles" src="{{ '/assets/relax/cayo-miles.html' | relative_url }}" allowfullscreen></iframe>
+  </div>
 </section>
+
+<script src="{{ '/assets/js/page-tabs.js' | relative_url }}" defer></script>

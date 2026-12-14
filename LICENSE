@@ -10,6 +10,11 @@ files/, _pages/, _publications/, _talks/, and _portfolio/. No permission is
 granted to copy, redistribute, modify, or reuse any multimedia or personal
 content without prior written permission from Miles Q. Li.
 
+Copyright (c) Miles Q. Li. All rights reserved for the original code,
+artwork, and sound in assets/relax/, including Cayo Miles. Third-party
+components retain their own licenses, including the Three.js MIT license
+in assets/relax/cayo-miles.html.
+
 -------------------------------------------------------------------------------
 
 The MIT License (MIT)
