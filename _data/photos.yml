@@ -3,18 +3,21 @@
   src: "/images/stock-photo-1008480343.jpg"
   caption: "Aurora borealis over a coastal bridge in Iceland."
   featured: true
+  thumbnail: "/images/previews/aurora.webp"
 
 - title: "Caribbean Sea"
   location: "Cuba"
   src: "/images/20181226_193941840_iOS.jpg"
   caption: "Daylight shoreline along the Caribbean Sea in Cuba."
   featured: true
+  thumbnail: "/images/previews/caribbean.webp"
 
 - title: "Cloud Burning"
   location: "Saguenay, Quebec"
   src: "/images/cloudburning.jpg"
   caption: "Dusk color over Saguenay."
   featured: true
+  thumbnail: "/images/previews/cloud-burning.webp"
 
 - title: "Milky Way"
   location: "National Park"

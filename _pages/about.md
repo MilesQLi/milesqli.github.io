@@ -13,8 +13,8 @@ redirect_from:
 <div>
 <p class="hero-eyebrow">AI Agent Systems / AI Safety / LLM Security</p>
 <h1 class="hero-editorial__name">Miles Q. Li<span>李琦</span></h1>
-<p class="hero-editorial__bio">I build and secure AI agent systems. At Tiptree Advanced Systems I work on the infrastructure research agents run on: sandboxed code execution, job orchestration across HPC clusters, agent credential and access models, and deep-research agents with tool access. I hold a Ph.D. in Computer Science from McGill University, where I remain a part-time Research Associate.</p>
-<p class="hero-editorial__bio">My research spans AI agent safety and LLM security (constraint-violation benchmarks, prompt injection, jailbreaks, red teaming), LLM pre-training and post-training, and earlier work on adversarial robustness, interpretability, and malware detection. I care about the same question from both sides: how to make agents capable, and how to know when they go wrong.</p>
+<p class="hero-editorial__bio">I build and secure AI research agents at Tiptree Advanced Systems. My work focuses on how agents run code, use tools, and access computing clusters. I earned my Ph.D. in Computer Science at McGill University.</p>
+<p class="hero-editorial__bio">I study when agents break rules to reach a goal and how they respond to prompt injection and jailbreaks. My research also spans LLM pre-training and post-training, adversarial robustness, interpretability, and malware detection.</p>
 <div class="chip-links">
 <a class="chip-link" href="https://github.com/MilesQLi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a>
 <a class="chip-link" href="https://scholar.google.com/citations?user=rmA_GrkAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>Google Scholar</a>
@@ -51,9 +51,13 @@ redirect_from:
 <a class="callout-chip" href="https://arxiv.org/abs/2512.20798" target="_blank" rel="noopener">Paper</a>
 </div>
 </div>
-<p class="editorial-callout__summary">A safety benchmark testing whether autonomous AI agents break explicit rules when doing so helps them hit a goal (outcome-driven constraint violations).</p>
-<p class="editorial-callout__evidence"><strong>Used by</strong> Microsoft for MAI Code 2 &amp; MAI Code 2 Flash (<a href="https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf#page=7" target="_blank" rel="noopener">model card</a>), the Google DeepMind Language Model Interpretability team in three studies of Gemini models (<a href="https://www.alignmentforum.org/posts/aTcsN5ZZDnMFJvRiG/models-may-behave-worse-when-eval-aware" target="_blank" rel="noopener">eval awareness</a>, <a href="https://www.lesswrong.com/posts/nLrrYweeFxgXACSmS" target="_blank" rel="noopener">post-training</a>, <a href="https://www.lesswrong.com/posts/GTYJRLhqztxKF2v5R/synthetic-document-finetuning-for-instilling-positive-traits" target="_blank" rel="noopener">synthetic document fine-tuning</a>), Fangcun AI for DeepSeek V4.1 Flash (<a href="https://arxiv.org/html/2610.35671v1#S2.SS5.SSS2" target="_blank" rel="noopener">report</a>), and Second Look Research for Olmo 3 (<a href="https://www.lesswrong.com/posts/d9rEnYcfCk4pn2PK8/sft-also-drives-safety-eval-results-in-olmo-3-1" target="_blank" rel="noopener">study</a>).</p>
-<p class="editorial-callout__evidence"><strong>Cited in</strong> a <a href="https://cdainstitute.ca/wp-content/uploads/2026/12/CDA-Dec2026_Policy-Paper.pdf#page=6" target="_blank" rel="noopener">CDA Institute policy paper</a> on agentic AI and critical infrastructure. Reached <a href="https://news.ycombinator.com/item?id=46954920" target="_blank" rel="noopener">#1 on Hacker News</a> in February 2026 (544 points, 366 comments).</p>
+<p class="editorial-callout__summary">ODCV-Bench tests whether AI agents break explicit rules when doing so helps them reach a goal.</p>
+<div class="benchmark-highlights">
+<p><strong>Microsoft</strong>Evaluated MAI Code 2 and MAI Code 2 Flash (<a href="https://microsoft.ai/pdf/MAI-Code-2-And-MAI-Code-2-Flash-Model-Card.pdf#page=7" target="_blank" rel="noopener">model card</a>).</p>
+<p><strong>Google DeepMind</strong>Used the benchmark in three Gemini studies (<a href="https://www.alignmentforum.org/posts/aTcsN5ZZDnMFJvRiG/models-may-behave-worse-when-eval-aware" target="_blank" rel="noopener">eval awareness</a>, <a href="https://www.lesswrong.com/posts/nLrrYweeFxgXACSmS" target="_blank" rel="noopener">post-training</a>, <a href="https://www.lesswrong.com/posts/GTYJRLhqztxKF2v5R/synthetic-document-finetuning-for-instilling-positive-traits" target="_blank" rel="noopener">synthetic document fine-tuning</a>).</p>
+<p><strong><a href="https://news.ycombinator.com/item?id=46954920" target="_blank" rel="noopener">#1 on Hacker News</a></strong>544 points and 366 comments in February 2026.</p>
+</div>
+<p class="editorial-callout__evidence">Fangcun AI used the benchmark for DeepSeek V4.1 Flash (<a href="https://arxiv.org/html/2610.35671v1#S2.SS5.SSS2" target="_blank" rel="noopener">report</a>) and Second Look Research for Olmo 3 (<a href="https://www.lesswrong.com/posts/d9rEnYcfCk4pn2PK8/sft-also-drives-safety-eval-results-in-olmo-3-1" target="_blank" rel="noopener">study</a>). The CDA Institute cited it in a <a href="https://cdainstitute.ca/wp-content/uploads/2026/12/CDA-Dec2026_Policy-Paper.pdf#page=6" target="_blank" rel="noopener">policy paper</a> on agentic AI and critical infrastructure.</p>
 </div>
 </section>
 
@@ -108,18 +112,29 @@ redirect_from:
 <section class="section">
 <div class="section__head">
 <h2 class="section__title"><span class="section__num">04</span>Beyond research</h2>
-<a class="section__action" href="{{ '/portfolio/' | relative_url }}">Photography ({{ site.data.photos | size }})</a>
 </div>
-<p class="section__note">Landscape photography, modern Chinese poetry, Hayao Miyazaki's films, and a short <a href="{{ '/relax/' | relative_url }}">relaxation video</a> generated with Gemini tools.</p>
+<p class="section__note">I also enjoy landscape photography, modern Chinese poetry, and Hayao Miyazaki’s films.</p>
 <div class="photo-strip">
+<div>
+<div class="preview-frame preview-photos">
 {% for photo in featured_photos %}
-<figure class="photo-card" tabindex="0" role="button" data-lightbox-src="{{ photo.src | relative_url }}" data-lightbox-caption="{{ photo.title | escape }} — {{ photo.location | escape }}. {{ photo.caption | escape }}">
-<div class="photo-card__frame"><img src="{{ photo.src | relative_url }}" alt="{{ photo.title | escape }}" loading="lazy"></div>
-<figcaption>
-<span class="photo-card__title">{{ photo.title | escape }}</span>
-<span class="photo-card__loc">{{ photo.location | escape }}</span>
-</figcaption>
-</figure>
+<button type="button" data-lightbox-src="{{ photo.src | relative_url }}" data-lightbox-caption="{{ photo.title | escape }} — {{ photo.location | escape }}. {{ photo.caption | escape }}">
+<img src="{{ photo.thumbnail | default: photo.src | relative_url }}" alt="Enlarge {{ photo.title | escape }} — {{ photo.location | escape }}" loading="lazy">
+</button>
 {% endfor %}
+</div>
+<a class="preview-link" href="{{ '/portfolio/' | relative_url }}">Photography <span>{{ site.data.photos | size }} landscapes</span></a>
+</div>
+<a class="preview-link" href="{{ '/relax/#cayo-miles' | relative_url }}">
+<div class="preview-frame"><img src="{{ '/images/previews/cayo-miles.webp' | relative_url }}" alt="" loading="lazy"></div>
+Relax <span>Cayo Miles</span>
+</a>
+<a class="preview-link" href="{{ '/pet/' | relative_url }}">
+<div class="preview-frame preview-pets">
+<img src="{{ '/images/previews/cat.webp' | relative_url }}" alt="" loading="lazy">
+<img src="{{ '/images/previews/fish.webp' | relative_url }}" alt="" loading="lazy">
+</div>
+Pet <span>Cat &amp; Fish Tank</span>
+</a>
 </div>
 </section>
