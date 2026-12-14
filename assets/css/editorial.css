@@ -1019,13 +1019,33 @@ html[data-theme="dark"] .filter-pill.is-active {
   border-bottom-color: currentColor;
 }
 
+.page-main:has(.relax-scene) {
+  max-width: none;
+  padding: 16px;
+}
+
 .relax-scene {
   display: block;
   width: 100%;
-  height: clamp(340px, 72svh, 780px);
+  /* Leave room for the site header, tabs, and floating music player. */
+  height: max(340px, calc(100dvh - 210px));
   border: 0;
   border-radius: 8px;
   background: #0a5666;
+}
+
+@media (max-width: 760px) {
+  .relax-scene {
+    /* Keep the touch joystick above the mode buttons on narrow screens. */
+    height: max(521px, calc(100dvh - 260px));
+  }
+}
+
+@media (max-height: 550px), (max-width: 760px) and (max-height: 780px) {
+  .page-main:has(.relax-scene) ~ .music-float {
+    position: static;
+    margin: 16px;
+  }
 }
 
 /* ---------- Single Article / Detail Pages ---------- */
