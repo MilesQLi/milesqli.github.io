@@ -1,0 +1,186 @@
+:root {
+  color-scheme: dark;
+  --accent: #ffdb91;
+  --ink: #08283a;
+  --subtle: #d2e2e9;
+  --line: #d4f2ff2b;
+  --edge: clamp(22px, 2.7vw, 52px);
+  font: 14px/1.35 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+* {box-sizing: border-box}
+body {margin:0; background:#145e85; overflow:hidden; user-select:none}
+[hidden] {display:none !important}
+#sea, #hud, #loading {position:fixed; inset:0; width:100%; height:100%}
+#sea {display:block; touch-action:none; cursor:grab}
+#sea:active {cursor:grabbing}
+#hud {
+  pointer-events:none;
+  border-bottom:env(safe-area-inset-bottom,0px) solid transparent;
+  background:linear-gradient(#03204436,transparent 18%,transparent 74%,#0015256b);
+  transition:opacity .3s;
+}
+#hud.hidden {opacity:0}
+#hud.hidden * {pointer-events:none}
+#loading {display:grid; align-content:center; justify-items:center; z-index:10; background:linear-gradient(#15557b,#3094b5 57%,#065269); transition:opacity .55s}
+#loading img {width:58px}
+#loading p {font:44px Georgia,serif; margin:10px}
+#loading small {letter-spacing:.18em; text-transform:uppercase; font-size:10px}
+button, input, select, a {font:inherit; color:inherit; pointer-events:auto}
+button {
+  padding:0; display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  cursor:pointer; border:0; background:none; font-weight:500; border-radius:30px;
+  transition:background .2s, color .2s, box-shadow .2s;
+}
+button:hover {background:#e4f6ff29}
+button:active {background:#ddeffb36}
+button:focus-visible, input:focus-visible, select:focus-visible {outline:2px solid var(--accent); outline-offset:3px}
+button[aria-pressed=true], button[aria-expanded=true] {background:#fff7e6; color:var(--ink)}
+svg {display:block; width:21px; height:21px; flex-shrink:0}
+i {display:inline-flex; font-style:normal}
+.glass {
+  pointer-events:auto;
+  background:linear-gradient(130deg,#0a233873,#07223496);
+  box-shadow:inset 0 1px 0 #ffffff13, 0 6px 28px #00122614;
+  border:1px solid #eaf8ff42;
+  -webkit-backdrop-filter:blur(20px) saturate(125%);
+  backdrop-filter:blur(20px) saturate(125%);
+}
+header,footer {position:absolute; left:var(--edge); right:var(--edge); display:flex; justify-content:space-between; align-items:center}
+header {top:calc(var(--edge) * .81)}
+footer {bottom:var(--edge)}
+#copyright {
+  position:absolute; right:var(--edge); bottom:calc(var(--edge) * .3);
+  font-size:clamp(11px,.75vw,13px); line-height:1.1; color:#ffffffe6;
+  text-shadow:0 1px 4px #001525, 0 0 2px #001525;
+}
+h1 {display:flex; align-items:center; margin:0; gap:12px; font:400 clamp(30px,2.6vw,45px)/1 Georgia,serif; letter-spacing:-.048em; text-shadow:0 2px 10px #0024433b}
+h1 img {width:1.24em; filter:drop-shadow(0 2px 5px #00244320)}
+.utilities, #clock, nav, .label, .value {display:flex; align-items:center}
+.utilities {gap:10px}
+.circle {width:44px; height:44px; background:#0627435c}
+#clock {gap:9px; margin-right:13px; font-size:16px; font-weight:500; letter-spacing:.03em; text-shadow:0 1px 7px #001e37aa}
+#clock svg {width:22px; height:22px}
+#compass {
+  position:absolute; left:50%; top:0; transform:translateX(-50%); width:322px;
+  text-align:center; filter:drop-shadow(0 1px 4px #00233f70);
+}
+#tape {height:35px; position:relative; overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 17% 83%,transparent)}
+#tape div {position:absolute; top:23px; background:#ffffffe0; height:5px; width:1px}
+#tape .major {height:10px}
+#tape span {position:absolute; bottom:13px; left:50%; transform:translateX(-50%); font-size:12px; letter-spacing:.04em; font-weight:600}
+#compass i {display:block; margin:2px auto 0; width:0; border:5px solid transparent; border-top:0; border-bottom:7px solid var(--accent)}
+#bearing {font-size:15px; line-height:1.72; letter-spacing:.055em; font-weight:600}
+#metrics {display:flex; align-items:center; text-shadow:0 2px 8px #0020348a}
+#metrics>div+div {border-left:1px solid #e7f6ff61; padding-left:24px; margin-left:24px}
+.label {font-size:11px; text-transform:uppercase; font-weight:600; letter-spacing:.15em; gap:6px; color:#f6fbff}
+.label svg {width:18px; height:18px}
+.value {gap:6px; font-size:16px; color:#edf9ff; margin-top:5px; align-items:baseline}
+.value b {font-size:clamp(29px,2.3vw,42px); line-height:1.05; font-weight:400; letter-spacing:-.04em; color:white}
+#direction {align-self:center; margin-left:2px}
+#direction svg {width:17px; height:17px; color:var(--accent)}
+nav {position:absolute; left:50%; transform:translateX(-50%); padding:6px; border-radius:50px}
+nav button {padding:0 20px; height:46px; white-space:nowrap}
+nav [data-icon=down] svg {width:15px}
+.rule {width:1px; height:20px; margin:0 3px; background:#fff4}
+#help {padding:13px 20px; border-radius:44px}
+#help svg {width:23px; height:21px}
+#hud:has(#panel:not([hidden])) #help {visibility:hidden}
+@media(max-width:1260px) {
+  #hud:has(#panel:not([hidden])) nav {visibility:hidden}
+}
+#help:hover, .circle:hover {background:#13314799}
+#settings[aria-expanded=true], #help[aria-expanded=true] {background:#fff7e6}
+.popup, #panel {
+  position:absolute; border-radius:22px; padding:22px 24px;
+  background:linear-gradient(145deg,#102f44ed,#071f30ea);
+  border-color:#d8f0ff38; box-shadow:0 20px 50px #00122430;
+  animation:appear .22s ease-out;
+}
+@keyframes appear {from {opacity:0; translate:0 7px}}
+#panel,#controls {right:var(--edge); width:min(360px,100% - 2 * var(--edge)); overflow:auto; scrollbar-width:thin; scrollbar-color:#ffffff44 transparent; overscroll-behavior:contain}
+#panel {top:calc(var(--edge) + 56px); max-height:calc(100% - var(--edge) * 2 - 56px); z-index:4}
+#controls {bottom:calc(var(--edge) + 76px); max-height:calc(100% - var(--edge) * 2 - 84px); z-index:3}
+#views {left:0; bottom:calc(100% + 12px); padding:8px; width:242px; max-height:calc(100vh - 130px); overflow:auto}
+#views button {width:100%; justify-content:start; border-radius:14px; padding:0 15px}
+#views kbd {margin-left:auto}
+kbd {font:12px "Segoe UI",Arial,sans-serif; color:inherit; padding:2px 6px; min-width:24px; text-align:center; border:1px solid #b3ccd969; border-radius:6px; background:#eaf7ff0c}
+h2 {font:normal 28px Georgia,serif; letter-spacing:-.025em; margin:0}
+.title, .setting label, .row {display:flex; justify-content:space-between; align-items:center; gap:6px}
+.title button {height:32px; width:32px}
+.title svg {height:18px}
+.tabs {display:flex; border-bottom:1px solid var(--line); gap:20px; margin:14px 0 20px}
+.tabs button {border-radius:0; height:40px; font-size:13px; color:var(--subtle); border-bottom:2px solid transparent}
+.tabs button.selected {color:var(--accent); border-color:var(--accent)}
+.setting {margin:18px 0}
+.setting label, .row {font-size:14px; font-weight:400}
+.row {margin:14px 0}
+output {font-size:13px; color:var(--subtle)}
+hr {border:0; border-top:1px solid var(--line); margin:20px 0}
+#controls hr {margin:16px 0}
+#controls .row {font-size:13px; min-height:23px; margin:10px 0}
+#controls .title {margin-bottom:19px}
+input,select {cursor:pointer}
+input[type=range] {
+  margin:7px 0 0; height:16px; width:100%; background:transparent; appearance:none; display:block;
+  --track:linear-gradient(90deg,#ffe1a9 var(--part),#dfedff36 var(--part));
+}
+input[type=range]::-webkit-slider-runnable-track {background:var(--track); height:4px; border-radius:6px}
+input[type=range]::-moz-range-track {background:var(--track); height:4px; border-radius:6px}
+input[type=range]::-webkit-slider-thumb {appearance:none; margin-top:-5px; width:14px; height:14px; background:white; border-radius:50%; box-shadow:0 1px 5px #00192470}
+input[type=checkbox] {appearance:none; width:37px; height:21px; border-radius:20px; background:#d1ebfc4a; margin:0}
+input[type=checkbox]:checked {background:var(--accent)}
+input[type=checkbox]:before {content:""; display:block; width:15px; height:15px; border-radius:50%; background:white; margin:3px; transition:translate .25s}
+input:checked:before {translate:16px; background:#142b39}
+input:disabled {opacity:.35; cursor:default}
+select {background:#274557; padding:5px 8px; border-radius:8px; border:1px solid #fff4}
+.colors {display:flex; justify-content:space-between; gap:8px; margin:12px 0 22px}
+.colors button, input[type=color] {width:32px; height:32px; border-radius:50%; border:1px solid #fff6; padding:0}
+.colors button.chosen {outline:1.5px solid white; outline-offset:3px}
+input[type=color] {overflow:hidden; background:conic-gradient(#efcd92,#4c979e,#796da5,#efcd92)}
+input[type=color]::-webkit-color-swatch {border:none; border-radius:50%}
+#reset {color:var(--subtle); font-size:13px; padding:8px 12px; margin:-4px 0 -6px -12px}
+#reset svg {width:16px}
+#status {
+  position:absolute; left:50%; bottom:calc(var(--edge) + 84px); transform:translateX(-50%);
+  border-radius:40px; padding:10px 19px; font-size:13px; pointer-events:none; opacity:0; transition:opacity .35s;
+}
+#status.show {opacity:1}
+@media(max-width:1030px) {
+  #metrics>div+div {padding-left:14px; margin-left:14px}
+  nav button {padding:0 13px}
+  #help span {display:none}
+  #help {padding:12px}
+  #compass {width:230px}
+}
+@media(max-width:850px) {
+  .utilities {gap:6px}
+  .circle {width:38px; height:38px}
+  #clock {margin-right:3px; font-size:14px}
+  #compass {width:158px}
+  #metrics {gap:0}
+  #direction {display:none}
+  nav button {padding:0 16px}
+  nav button>span {display:none}
+}
+@media(max-width:680px) {
+  :root {--edge:16px}
+  h1 {font-size:24px; gap:6px}
+  #clock, #fullscreen {display:none}
+  #compass {top:43px}
+  footer {align-items:flex-end; height:110px; bottom:26px}
+  nav {bottom:0; padding:4px}
+  nav button {height:38px; padding:0 12px}
+  nav button>span {display:inline; font-size:12px}
+  nav button svg {width:17px}
+  #metrics {position:absolute; left:0; bottom:61px}
+  .value b {font-size:23px}
+  .value {margin-top:1px; font-size:14px}
+  .label {font-size:9px}
+  #help {position:absolute; bottom:61px; right:0; padding:10px}
+  #status,#controls {bottom:136px}
+  #status {white-space:nowrap}
+  #panel {top:67px; max-height:calc(100% - 90px)}
+}
+@media(max-width:390px) {nav button {padding:0 9px; gap:5px} nav [data-icon=down] {display:none}}

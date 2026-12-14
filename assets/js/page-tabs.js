@@ -10,14 +10,23 @@
       const active = tab.dataset.view === id;
       tab.setAttribute('aria-selected', active);
       tab.tabIndex = active ? 0 : -1;
-      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+      const panel = document.getElementById(tab.getAttribute('aria-controls'));
+      panel.hidden = !active;
+      const template = panel.querySelector(':scope > template');
+      if (template) {
+        const frame = panel.querySelector('iframe');
+        if (active && !frame) panel.append(template.content.cloneNode(true));
+        if (!active && frame) frame.remove();
+      }
     }
-    try { localStorage.setItem(key, id); } catch (_) {}
+    if (key) {
+      try { localStorage.setItem(key, id); } catch (_) {}
+    }
   }
 
   function restore() {
     let id = location.hash.slice(1);
-    if (!id) {
+    if (!id && key) {
       try { id = localStorage.getItem(key); } catch (_) {}
     }
     select(tabs.some(tab => tab.dataset.view === id) ? id : tabs[0].dataset.view);

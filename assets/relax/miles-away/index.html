@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#073e57">
+  <title>Miles Away</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+  <canvas id="sea" aria-label="Miles Away sailing world. Drag to look around. Press H for controls."></canvas>
+  <div id="hud">
+    <header>
+      <h1><img src="./mark.svg" alt="">Miles Away</h1>
+      <div id="compass" aria-label="Heading">
+        <div id="tape"></div><i></i><strong id="bearing"></strong>
+      </div>
+      <div class="utilities">
+        <span id="clock"><span data-icon="sun"></span><time></time></span>
+        <button id="mute" class="circle glass" aria-label="Enable sound" title="Enable sound (M)" data-icon="muted"></button>
+        <button id="fullscreen" class="circle glass" aria-label="Full screen" title="Full screen (F)" data-icon="expand"></button>
+        <button id="settings" class="circle glass" aria-label="Environment" title="Environment (E)" aria-expanded="false" aria-controls="panel" data-icon="sliders"></button>
+      </div>
+    </header>
+    <footer>
+      <div id="metrics">
+        <div><span class="label"><i data-icon="speed"></i>Speed</span><span class="value"><b id="knots"></b> kn</span></div>
+        <div><span class="label"><i data-icon="wind"></i>Wind</span><span class="value"><b id="wind"></b> kn<i id="direction" data-icon="pointer"></i></span></div>
+      </div>
+      <nav class="glass" aria-label="Sailing">
+        <button id="camera" aria-expanded="false" aria-controls="views" title="Camera and activities (C)"><i data-icon="camera"></i><span id="mode">Camera</span><i data-icon="down"></i></button>
+        <div class="rule"></div>
+        <button id="pilot" aria-pressed="false" title="Autopilot (P)"><i data-icon="helm"></i><span>Autopilot</span></button>
+        <div class="rule"></div>
+        <button id="anchor" aria-pressed="false" title="Anchor (Space)"><i data-icon="anchor"></i><span>Anchor</span></button>
+        <section class="popup glass" id="views" hidden aria-label="Camera and activities"></section>
+      </nav>
+      <button id="help" aria-expanded="false" aria-controls="controls" class="glass" title="Controls (H)"><i data-icon="keyboard"></i><span>Controls</span></button>
+    </footer>
+    <small id="copyright">All Rights Reserved by Miles Q. Li 2026</small>
+    <aside id="panel" class="glass" hidden aria-label="Environment"></aside>
+    <section id="controls" class="glass popup" hidden aria-label="Controls"></section>
+    <div id="status" class="glass" role="status"></div>
+  </div>
+  <div id="loading"><img src="./mark.svg" alt=""><p> Miles Away </p><small>Preparing the ocean</small></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

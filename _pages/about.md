@@ -125,9 +125,9 @@ redirect_from:
 </div>
 <a class="preview-link" href="{{ '/portfolio/' | relative_url }}">Photography <span>{{ site.data.photos | size }} landscapes</span></a>
 </div>
-<a class="preview-link" href="{{ '/relax/#cayo-miles' | relative_url }}">
-<div class="preview-frame"><img src="{{ '/images/previews/cayo-miles.webp' | relative_url }}" alt="" loading="lazy"></div>
-Relax <span>Cayo Miles</span>
+<a class="preview-link" href="{{ '/relax/' | relative_url }}">
+<div class="preview-frame"><img src="{{ '/images/previews/miles-away.webp' | relative_url }}" alt="" loading="lazy"></div>
+Relax <span>Miles Away</span>
 </a>
 <a class="preview-link" href="{{ '/pet/' | relative_url }}">
 <div class="preview-frame preview-pets">
