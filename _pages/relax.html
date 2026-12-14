@@ -2,7 +2,7 @@
 layout: default
 title: "Relax"
 permalink: /relax/
-excerpt: "Sail into the sunset in Miles Away or explore the Caribbean island of Cayo Miles."
+excerpt: "Sail into the sunset in Miles Away, explore the Caribbean island of Cayo Miles, or watch clouds drift over the willow in Prairie."
 ---
 
 <section class="section section--first">
@@ -11,6 +11,7 @@ excerpt: "Sail into the sunset in Miles Away or explore the Caribbean island of 
   <div class="page-tabs" role="tablist" aria-label="Relax">
     <button type="button" role="tab" id="miles-away-tab" data-view="miles-away" aria-selected="true" aria-controls="miles-away-panel">Miles Away</button>
     <button type="button" role="tab" id="cayo-miles-tab" data-view="cayo-miles" aria-selected="false" aria-controls="cayo-miles-panel" tabindex="-1">Cayo Miles</button>
+    <button type="button" role="tab" id="prairie-tab" data-view="prairie" aria-selected="false" aria-controls="prairie-panel" tabindex="-1">Prairie</button>
   </div>
 
   <div id="miles-away-panel" role="tabpanel" aria-labelledby="miles-away-tab">
@@ -19,6 +20,10 @@ excerpt: "Sail into the sunset in Miles Away or explore the Caribbean island of 
 
   <div id="cayo-miles-panel" role="tabpanel" aria-labelledby="cayo-miles-tab" hidden>
     <template><iframe class="relax-scene" title="Cayo Miles" src="{{ '/assets/relax/cayo-miles.html' | relative_url }}" allowfullscreen></iframe></template>
+  </div>
+
+  <div id="prairie-panel" role="tabpanel" aria-labelledby="prairie-tab" hidden>
+    <template><iframe class="relax-scene" title="Prairie" src="{{ '/assets/relax/prairie.html' | relative_url }}" allowfullscreen></iframe></template>
   </div>
 </section>
 
