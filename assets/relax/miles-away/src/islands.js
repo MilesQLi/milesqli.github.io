@@ -170,6 +170,8 @@ export function makeIslands(scene,detail) {
       put(i+','+j,x,z,54+rng()*146,Math.floor(rng()*4),rng()*.935)
     }
     if (Math.abs(cx)<5&&Math.abs(cz)<5) {
+      // Due east is five o'clock off the yacht's initial 300° heading.
+      put('palm-cay',104,0,40,1,.05)
       put('ridge',-259,-629,113,0,.12)
       put('cay',-117,-388,47,1,.36)
       put('islet',-679,-155,73,3,.17)

@@ -14,4 +14,4 @@ All game-specific visuals and audio were authored for Miles Away in this workspa
 | Sound | `src/audio.js` generates stereo wind, sea, wake, low underwater sound and bubbles from filtered noise, oscillators and gain envelopes with Web Audio. No audio recordings are used. |
 | Interface | `mark.svg` and `src/icons.js` contain original vector paths. `index.html`, `style.css` and `src/interface.js` lay out the instruments, menus and compass. Text uses fonts already available on the player's device. No font files are distributed. |
 
-The game loads its resources from its own hosting directory. Its original content has no external asset license or asset royalty requirement. See [third-party software notices](THIRD_PARTY_LICENSES.md) for the rendering library's attribution and distribution terms.
+The web build loads its resources from its own hosting directory. The offline build embeds them in MilesAway.html. The game's original content has no external asset license or asset royalty requirement. See [third-party software notices](THIRD_PARTY_LICENSES.md) for attribution and distribution terms.
