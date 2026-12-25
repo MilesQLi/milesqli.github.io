@@ -1,0 +1,28 @@
+---
+layout: default
+---
+
+<article class="editorial-article" itemscope itemtype="http://schema.org/CreativeWork">
+  <a class="back-link" href="{{ '/talks/' | relative_url }}">&larr; Talks</a>
+
+  <header>
+    {% if page.title %}
+      <h1 class="editorial-article__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>
+    {% endif %}
+    <div class="editorial-article__meta">
+      <div class="editorial-article__meta-line">
+        {% if page.type %}<span class="editorial-article__badge">{{ page.type | escape }}</span>{% endif %}
+        {% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time>{% endif %}
+      </div>
+      {% if page.venue or page.location %}
+        <div class="editorial-article__meta-line">
+          {{ page.venue | escape }}{% if page.venue and page.location %} &middot; {% endif %}{{ page.location | escape }}
+        </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <section class="editorial-article__body" itemprop="text">
+    {{ content }}
+  </section>
+</article>

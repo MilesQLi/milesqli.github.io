@@ -1,0 +1,35 @@
+---
+layout: default
+title: "Relax"
+permalink: /relax/
+excerpt: "Sail into the sunset in Miles Away, visit Cayo Miles, watch clouds drift over Prairie, or explore the island resort of Milesives."
+---
+
+<section class="section section--first">
+  <a class="back-link" href="{{ '/' | relative_url }}">&larr; Home</a>
+
+  <div class="page-tabs" role="tablist" aria-label="Relax">
+    <button type="button" role="tab" id="miles-away-tab" data-view="miles-away" aria-selected="true" aria-controls="miles-away-panel">Miles Away</button>
+    <button type="button" role="tab" id="cayo-miles-tab" data-view="cayo-miles" aria-selected="false" aria-controls="cayo-miles-panel" tabindex="-1">Cayo Miles</button>
+    <button type="button" role="tab" id="prairie-tab" data-view="prairie" aria-selected="false" aria-controls="prairie-panel" tabindex="-1">Prairie</button>
+    <button type="button" role="tab" id="milesives-tab" data-view="milesives" aria-selected="false" aria-controls="milesives-panel" tabindex="-1">Milesives</button>
+  </div>
+
+  <div id="miles-away-panel" role="tabpanel" aria-labelledby="miles-away-tab">
+    <template><iframe class="relax-scene" title="Miles Away" src="{{ '/assets/relax/miles-away/index.html' | relative_url }}" allowfullscreen></iframe></template>
+  </div>
+
+  <div id="cayo-miles-panel" role="tabpanel" aria-labelledby="cayo-miles-tab" hidden>
+    <template><iframe class="relax-scene" title="Cayo Miles" src="{{ '/assets/relax/cayo-miles/index.html' | relative_url }}" allowfullscreen></iframe></template>
+  </div>
+
+  <div id="prairie-panel" role="tabpanel" aria-labelledby="prairie-tab" hidden>
+    <template><iframe class="relax-scene" title="Prairie" src="{{ '/assets/relax/prairie/index.html' | relative_url }}" allowfullscreen></iframe></template>
+  </div>
+
+  <div id="milesives-panel" role="tabpanel" aria-labelledby="milesives-tab" hidden>
+    <template><iframe class="relax-scene" title="Milesives" src="{{ '/assets/relax/milesives/index.html' | relative_url }}" allowfullscreen></iframe></template>
+  </div>
+</section>
+
+<script src="{{ '/assets/js/page-tabs.js' | relative_url }}" defer></script>

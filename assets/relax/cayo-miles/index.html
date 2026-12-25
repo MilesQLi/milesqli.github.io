@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Cayo Miles</title>
+<meta name="description" content="A quiet Caribbean beach and the reef just off it. Walk the sand, float the lagoon, dive the wreck.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e7f92'/%3E%3Cpath d='M0 20c5-5 9-5 13-1s9 4 19-3v16H0z' fill='%23f2e3c2'/%3E%3Ccircle cx='22' cy='9' r='4' fill='%23fff3cf'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-DrPFVrcd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CnMLugv0.css">
+</head>
+<body>
+<canvas id="c" aria-label="Caribbean beach, first-person view"></canvas>
+
+<div id="hud" hidden>
+  <div id="subject"></div>
+  <div id="prompt" role="status"></div>
+  <div id="gauge" aria-hidden="true">
+    <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" class="bg"/><circle cx="32" cy="32" r="27" class="fg" id="air"/></svg>
+    <div><b id="depth">0.0</b><span>m</span></div>
+  </div>
+  <div id="found"><img alt=""><div><b></b><p></p></div></div>
+  <div id="keys"></div>
+  <div id="flash"></div>
+</div>
+
+<div id="title">
+  <div class="lockup">
+    <h1>Cayo Miles</h1>
+    <p id="tag">A quiet beach, and the reef just off it.</p>
+    <button id="start" disabled><span id="startlabel">Loading the tide</span><i id="bar"></i></button>
+  </div>
+</div>
+
+<p id="rights">© 2026 Miles. All rights reserved.</p>
+<button id="full" class="fs"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg></button>
+
+<div id="pause" hidden>
+  <div class="sheet">
+    <header><h2>Paused</h2><button id="resume">Back to the beach</button></header>
+    <div class="cols">
+      <section>
+        <h3>Light</h3>
+        <div class="seg" id="time"><button data-v="day">Late morning</button><button data-v="gold">Golden hour</button></div>
+        <h3>Detail</h3>
+        <div class="seg" id="quality"><button data-v="low">Low</button><button data-v="medium">Medium</button><button data-v="high">High</button><button data-v="ultra">Ultra</button></div>
+        <h3 class="fs">Screen</h3>
+        <div class="seg fs" id="screen"><button data-v="window">Window</button><button data-v="full">Full screen</button></div>
+        <h3>Sound</h3>
+        <input id="vol" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+        <h3>Look speed</h3>
+        <input id="sens" type="range" min="0.4" max="2.2" step="0.05" value="1" aria-label="Look speed">
+      </section>
+      <section>
+        <h3>Controls</h3>
+        <dl>
+          <dt>W A S D</dt><dd>Walk, swim where you look</dd>
+          <dt>Shift</dt><dd>Run, or kick hard</dd>
+          <dt>Space / C</dt><dd>Swim up / down, jump on land</dd>
+          <dt>Click</dt><dd>Take a photo (adds to the log)</dd>
+          <dt>Right mouse</dt><dd>Zoom</dd>
+          <dt>E</dt><dd>Sit, open, use</dd>
+          <dt>G</dt><dd>Reef log</dd>
+          <dt>T</dt><dd>Change the light</dd>
+          <dt>H</dt><dd>Hide the interface</dd>
+          <dt class="fs">Enter</dt><dd class="fs">Full screen</dd>
+        </dl>
+        <p class="more"><a href="credits.html" target="_blank" rel="noopener">Credits for the scans, models and photographs</a></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div id="guide" hidden>
+  <div class="sheet wide">
+    <header><h2>Reef log</h2><span id="count"></span><button id="closeguide">Close</button></header>
+    <div id="grid"></div>
+    <footer>Most of the fish were built from 3D scans of real specimens. Some are close relatives of the Caribbean species they stand in for.</footer>
+  </div>
+</div>
+
+<div id="touch" hidden><div id="stick"><i></i></div><button id="tup">Up</button><button id="tdn">Dive</button><button id="tph">Photo</button><button id="tuse">Use</button></div>
+</body>
+</html>

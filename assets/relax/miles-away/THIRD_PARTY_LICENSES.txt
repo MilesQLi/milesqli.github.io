@@ -1,0 +1,56 @@
+# Third-party software
+
+Miles Away contains no third-party creative assets. See `ASSET_PROVENANCE.md` for the origin of every model, texture, shader, sound and icon.
+
+## Shipped with the game
+
+One library is part of the built game. Its notice must stay with every copy. `npm run build` places this file next to the game as `THIRD_PARTY_LICENSES.txt`, so a normal deployment already complies.
+
+### three.js 0.188.0
+
+- Source: https://github.com/mrdoob/three.js
+- Used for: WebGL 2 rendering, scene graph and maths. Includes the add-ons `lights/SunLight.js` (with `SunLightShadow.js`) and `utils/BufferGeometryUtils.js` from the same package and licence.
+- Licence: MIT
+
+```
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
+
+## Build and test tools
+
+These run on a developer's computer. None of their code is part of the game, so publishing the game does not redistribute them.
+
+| Package | Version | Licence | Used for |
+| --- | --- | --- | --- |
+| vite | 8.4.5 | MIT | Development server and bundler |
+| typescript | 7.1.2 | Apache-2.0 | Type checking |
+| @types/three | 0.188.0 | MIT | Type definitions |
+| playwright-core | 1.66.1 | Apache-2.0 | Screenshot and profiling scripts in `tools/` |
+
+The packages above install others in turn. According to `package-lock.json`, those are licensed under MIT, Apache-2.0, ISC (`picocolors`), BSD-3-Clause (`source-map-js`) and MPL-2.0 (`lightningcss`).
+
+`lightningcss` is the only one that is not under a permissive licence. Vite requires it to compress the style sheet. MPL-2.0 covers changes to the tool's own source files. It places no conditions on the style sheet the tool produces.
+
+## Browser features
+
+The game uses the visitor's own browser and system fonts. No font files are included.

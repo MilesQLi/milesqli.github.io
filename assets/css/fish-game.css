@@ -1,0 +1,27 @@
+#fish-panel .cat-action-btn__label { white-space: normal; }
+#fish-panel .cat-need__head { flex-wrap: wrap; }
+#fish-panel .cat-action-btn:last-child { grid-column: span 2; }
+#fish-panel .is-needed { color: var(--cat-danger); border-color: var(--cat-danger); }
+
+#fish-tank {
+  width: 100%;
+  height: clamp(360px, 56vh, 520px);
+  display: block;
+  cursor: pointer;
+  user-select: none;
+}
+
+#fish-actor { --fish-koi: #cf6a3f; }
+html[data-theme="dark"] #fish-actor { --fish-koi: #c8643c; }
+#fish-actor path { vector-effect: non-scaling-stroke; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fish-frond {
+    animation: fish-sway 4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes fish-sway {
+  from { transform: skewX(-4deg); }
+  to { transform: skewX(4deg); }
+}

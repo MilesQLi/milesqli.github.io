@@ -1,0 +1,748 @@
+/* ==========================================================================
+   Portable Digital Cat Actor & Site-Wide Roaming Overlay
+   Shared across /cat/ and all other pages of milesqli.github.io.
+   ========================================================================== */
+
+:root {
+  --cat-stroke: #2b241f;
+  --cat-fur: #2b241f;
+  --cat-fur-light: #fdf4e3;
+  --cat-stripe: #c9a27c;
+  --cat-far: #7a6d63;
+  --cat-ear-inner: #f2b7b1;
+  --cat-eye: #2b241f;
+  --cat-outline: #2b241f;
+  --cat-shadow: #3d3224;
+  --cat-warn: #d9822b;
+  --cat-danger: #c44536;
+  --cat-danger-soft: rgba(196, 69, 54, 0.12);
+  --cat-danger-border: rgba(196, 69, 54, 0.42);
+}
+
+html[data-theme="dark"] {
+  --cat-stroke: #e8dfd6;
+  --cat-fur: #e8dfd6;
+  --cat-fur-light: #f3e4cb;
+  --cat-stripe: #8a6a4d;
+  --cat-far: #a6988c;
+  --cat-ear-inner: #b8746e;
+  --cat-eye: #e8dfd6;
+  --cat-outline: #e8dfd6;
+  --cat-shadow: #05090c;
+  --cat-warn: #e6a24c;
+  --cat-danger: #ef6b6b;
+  --cat-danger-soft: rgba(239, 107, 107, 0.15);
+  --cat-danger-border: rgba(239, 107, 107, 0.48);
+}
+
+/* ---------- Portable Cat Actor ---------- */
+.cat-actor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  --cat-size-scale: 1;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+  pointer-events: none;
+  outline: none;
+}
+
+/* Proportions per stage: kittens have short legs and bodies, a big head and eyes, and a stubby tail. */
+.cat-actor[data-stage="newborn"] { --cat-stage-scale: 0.66; --cat-leg: 0.62; --cat-length: 0.68; --cat-head: 1.22; --cat-tail: 0.55; --cat-eye-size: 1.24; --cat-rest: 0.74; }
+.cat-actor[data-stage="kitten"]  { --cat-stage-scale: 0.74; --cat-leg: 0.76; --cat-length: 0.8;  --cat-head: 1.14; --cat-tail: 0.75; --cat-eye-size: 1.24; --cat-rest: 0.84; }
+.cat-actor[data-stage="young"]   { --cat-stage-scale: 0.83; --cat-leg: 0.92; --cat-length: 0.92; --cat-head: 1.04; --cat-tail: 0.95; --cat-eye-size: 1;    --cat-rest: 0.95; }
+.cat-actor[data-stage="adult"]   { --cat-stage-scale: 0.92; --cat-leg: 1;    --cat-length: 1;    --cat-head: 1;    --cat-tail: 1;    --cat-eye-size: 1;    --cat-rest: 1; }
+
+.cat-actor__anchor {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.cat-actor:focus-visible .cat-actor-shadow {
+  stroke: var(--accent, #268bd2);
+  stroke-width: 3;
+}
+
+.cat-actor__scale {
+  transform: scale(calc(var(--cat-stage-scale) * var(--cat-size-scale)));
+  transform-origin: 50% 100%;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cat-actor__flip {
+  transform-origin: 50% 100%;
+}
+
+.cat-actor[data-facing="left"] .cat-actor__flip {
+  transform: scaleX(-1);
+}
+
+.cat-actor[data-facing="right"] .cat-actor__flip {
+  transform: scaleX(1);
+}
+
+.cat-actor__svg {
+  display: block;
+  width: 216px;
+  height: 136px;
+  overflow: visible;
+}
+
+/* ---------- Cat Rig Parts & Idle Animations (Quadruped Line-Art) ---------- */
+.cat-actor-body {
+  transform-origin: 108px 124px;
+  animation: cat-actor-breathe 3.8s ease-in-out infinite;
+}
+
+/* Pose: standing unless the state says otherwise */
+.cat-actor-pose--sit,
+.cat-actor-pose--nap,
+.cat-actor-torso--down,
+.cat-actor[data-state="eat"] .cat-actor-torso--up,
+.cat-actor:is([data-state="idle"], [data-state="hungry"], [data-state="litter"], [data-state="nap"]) .cat-actor-pose--stand {
+  display: none;
+}
+
+.cat-actor:is([data-state="idle"], [data-state="hungry"], [data-state="litter"]) .cat-actor-pose--sit,
+.cat-actor[data-state="nap"] .cat-actor-pose--nap,
+.cat-actor[data-state="eat"] .cat-actor-torso--down {
+  display: inline;
+}
+
+.cat-actor-pose--stand {
+  transform-origin: 98px 0;
+  transform: scaleX(var(--cat-length));
+}
+
+.cat-actor-pose--sit,
+.cat-actor-pose--nap {
+  transform-origin: 104px 126px;
+  transform: scale(var(--cat-rest));
+}
+
+/* Shorter legs lower the body to meet them. */
+.cat-actor {
+  --cat-drop: calc(42px * (1 - var(--cat-leg)));
+  --cat-head-shift: calc(56px * (var(--cat-length) - 1));
+}
+
+.cat-actor-drop {
+  transform: translateY(var(--cat-drop));
+}
+
+.cat-actor-legs {
+  transform-origin: 0 126px;
+  transform: scaleY(var(--cat-leg));
+}
+
+.cat-actor-tail-size {
+  transform-origin: 56px 72px;
+  transform: scale(var(--cat-tail));
+}
+
+.cat-actor-head-place {
+  transform-origin: 154px 70px;
+  transform: translate(var(--cat-head-shift), var(--cat-drop)) scale(var(--cat-head));
+}
+
+.cat-actor:is([data-state="idle"], [data-state="hungry"], [data-state="litter"]) .cat-actor-head-place {
+  transform-origin: 170px 74px;
+  transform: translate(calc(-66px + 22px * var(--cat-rest)), calc(52px - 60px * var(--cat-rest))) scale(var(--cat-head));
+}
+
+.cat-actor[data-state="nap"] .cat-actor-head-place {
+  transform-origin: 170px 75px;
+  transform: translate(calc(-66px + 28px * var(--cat-rest)), 46px) rotate(8deg) scale(var(--cat-head));
+}
+
+.cat-actor[data-state="eat"] .cat-actor-head-place {
+  transform-origin: 170px 70px;
+  transform: translate(calc(var(--cat-head-shift) - 4px), 44px) rotate(16deg) scale(var(--cat-head));
+}
+
+.cat-actor-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(var(--cat-eye-size));
+}
+
+.cat-actor-tail {
+  transform-origin: 56px 72px;
+  animation: cat-actor-tail-sway 4.2s ease-in-out infinite;
+}
+
+.cat-actor-sit-tail {
+  transform-origin: 78px 114px;
+  animation: cat-actor-tail-sway 4.2s ease-in-out infinite;
+}
+
+.cat-actor-head {
+  transform-origin: 158px 68px;
+  transition: transform 240ms ease;
+}
+
+.cat-actor-ear--front {
+  transform-origin: 180px 42px;
+  animation: cat-actor-ear-twitch 6.5s ease-in-out infinite;
+}
+
+.cat-actor-ear--back {
+  transform-origin: 158px 42px;
+}
+
+.cat-actor-leg--bf,
+.cat-actor-leg--bn {
+  transform-origin: 62px 82px;
+}
+
+.cat-actor-leg--ff,
+.cat-actor-leg--fn {
+  transform-origin: 134px 82px;
+}
+
+.cat-actor-pupils {
+  transition: transform 140ms ease-out;
+}
+
+/* Swappable facial features & props */
+.cat-actor-eyes,
+.cat-actor-mouth,
+.cat-actor-sick-props,
+.cat-actor-zzz,
+.cat-actor-chomp,
+.cat-actor-syringe {
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+/* Normal eyes blink gently */
+.cat-actor-eyes--normal {
+  transform-origin: 174px 56px;
+  animation: cat-actor-blink 5.2s ease-in-out infinite;
+}
+
+/* Eye visibility by state */
+.cat-actor[data-state="idle"]    .cat-actor-eyes--normal,
+.cat-actor[data-state="walk"]    .cat-actor-eyes--normal,
+.cat-actor[data-state="run"]     .cat-actor-eyes--normal,
+.cat-actor[data-state="hungry"]  .cat-actor-eyes--normal,
+.cat-actor[data-state="eat"]     .cat-actor-eyes--happy,
+.cat-actor[data-state="nibble"]  .cat-actor-eyes--happy,
+.cat-actor[data-state="pet"]     .cat-actor-eyes--happy,
+.cat-actor[data-state="play"]    .cat-actor-eyes--happy,
+.cat-actor[data-state="sparkle"] .cat-actor-eyes--happy,
+.cat-actor[data-state="cured"]   .cat-actor-eyes--happy,
+.cat-actor[data-state="nap"]     .cat-actor-eyes--sleepy,
+.cat-actor[data-state="litter"]  .cat-actor-eyes--sleepy,
+.cat-actor[data-state="sick"]    .cat-actor-eyes--sick {
+  opacity: 1;
+}
+
+/* Mouth visibility by state */
+.cat-actor[data-state="idle"]    .cat-actor-mouth--smile,
+.cat-actor[data-state="walk"]    .cat-actor-mouth--smile,
+.cat-actor[data-state="run"]     .cat-actor-mouth--smile,
+.cat-actor[data-state="pet"]     .cat-actor-mouth--smile,
+.cat-actor[data-state="play"]    .cat-actor-mouth--smile,
+.cat-actor[data-state="sparkle"] .cat-actor-mouth--smile,
+.cat-actor[data-state="cured"]   .cat-actor-mouth--smile,
+.cat-actor[data-state="nap"]     .cat-actor-mouth--smile,
+.cat-actor[data-state="litter"]  .cat-actor-mouth--smile {
+  opacity: 1;
+}
+
+.cat-actor[data-state="eat"]    .cat-actor-mouth--open,
+.cat-actor[data-state="nibble"] .cat-actor-mouth--open {
+  opacity: 1;
+}
+
+.cat-actor[data-state="hungry"] .cat-actor-mouth--worried,
+.cat-actor[data-state="sick"]   .cat-actor-mouth--worried {
+  opacity: 1;
+}
+
+/* Diagonal pairs alternate, with a short overlap at paw contact. */
+.cat-actor[data-state="walk"] .cat-actor-body {
+  animation: cat-actor-walk-bob calc(var(--cat-gait-duration) * 0.5) ease-in-out infinite;
+}
+
+.cat-actor[data-state="walk"] .cat-actor-leg {
+  animation: cat-actor-step var(--cat-gait-duration) linear infinite;
+}
+
+.cat-actor[data-state="walk"] .cat-actor-leg--ff,
+.cat-actor[data-state="walk"] .cat-actor-leg--bn {
+  animation-delay: calc(var(--cat-gait-duration) * -0.5);
+}
+
+.cat-actor[data-state="walk"] .cat-actor-tail,
+.cat-actor[data-state="run"] .cat-actor-tail {
+  animation: cat-actor-tail-sway calc(var(--cat-gait-duration) * 2.4) ease-in-out infinite;
+}
+
+/* The hind paws push off together just before the front paws land. */
+.cat-actor[data-state="run"] .cat-actor-body {
+  animation: cat-actor-bound var(--cat-gait-duration) ease-in-out infinite;
+}
+
+.cat-actor[data-state="run"] .cat-actor-leg {
+  animation: cat-actor-gallop var(--cat-gait-duration) linear infinite;
+}
+
+.cat-actor[data-state="run"] .cat-actor-leg--ff {
+  animation-delay: calc(var(--cat-gait-duration) * -0.08);
+}
+
+.cat-actor[data-state="run"] .cat-actor-leg--bn {
+  animation-delay: calc(var(--cat-gait-duration) * -0.5);
+}
+
+.cat-actor[data-state="run"] .cat-actor-leg--bf {
+  animation-delay: calc(var(--cat-gait-duration) * -0.58);
+}
+
+/* Nap state: curled up, breathing slowly */
+.cat-actor[data-state="nap"] .cat-actor-zzz {
+  opacity: 1;
+  animation: cat-actor-zzz-float 2.4s ease-in-out infinite;
+}
+
+/* Eat & nibble states: all four paws stay planted while head dips */
+.cat-actor[data-state="eat"] .cat-actor-body {
+  animation: none;
+}
+
+.cat-actor[data-state="eat"] .cat-actor-head {
+  animation: cat-actor-head-munch 0.44s ease-in-out infinite;
+}
+
+.cat-actor[data-state="nibble"] .cat-actor-body {
+  animation: none;
+}
+
+.cat-actor[data-state="nibble"] .cat-actor-head {
+  animation: cat-actor-head-nibble 0.28s ease-in-out infinite;
+}
+
+.cat-actor[data-state="nibble"] .cat-actor-chomp {
+  opacity: 1;
+  animation: cat-actor-chomp-pop 0.45s ease-out infinite;
+}
+
+/* Play state: playful bat & hop at yarn ball */
+.cat-actor[data-state="play"] .cat-actor-body {
+  animation: cat-actor-play-hop 0.36s ease-in-out infinite;
+}
+
+.cat-actor[data-state="play"] .cat-actor-leg--fn {
+  animation: cat-actor-paw-bat 0.32s ease-in-out infinite;
+}
+
+.cat-actor[data-state="play"] .cat-actor-tail {
+  animation: cat-actor-tail-sway 0.7s ease-in-out infinite;
+}
+
+/* Pet, sparkle & cured states: happy feline arch */
+.cat-actor[data-state="pet"] .cat-actor-body,
+.cat-actor[data-state="sparkle"] .cat-actor-body,
+.cat-actor[data-state="cured"] .cat-actor-body {
+  animation: cat-actor-purr-bounce 0.56s ease-in-out infinite;
+}
+
+.cat-actor[data-state="cured"] .cat-actor-syringe {
+  opacity: 1;
+  animation: cat-actor-syringe-pop 1.1s ease-out forwards;
+}
+
+/* Sick override */
+.cat-actor[data-sick="true"] .cat-actor-sick-props {
+  opacity: 1;
+}
+
+.cat-actor[data-sick="true"] .cat-actor-ear--front {
+  animation: none;
+  transform: rotate(14deg);
+}
+
+.cat-actor[data-sick="true"] .cat-actor-ear--back {
+  transform: rotate(-12deg);
+}
+
+.cat-actor[data-sick="true"] .cat-actor-head {
+  transform: translate(-2px, 3px) rotate(9deg);
+}
+
+.cat-actor[data-sick="true"][data-state="idle"] .cat-actor-body,
+.cat-actor[data-sick="true"][data-state="sick"] .cat-actor-body {
+  animation: cat-actor-shiver 0.38s ease-in-out infinite;
+}
+
+.cat-actor[data-sick="true"][data-state="idle"] .cat-actor-eyes--normal {
+  opacity: 0;
+}
+
+.cat-actor[data-sick="true"][data-state="idle"] .cat-actor-eyes--sick {
+  opacity: 1;
+}
+
+.cat-actor[data-sick="true"][data-state="idle"] .cat-actor-mouth--smile {
+  opacity: 0;
+}
+
+.cat-actor[data-sick="true"][data-state="idle"] .cat-actor-mouth--worried {
+  opacity: 1;
+}
+
+/* ---------- Thought Bubble & Local Particles ---------- */
+.cat-actor__thought {
+  position: absolute;
+  left: 0;
+  bottom: calc(118px * var(--cat-stage-scale) * var(--cat-size-scale) + 10px);
+  transform: translateX(-50%) translateY(4px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface, #fffdf7);
+  border: 1px solid var(--border, rgba(47, 67, 74, 0.2));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  color: var(--text, #2f434a);
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+  z-index: 3;
+}
+
+.cat-actor__thought.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.cat-actor__particles {
+  position: absolute;
+  left: 0;
+  bottom: calc(86px * var(--cat-stage-scale) * var(--cat-size-scale));
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.cat-actor__particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-sans, sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  animation: cat-actor-particle-float 1.15s ease-out forwards;
+}
+
+/* ---------- Site-Wide Roaming Overlay ---------- */
+.cat-roam-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  overflow: hidden;
+}
+
+.cat-roam-layer .cat-actor {
+  --cat-size-scale: 0.64;
+}
+
+/* Floating Popover Card above Roaming Cat */
+.cat-roam-card {
+  position: fixed;
+  width: 214px;
+  padding: 11px 13px;
+  background: var(--surface, #fffdf7);
+  border: 1px solid var(--border-strong, rgba(47, 67, 74, 0.25));
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+  color: var(--text, #2f434a);
+  font-family: var(--font-sans, sans-serif);
+  font-size: 12.5px;
+  line-height: 1.4;
+  pointer-events: auto;
+  z-index: 95;
+  transform: translate(-50%, -100%);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.cat-roam-card[hidden] {
+  display: none;
+}
+
+.cat-roam-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.cat-roam-card__name {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text, #2f434a);
+}
+
+.cat-roam-card__stage {
+  font-family: var(--font-mono, monospace);
+  font-size: 10.5px;
+  color: var(--text-muted, #657b83);
+}
+
+.cat-roam-card__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 10px;
+  margin-bottom: 9px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border, rgba(47, 67, 74, 0.16));
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: var(--text-muted, #657b83);
+}
+
+.cat-roam-card__stats strong {
+  color: var(--text, #2f434a);
+  font-weight: 600;
+}
+
+.cat-roam-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cat-roam-card__btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong, rgba(47, 67, 74, 0.25));
+  background: transparent;
+  color: var(--text, #2f434a);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease, background 140ms ease;
+}
+
+.cat-roam-card__btn:hover {
+  border-color: var(--cat-stroke, #263840);
+  color: var(--cat-stroke, #263840);
+  background: rgba(38, 56, 64, 0.06);
+}
+
+.cat-roam-card__btn--primary {
+  border-color: var(--cat-stroke, #263840);
+  background: transparent;
+  color: var(--cat-stroke, #263840);
+}
+
+/* ---------- Nav Tab Paw-Print Indicator ---------- */
+.nav__link[data-cat-here="true"] {
+  position: relative;
+}
+
+.nav__link[data-cat-here="true"]::after {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 5px;
+  border-radius: 50%;
+  background: var(--cat-stroke, #263840);
+  box-shadow:
+    -3px -3px 0 -1.5px var(--cat-stroke, #263840),
+    3px -3px 0 -1.5px var(--cat-stroke, #263840),
+    0 -4.5px 0 -1.5px var(--cat-stroke, #263840);
+  vertical-align: middle;
+}
+
+/* ---------- Safe Nibbled Word Styling ---------- */
+.cat-word {
+  display: inline-block;
+  vertical-align: baseline;
+  transition: color 240ms ease, opacity 240ms ease, border-color 240ms ease;
+}
+
+.cat-word--eaten {
+  opacity: 0.28;
+  border-bottom: 1px dotted var(--cat-stroke, #263840);
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+}
+
+.cat-word--eaten:hover,
+.cat-word--eaten:focus-visible {
+  opacity: 0.65;
+  background: rgba(38, 56, 64, 0.06);
+  outline: none;
+}
+
+.cat-word--restored {
+  animation: cat-word-restore 0.7s ease-out;
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes cat-actor-breathe {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  50% { transform: scaleY(1.024) scaleX(0.99); }
+}
+
+@keyframes cat-actor-tail-sway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(9deg); }
+}
+
+@keyframes cat-actor-ear-twitch {
+  0%, 92%, 100% { transform: rotate(0deg); }
+  95% { transform: rotate(-10deg); }
+  98% { transform: rotate(3deg); }
+}
+
+@keyframes cat-actor-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.12); }
+}
+
+@keyframes cat-actor-walk-bob {
+  0%, 100% { transform: scaleY(0.98); }
+  50% { transform: scaleY(1.01); }
+}
+
+/* Sweep back at ground speed, then bend and lift for the return. */
+@keyframes cat-actor-step {
+  0%, 100% { transform: skewX(24deg) scaleY(1); }
+  28% { transform: skewX(0deg) scaleY(1); }
+  56% { transform: skewX(-24deg) scaleY(1); animation-timing-function: ease-in; }
+  78% { transform: skewX(0deg) scaleY(0.84); animation-timing-function: ease-out; }
+}
+
+@keyframes cat-actor-bound {
+  0%, 100% { transform: translateY(-3px) scale(1.055, 0.98) skewX(-3deg); }
+  24% { transform: translateY(0) scale(1, 0.93) skewX(-1deg); }
+  50% { transform: translateY(-1px) scale(0.955, 1.04) skewX(1deg); }
+  74% { transform: translateY(0) scale(1, 0.96) skewX(-1deg); }
+}
+
+@keyframes cat-actor-gallop {
+  0%, 100% { transform: skewX(30deg) scaleY(1); }
+  19% { transform: skewX(0deg) scaleY(1); }
+  38% { transform: skewX(-30deg) scaleY(1); }
+  50% { transform: skewX(-39deg) scaleY(0.88); animation-timing-function: ease-in; }
+  70% { transform: skewX(0deg) scaleY(0.65); animation-timing-function: ease-out; }
+  91% { transform: skewX(38deg) scaleY(0.88); }
+}
+
+@keyframes cat-actor-head-munch {
+  0%, 100% { transform: translateY(-2px) rotate(-3deg); }
+  50% { transform: translateY(2px) rotate(3deg); }
+}
+
+@keyframes cat-actor-head-nibble {
+  0%, 100% { transform: translate(-2px, 1px) rotate(3deg); }
+  50% { transform: translate(-1px, 4px) rotate(11deg); }
+}
+
+@keyframes cat-actor-chomp-pop {
+  0% { opacity: 0.2; transform: scale(0.75); }
+  45% { opacity: 1; transform: scale(1.12); }
+  100% { opacity: 0; transform: scale(1.25); }
+}
+
+@keyframes cat-actor-purr-bounce {
+  0%, 100% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-2.5px) scaleY(1.06); }
+}
+
+@keyframes cat-actor-play-hop {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  45% { transform: translateY(-7px) rotate(-3deg); }
+}
+
+@keyframes cat-actor-paw-bat {
+  0%, 100% { transform: rotate(-10deg); }
+  50% { transform: rotate(-64deg); }
+}
+
+@keyframes cat-actor-shiver {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2.2px); }
+  75% { transform: translateX(2.2px); }
+}
+
+@keyframes cat-actor-zzz-float {
+  0%, 100% { transform: translate(0, 0); opacity: 0.72; }
+  50% { transform: translate(4px, -7px); opacity: 1; }
+}
+
+@keyframes cat-actor-syringe-pop {
+  0% { opacity: 0; transform: translate(16px, -10px); }
+  28% { opacity: 1; transform: translate(0, 0); }
+  72% { opacity: 1; transform: translate(-4px, 3px); }
+  100% { opacity: 0; transform: translate(-10px, 6px); }
+}
+
+@keyframes cat-actor-particle-float {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.8); }
+  20% { opacity: 1; transform: translate(-50%, -10px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -40px) scale(1.08); }
+}
+
+@keyframes cat-word-restore {
+  0% { background: rgba(42, 161, 152, 0.24); }
+  100% { background: transparent; }
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cat-actor-body,
+  .cat-actor-tail,
+  .cat-actor-sit-tail,
+  .cat-actor-head,
+  .cat-actor-ear--front,
+  .cat-actor-eyes--normal,
+  .cat-actor-leg--fn,
+  .cat-actor-leg--ff,
+  .cat-actor-leg--bn,
+  .cat-actor-leg--bf,
+  .cat-actor-zzz,
+  .cat-actor-chomp,
+  .cat-actor-syringe,
+  .cat-actor__particle {
+    animation: none !important;
+  }
+
+  .cat-actor__scale,
+  .cat-actor__thought {
+    transition: none !important;
+  }
+}
+
+/* ---------- Site-Wide Animations Toggle Off ---------- */
+html[data-animations="off"] .cat-roam-layer,
+html[data-animations="off"] .nav__link[data-cat-here="true"]::after {
+  display: none !important;
+}
